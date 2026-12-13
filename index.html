@@ -205,6 +205,14 @@
         box-shadow: none !important;
         border: 1px solid #0D3B2E !important;
       }
+
+      .evidence-print-thumb {
+        width: 100%;
+        max-height: 180px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid #D4A843;
+      }
     }
   </style>
 </head>
@@ -312,56 +320,56 @@
             <span class="font-black text-royalEmerald">الابتدائية الرابعة برياض الخبراء</span>
           </div>
           <div class="flex items-center justify-between gap-6 border-t border-slate-200/70 pt-1.5">
-            <span class="text-slate-500 font-bold">✨ إعداد رائدة النشاط:</span>
-            <span class="font-black text-royalEmerald">فاطمه جرود الحربي</span>
-          </div>
-          <div class="flex items-center justify-between gap-6 border-t border-slate-200/70 pt-1.5">
-            <span class="text-slate-500 font-bold">👩‍💼 مديرة المدرسة:</span>
-            <span class="font-black text-royalEmerald">منال شجاع الحربي</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Top Navigation Bar (4 Distinct Interactive Tabs) -->
-      <nav aria-label="أقسام المنصة" class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-2.5 bg-ivorySurface p-2 rounded-2xl border border-slate-200/90">
+      <!-- Top Navigation Bar (5 Distinct Interactive Tabs) -->
+      <nav aria-label="أقسام المنصة" class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 bg-ivorySurface p-2 rounded-2xl border border-slate-200/90">
         <button
           type="button"
           id="nav-btn-shield"
           onclick="switchTab('shield')"
-          class="py-3 px-3 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer bg-royalEmerald text-white shadow-xs flex items-center justify-center gap-2"
+          class="py-3 px-3 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer bg-royalEmerald text-white shadow-xs flex items-center justify-center gap-2 min-w-0"
         >
           <span>🛡️</span>
-          <span>درع العز وجدار الوفاء</span>
+          <span class="truncate">درع العز وجدار الوفاء</span>
+        </button>
+
+        <button
+          type="button"
+          id="nav-btn-evidence"
+          onclick="switchTab('evidence')"
+          class="py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-royalEmerald hover:bg-white flex items-center justify-center gap-2 min-w-0"
+        >
+          <span>📸</span>
+          <span class="truncate">الشواهد</span>
         </button>
 
         <button
           type="button"
           id="nav-btn-coloring"
           onclick="switchTab('coloring')"
-          class="py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-royalEmerald hover:bg-white flex items-center justify-center gap-2"
+          class="py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-royalEmerald hover:bg-white flex items-center justify-center gap-2 min-w-0"
         >
           <span>🎨</span>
-          <span>لوّن لوطنك وحماته</span>
+          <span class="truncate">لوّن لوطنك وحماته</span>
         </button>
 
         <button
           type="button"
           id="nav-btn-stories"
           onclick="switchTab('stories')"
-          class="py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-royalEmerald hover:bg-white flex items-center justify-center gap-2"
+          class="py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-royalEmerald hover:bg-white flex items-center justify-center gap-2 min-w-0"
         >
           <span>📖</span>
-          <span>قصص أبطالنا والاختبار</span>
+          <span class="truncate">قصص أبطالنا والاختبار</span>
         </button>
 
         <button
           type="button"
           id="nav-btn-docs"
           onclick="switchTab('docs')"
-          class="py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-royalEmerald hover:bg-white flex items-center justify-center gap-2"
+          class="col-span-2 sm:col-span-1 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-royalEmerald hover:bg-white flex items-center justify-center gap-2 min-w-0"
         >
           <span>🏅</span>
-          <span>الشهادات والتقرير الرسمي</span>
+          <span class="truncate">الشهادات والتقرير الرسمي</span>
         </button>
       </nav>
     </div>
@@ -628,6 +636,154 @@
 
           <div id="live-wall-list" class="mt-4 space-y-3 max-h-[540px] overflow-y-auto pl-1">
             <!-- Populated in real time from Firestore -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 1B: STUDENT HANDWRITING EVIDENCE UPLOAD & REVIEW ("الشواهد")
+         ======================================================================= -->
+    <section id="tab-panel-evidence" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-card border border-najdiGold/40">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 min-w-0">
+          <div class="min-w-0">
+            <span class="text-xs font-extrabold text-najdiGoldDark">توثيق الأعمال الورقية والمشاركات الكتابية</span>
+            <h2 class="text-xl sm:text-2xl font-black text-royalEmerald font-cairo break-words">
+              الشواهد — صور مشاركات الطالبات بخط اليد 📸
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 break-words">
+              ارفعي صورة أو أكثر لمشاركات الطالبات بخط اليد لتوثيقها في المبادرة وإصدار شهادة الشكر تلقائياً بعد الاعتماد.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 bg-ivorySurface text-royalEmerald border border-najdiGold/50 px-3.5 py-2 rounded-2xl text-xs font-black shrink-0">
+            <span>📁</span>
+            <span>الشواهد المعتمدة: <strong id="evidence-approved-count" class="text-najdiGoldDark">0</strong></span>
+          </span>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Evidence Upload Form (6 Columns) -->
+          <form id="evidence-upload-form" onsubmit="handleEvidenceSubmit(event)" class="lg:col-span-6 bg-ivorySurface rounded-2xl p-4 sm:p-5 border border-najdiGold/35 space-y-4 min-w-0">
+            <div>
+              <label for="ev-author-input" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-1">
+                اسم الطالبة / المشاركة <span class="text-saduTerracotta">*</span>
+              </label>
+              <input
+                type="text"
+                id="ev-author-input"
+                required
+                placeholder="اكتبي اسم الطالبة أو المشاركة..."
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-royalEmerald focus:outline-none focus:ring-2 focus:ring-royalEmerald"
+              />
+            </div>
+
+            <div>
+              <label for="ev-grade-select" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-1">
+                الصف الدراسي / الصفة <span class="text-saduTerracotta">*</span>
+              </label>
+              <select
+                id="ev-grade-select"
+                required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-royalEmerald focus:outline-none focus:ring-2 focus:ring-royalEmerald"
+              >
+                <option value="طالبة الصف الأول">طالبة الصف الأول الابتدائي</option>
+                <option value="طالبة الصف الثاني">طالبة الصف الثاني الابتدائي</option>
+                <option value="طالبة الصف الثالث">طالبة الصف الثالث الابتدائي</option>
+                <option value="طالبة الصف الرابع">طالبة الصف الرابع الابتدائي</option>
+                <option value="طالبة الصف الخامس">طالبة الصف الخامس الابتدائي</option>
+                <option value="طالبة الصف السادس">طالبة الصف السادس الابتدائي</option>
+                <option value="ولية أمر">ولية أمر</option>
+                <option value="معلمة / إدارية">معلمة / إدارية</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ev-files-input" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-1">
+                صور المشاركة بخط اليد (يمكن اختيار أكثر من صورة) <span class="text-saduTerracotta">*</span>
+              </label>
+              <div class="rounded-2xl border-2 border-dashed border-najdiGold bg-white p-4 text-center space-y-2">
+                <p class="text-xs text-slate-600 font-bold">
+                  اختاري صور واضحة للكتابة بخط اليد (PNG / JPG / WEBP) — يتم ضغطها تلقائياً لتناسب الجوال وسرعة الحفظ.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  <label
+                    for="ev-files-input"
+                    class="gold-shimmer-btn hover:brightness-105 text-emeraldDeep font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-goldGlow cursor-pointer transition inline-flex items-center gap-1.5"
+                  >
+                    <span>📤</span>
+                    <span>اختيار / استبدال الصور</span>
+                  </label>
+                  <button
+                    type="button"
+                    id="ev-clear-draft-btn"
+                    onclick="clearEvidenceDraftImages()"
+                    class="hidden bg-rose-50 hover:bg-rose-100 text-saduTerracotta border border-rose-200 font-extrabold text-xs px-3 py-2.5 rounded-xl cursor-pointer transition"
+                  >
+                    إزالة الكل
+                  </button>
+                </div>
+                <input
+                  type="file"
+                  id="ev-files-input"
+                  accept="image/*"
+                  multiple
+                  onchange="handleEvidenceFilesChange(event)"
+                  class="sr-only"
+                />
+              </div>
+              <p id="ev-validation-msg" class="hidden text-xs font-extrabold text-saduTerracotta mt-1.5 break-words"></p>
+            </div>
+
+            <!-- Live Draft Image Thumbnails Preview -->
+            <div id="ev-draft-preview-wrap" class="hidden space-y-2">
+              <div class="flex items-center justify-between text-xs font-extrabold text-royalEmerald">
+                <span>معاينة الصور المحددة (<span id="ev-draft-count">0</span>):</span>
+                <span class="text-[11px] text-slate-500">يمكنكِ حذف أي صورة قبل الإرسال</span>
+              </div>
+              <div id="ev-draft-thumbnails" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <div>
+              <label for="ev-note-input" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-1">
+                ملاحظة أو وصف مختصر للمشاركة (اختياري)
+              </label>
+              <textarea
+                id="ev-note-input"
+                rows="2"
+                maxlength="200"
+                placeholder="مثال: لوحة بخط اليد تتضمن دعاءً لحماة الحدود..."
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-royalEmerald"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              id="ev-submit-btn"
+              class="w-full bg-royalEmerald hover:bg-emeraldMid text-white font-black py-3.5 px-5 rounded-2xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>اعتماد الشاهد وإصدار شهادة الشكر</span>
+              <span class="text-najdiGold">✦</span>
+            </button>
+          </form>
+
+          <!-- Evidence Gallery & Coordinator Review Panel (6 Columns) -->
+          <div class="lg:col-span-6 space-y-4 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div class="min-w-0">
+                <span class="text-xs font-extrabold text-najdiGoldDark">سجل الشواهد المرفوعة</span>
+                <h3 class="text-lg sm:text-xl font-black text-royalEmerald font-cairo break-words">
+                  معرض شواهد المشاركات بخط اليد
+                </h3>
+              </div>
+              <span id="ev-review-badge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-ivorySurface text-royalEmerald border border-slate-200">
+                عرض الشواهد المعتمدة
+              </span>
+            </div>
+
+            <div id="evidence-gallery-list" class="space-y-3.5 max-h-[620px] overflow-y-auto pl-1">
+              <!-- Populated via JS -->
+            </div>
           </div>
         </div>
       </div>
@@ -1201,19 +1357,29 @@
                 </tr>
                 <tr>
                   <th class="border border-slate-300 bg-ivorySurface text-royalEmerald font-black p-3 text-center">الشواهد</th>
-                  <td class="border border-slate-300 p-3">
+                  <td class="border border-slate-300 p-3 space-y-3">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
                       <div class="border border-slate-200 rounded-xl p-2.5 bg-royalEmerald text-white">
                         <div class="text-[11px] font-bold text-najdiGoldLight">شاهد (١): درع العز</div>
                         <div class="text-base font-black mt-0.5"><span id="rep-ev-stars">0</span> / 100 نجمة</div>
                       </div>
                       <div class="border border-slate-200 rounded-xl p-2.5 bg-ivorySurface">
-                        <div class="text-[11px] font-extrabold text-royalEmerald">شاهد (٢): بطاقات الإهداء</div>
-                        <div class="text-xs font-bold text-slate-600 mt-0.5">مولّد بطاقات PNG فورية</div>
+                        <div class="text-[11px] font-extrabold text-royalEmerald">شاهد (٢): مشاركات خط اليد</div>
+                        <div class="text-base font-black text-royalEmerald mt-0.5"><span id="rep-ev-handwriting-count">0</span> شاهد معتمد</div>
                       </div>
                       <div class="border border-slate-200 rounded-xl p-2.5 bg-ivorySurface">
                         <div class="text-[11px] font-extrabold text-royalEmerald">شاهد (٣): ركن التلوين</div>
-                        <div class="text-xs font-bold text-slate-600 mt-0.5">٣ لوحات وطنية تفاعلية</div>
+                        <div class="text-xs font-bold text-slate-600 mt-1">٣ لوحات وطنية تفاعلية</div>
+                      </div>
+                    </div>
+
+                    <!-- Coordinator Handwriting Evidence Gallery Inside Report -->
+                    <div class="pt-2 border-t border-slate-200">
+                      <div class="text-xs font-black text-royalEmerald mb-2">
+                        نماذج وصور مشاركات الطالبات بخط اليد المعتمدة:
+                      </div>
+                      <div id="rep-handwriting-gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <p class="text-xs text-slate-500 font-bold col-span-full">لا توجد شواهد خط يد معتمدة حتى الآن.</p>
                       </div>
                     </div>
                   </td>
@@ -1387,6 +1553,7 @@
       collection,
       addDoc,
       deleteDoc,
+      updateDoc,
       doc,
       onSnapshot,
       serverTimestamp
@@ -1395,9 +1562,8 @@
     // Constants
     const SHIELD_GOAL = 100;
     const ADMIN_PIN = '9904';
-
-    const GRADE_CATEGORIES = [
-      { key: 'طالبة الصف الأول', label: 'الصف الأول' },
+    const EVIDENCE_STORAGE_KEY = 'ya_mal_al_izz_1448_handwriting_evidence_v1';
+    const MAX_EVIDENCE_IMAGES = 6;
       { key: 'طالبة الصف الثاني', label: 'الصف الثاني' },
       { key: 'طالبة الصف الثالث', label: 'الصف الثالث' },
       { key: 'طالبة الصف الرابع', label: 'الصف الرابع' },
@@ -1453,6 +1619,8 @@
 
     // State
     let messagesList = [];
+    let evidenceList = [];
+    let draftEvidenceImages = [];
     let isShieldPreviewOn = false;
     let isAdminActive = false;
     let earnedParticipantName = '';
@@ -1558,6 +1726,35 @@
               statusText.textContent = 'تعذر التحديث التلقائي';
             }
           );
+
+          const evColRef = collection(db, 'artifacts', appId, 'public', 'data', 'evidence');
+          onSnapshot(
+            evColRef,
+            (evSnap) => {
+              const cloudEv = [];
+              evSnap.forEach((docSnap) => {
+                const d = docSnap.data();
+                cloudEv.push({
+                  id: docSnap.id,
+                  author: d.author || '',
+                  grade: d.grade || 'طالبة الصف الأول',
+                  note: d.note || '',
+                  images: Array.isArray(d.images) ? d.images : [],
+                  status: d.status === 'pending' ? 'pending' : 'approved',
+                  createdMillis: d.createdMillis || 0
+                });
+              });
+              if (cloudEv.length > 0) {
+                cloudEv.sort((a, b) => b.createdMillis - a.createdMillis);
+                evidenceList = cloudEv;
+                saveEvidenceToLocalStorage(evidenceList);
+                syncAllUI();
+              }
+            },
+            (err) => {
+              console.warn('Evidence snapshot fallback to localStorage:', err);
+            }
+          );
         });
       } catch (error) {
         console.error('Cloud init error:', error);
@@ -1565,229 +1762,403 @@
       }
     }
 
-    window.handleMessageSubmit = async function (e) {
-      e.preventDefault();
-      const authorEl = document.getElementById('msg-author-input');
-      const gradeEl = document.getElementById('msg-grade-select');
-      const bodyEl = document.getElementById('msg-body-input');
-      const btnEl = document.getElementById('msg-submit-btn');
+    // =========================================================================
+    // 2B. STUDENT HANDWRITING EVIDENCE UPLOAD, COMPRESSION & STORAGE
+    // =========================================================================
+    function loadEvidenceFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(EVIDENCE_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map((item) => ({
+          id: item.id || ('ev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+          author: item.author || '',
+          grade: item.grade || 'طالبة الصف الأول',
+          note: item.note || '',
+          images: Array.isArray(item.images) ? item.images : [],
+          status: item.status === 'pending' ? 'pending' : 'approved',
+          createdMillis: item.createdMillis || Date.now()
+        }));
+      } catch (e) {
+        console.warn('Failed reading localStorage evidence:', e);
+        return [];
+      }
+    }
 
-      const author = authorEl.value.trim();
-      const grade = gradeEl.value;
-      const text = bodyEl.value.trim();
+    function saveEvidenceToLocalStorage(list) {
+      try {
+        localStorage.setItem(EVIDENCE_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.warn('localStorage quota/storage issue:', e);
+        showToast('تنبيه: المساحة التخزينية للمتصفح ممتلئة، يُنصح بتقليل عدد الصور.');
+      }
+    }
 
-      if (!author || !text) {
-        showToast('يرجى كتابة الاسم ونص الرسالة أولاً.');
+    function setEvidenceValidationError(messageText) {
+      const errEl = document.getElementById('ev-validation-msg');
+      if (!messageText) {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      } else {
+        errEl.textContent = messageText;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function compressImageFileToDataUrl(file, maxDimension = 1100, quality = 0.76) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type || !file.type.startsWith('image/')) {
+          reject(new Error('INVALID_TYPE'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              let width = img.width || maxDimension;
+              let height = img.height || maxDimension;
+              if (width > maxDimension || height > maxDimension) {
+                if (width >= height) {
+                  height = Math.round((height * maxDimension) / width);
+                  width = maxDimension;
+                } else {
+                  width = Math.round((width * maxDimension) / height);
+                  height = maxDimension;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, width);
+              canvas.height = Math.max(1, height);
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+              const compressed = canvas.toDataURL('image/jpeg', quality);
+              resolve({
+                src: compressed,
+                name: file.name || 'handwriting.jpg'
+              });
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.onerror = () => reject(new Error('LOAD_ERROR'));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error('READ_ERROR'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handleEvidenceFilesChange = async function (event) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = '';
+      setEvidenceValidationError('');
+
+      if (files.length === 0) return;
+
+      const validFiles = files.filter((f) => f.type && f.type.startsWith('image/'));
+      if (validFiles.length === 0) {
+        setEvidenceValidationError('يرجى اختيار ملفات صور صحيحة (مثل JPG أو PNG أو WEBP).');
         return;
       }
 
-      btnEl.disabled = true;
-      btnEl.classList.add('opacity-70');
+      if (validFiles.length < files.length) {
+        setEvidenceValidationError('تم استبعاد ملفات غير مدعومة، وتم قبول الصور فقط.');
+      }
 
-      const newEntry = {
+      const availableSlots = MAX_EVIDENCE_IMAGES - draftEvidenceImages.length;
+      if (availableSlots <= 0) {
+        setEvidenceValidationError(`الحد الأقصى هو ${MAX_EVIDENCE_IMAGES} صور في المشاركة الواحدة. احذفي صورة لإضافة أخرى.`);
+        return;
+      }
+
+      const filesToProcess = validFiles.slice(0, availableSlots);
+      if (validFiles.length > availableSlots) {
+        setEvidenceValidationError(`تمت إضافة أول ${availableSlots} صور فقط (الحد الأقصى ${MAX_EVIDENCE_IMAGES} صور لكل مشاركة).`);
+      }
+
+      try {
+        for (const file of filesToProcess) {
+          if (file.size > 15 * 1024 * 1024) {
+            setEvidenceValidationError('حجم إحدى الصور كبير جداً، يرجى اختيار صورة أقل من 15 ميجابايت.');
+            continue;
+          }
+          const processed = await compressImageFileToDataUrl(file);
+          draftEvidenceImages.push({
+            id: 'draft-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            name: processed.name,
+            src: processed.src
+          });
+        }
+        renderDraftEvidencePreviews();
+      } catch (err) {
+        console.error('Image compression error:', err);
+        setEvidenceValidationError('تعذر معالجة الصورة المختارة، يرجى تجربة صورة أخرى.');
+      }
+    };
+
+    function renderDraftEvidencePreviews() {
+      const wrap = document.getElementById('ev-draft-preview-wrap');
+      const grid = document.getElementById('ev-draft-thumbnails');
+      const countEl = document.getElementById('ev-draft-count');
+      const clearBtn = document.getElementById('ev-clear-draft-btn');
+
+      countEl.textContent = draftEvidenceImages.length;
+      if (draftEvidenceImages.length === 0) {
+        wrap.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+
+      grid.innerHTML = draftEvidenceImages
+        .map(
+          (imgObj, idx) => `
+            <div class="relative rounded-xl overflow-hidden border border-najdiGold bg-white shadow-2xs aspect-[4/3]">
+              <img src="${imgObj.src}" alt="${escapeHtml(imgObj.name)}" class="w-full h-full object-cover" />
+              <button
+                type="button"
+                onclick="removeDraftEvidenceImage(${idx})"
+                title="حذف الصورة"
+                class="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-saduTerracotta text-white text-xs font-black flex items-center justify-center shadow cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    window.removeDraftEvidenceImage = function (idx) {
+      draftEvidenceImages.splice(idx, 1);
+      setEvidenceValidationError('');
+      renderDraftEvidencePreviews();
+    };
+
+    window.clearEvidenceDraftImages = function () {
+      draftEvidenceImages = [];
+      setEvidenceValidationError('');
+      renderDraftEvidencePreviews();
+    };
+
+    window.handleEvidenceSubmit = async function (e) {
+      e.preventDefault();
+      const authorEl = document.getElementById('ev-author-input');
+      const gradeEl = document.getElementById('ev-grade-select');
+      const noteEl = document.getElementById('ev-note-input');
+      const submitBtn = document.getElementById('ev-submit-btn');
+
+      const author = authorEl.value.trim();
+      const grade = gradeEl.value;
+      const note = noteEl.value.trim();
+
+      if (!author) {
+        setEvidenceValidationError('يرجى كتابة اسم الطالبة أو المشاركة أولاً.');
+        authorEl.focus();
+        return;
+      }
+
+      if (draftEvidenceImages.length === 0) {
+        setEvidenceValidationError('يرجى اختيار صورة واحدة على الأقل لمشاركة الطالبة بخط اليد.');
+        return;
+      }
+
+      setEvidenceValidationError('');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-70');
+
+      const newEvidence = {
+        id: 'ev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         author,
         grade,
-        text,
+        note,
+        images: draftEvidenceImages.map((d) => ({ name: d.name, src: d.src })),
+        status: 'approved',
         createdMillis: Date.now()
       };
 
       try {
-        if (!db || !currentUser) {
-          messagesList.unshift({ id: 'local-' + Date.now(), ...newEntry });
-          syncAllUI();
-        } else {
-          const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'messages');
-          await addDoc(colRef, {
-            ...newEntry,
-            createdAt: serverTimestamp(),
-            uid: currentUser.uid
-          });
+        evidenceList.unshift(newEvidence);
+        saveEvidenceToLocalStorage(evidenceList);
+
+        if (db && currentUser) {
+          try {
+            const evColRef = collection(db, 'artifacts', appId, 'public', 'data', 'evidence');
+            await addDoc(evColRef, {
+              author: newEvidence.author,
+              grade: newEvidence.grade,
+              note: newEvidence.note,
+              images: newEvidence.images,
+              status: newEvidence.status,
+              createdMillis: newEvidence.createdMillis,
+              createdAt: serverTimestamp(),
+              uid: currentUser.uid
+            });
+          } catch (cloudErr) {
+            console.warn('Cloud evidence sync skipped, saved locally:', cloudErr);
+          }
         }
 
-        // Grant earned certificate automatically upon submitting a loyalty message
+        // Unlock certificate automatically upon submitting valid handwritten participation evidence
         earnedParticipantName = author;
         syncCertificateAccessUI();
 
         authorEl.value = '';
-        bodyEl.value = '';
-        document.getElementById('msg-char-count').textContent = '0';
-        isShieldPreviewOn = false;
+        noteEl.value = '';
+        draftEvidenceImages = [];
+        renderDraftEvidencePreviews();
+        syncAllUI();
 
-        showToast(`شكراً ${author}! أُضيئت نجمة في درع العز وظهرت شهادتكِ تلقائياً.`);
+        showToast(`تم توثيق مشاركة ${author} بخط اليد وإصدار شهادة الشكر تلقائياً!`);
         switchTab('docs');
         switchDocSubView('certs');
         setTimeout(() => {
           document.getElementById('single-cert-preview')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }, 160);
       } catch (err) {
-        console.error('Submit error:', err);
-        showToast('حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.');
+        console.error('Evidence submit error:', err);
+        setEvidenceValidationError('حدث خطأ أثناء حفظ الشاهد، يرجى المحاولة مرة أخرى.');
       } finally {
-        btnEl.disabled = false;
-        btnEl.classList.remove('opacity-70');
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-70');
       }
     };
 
-    window.deleteCloudMsg = async function (docId) {
+    window.toggleEvidenceApproval = async function (evId) {
       if (!isAdminActive) return;
-      try {
-        if (db && currentUser && !docId.startsWith('local-')) {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'messages', docId));
-        } else {
-          messagesList = messagesList.filter((m) => m.id !== docId);
-          syncAllUI();
+      const target = evidenceList.find((item) => item.id === evId);
+      if (!target) return;
+      const nextStatus = target.status === 'approved' ? 'pending' : 'approved';
+      target.status = nextStatus;
+      saveEvidenceToLocalStorage(evidenceList);
+      syncAllUI();
+
+      if (db && currentUser && !evId.startsWith('ev-')) {
+        try {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'evidence', evId), { status: nextStatus });
+        } catch (e) {
+          console.warn('Cloud status update error:', e);
         }
-        showToast('تم حذف الرسالة وتحديث الدرع ولوحة الشرف.');
-      } catch (err) {
-        console.error('Delete error:', err);
-        showToast('تعذر حذف الرسالة.');
       }
+      showToast(nextStatus === 'approved' ? 'تم اعتماد الشاهد وإدراجه في التقرير.' : 'تم تعليق الشاهد مؤقتاً.');
     };
 
-    // =========================================================================
-    // 3. SYNC SHIELD, CLASS LEADERBOARD, WALL & REPORT STATS
-    // =========================================================================
-    function syncAllUI() {
-      updateShieldUI();
-      renderClassLeaderboard();
-      renderMessageWall();
-      updateReportStats();
-      syncCertificateAccessUI();
-      document.getElementById('batch-certs-count').textContent = messagesList.length;
-    }
+    window.deleteEvidenceItem = async function (evId) {
+      if (!isAdminActive) return;
+      evidenceList = evidenceList.filter((item) => item.id !== evId);
+      saveEvidenceToLocalStorage(evidenceList);
+      syncAllUI();
 
-    function syncCertificateAccessUI() {
-      const nameInput = document.getElementById('cert-custom-name');
-      const lockHint = document.getElementById('cert-lock-hint');
-      const lockedNotice = document.getElementById('cert-locked-notice');
-      const printContainer = document.getElementById('certs-print-container');
-      const batchBtn = document.getElementById('print-batch-certs-btn');
-      const reportTabBtn = document.getElementById('doc-tab-report');
-
-      if (isAdminActive) {
-        reportTabBtn.classList.remove('hidden');
-        batchBtn.classList.remove('hidden');
-        nameInput.readOnly = false;
-        nameInput.classList.remove('bg-slate-100');
-        nameInput.classList.add('bg-ivorySurface');
-        lockHint.textContent = 'وضع الإدارة مفعّل: يمكنكِ كتابة أي اسم أو طباعة شهادات جميع المشاركات.';
-
-        if (!nameInput.value.trim()) {
-          nameInput.value = earnedParticipantName || (messagesList[0]?.author || '');
+      if (db && currentUser && !evId.startsWith('ev-')) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'evidence', evId));
+        } catch (e) {
+          console.warn('Cloud delete error:', e);
         }
-        lockedNotice.classList.add('hidden');
-        printContainer.classList.remove('hidden');
-        updateSingleCertPreview();
+      }
+      showToast('تم حذف الشاهد من السجل.');
+    };
+
+    function renderEvidenceGallery() {
+      const container = document.getElementById('evidence-gallery-list');
+      const approvedCountEl = document.getElementById('evidence-approved-count');
+      const reviewBadge = document.getElementById('ev-review-badge');
+
+      const approvedItems = evidenceList.filter((item) => item.status !== 'pending');
+      approvedCountEl.textContent = approvedItems.length;
+
+      const visibleItems = isAdminActive ? evidenceList : approvedItems;
+      reviewBadge.textContent = isAdminActive
+        ? `مراجعة الرائدة (${evidenceList.length} سجل)`
+        : `الشواهد المعتمدة (${approvedItems.length})`;
+
+      if (visibleItems.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border-2 border-dashed border-najdiGold/50 bg-ivorySurface p-7 text-center">
+            <div class="text-3xl mb-2">📸</div>
+            <h4 class="text-base font-black text-royalEmerald">لم تُرفع صور مشاركات بخط اليد بعد</h4>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-md mx-auto">
+              استخدمي النموذج المجاور لرفع صور كتابات الطالبات بخط اليد وتوثيقها ضمن شواهد المبادرة.
+            </p>
+          </div>
+        `;
         return;
       }
 
-      // Regular visitor mode: report is hidden, batch print is hidden, certificate unlocked only after submitting a message
-      reportTabBtn.classList.add('hidden');
-      batchBtn.classList.add('hidden');
-      nameInput.readOnly = true;
-      nameInput.classList.remove('bg-ivorySurface');
-      nameInput.classList.add('bg-slate-100');
-      lockHint.textContent = 'تُصدر الشهادة تلقائياً بمجرد كتابة وإرسال رسالة الوفاء في «درع العز وجدار الوفاء».';
-
-      if (earnedParticipantName) {
-        nameInput.value = earnedParticipantName;
-        lockedNotice.classList.add('hidden');
-        printContainer.classList.remove('hidden');
-        updateSingleCertPreview();
-      } else {
-        nameInput.value = '';
-        lockedNotice.classList.remove('hidden');
-        printContainer.classList.add('hidden');
-      }
-    }
-
-    function updateShieldUI() {
-      const count = messagesList.length;
-      const litCount = isShieldPreviewOn ? 100 : Math.min(count, SHIELD_GOAL);
-      const pct = Math.round((litCount / SHIELD_GOAL) * 100);
-
-      for (let i = 0; i < 100; i++) {
-        const star = document.getElementById(`shield-unit-${i}`);
-        if (!star) continue;
-        if (i < litCount) {
-          star.classList.remove('unlit');
-          star.classList.add('lit');
-        } else {
-          star.classList.remove('lit');
-          star.classList.add('unlit');
-        }
-      }
-
-      document.getElementById('shield-lit-num').textContent = isShieldPreviewOn ? 100 : count;
-      document.getElementById('shield-progress-bar').style.width = `${pct}%`;
-      document.getElementById('shield-pct-text').textContent = `${pct}%`;
-
-      const statusChip = document.getElementById('shield-status-chip');
-      const motMsg = document.getElementById('shield-motivation-msg');
-
-      if (isShieldPreviewOn) {
-        statusChip.textContent = 'معاينة الاكتمال ✨';
-        motMsg.textContent = 'هكذا يبدو درع العز مكتمل الإضاءة بـ ١٠٠ نجمة ذهبية!';
-      } else if (count >= SHIELD_GOAL) {
-        statusChip.textContent = 'اكتمل الدرع بنجاح 🌟';
-        motMsg.textContent = 'ما شاء الله! اكتملت نجوم درع العز الـ ١٠٠ ببصمات وفاء الابتدائية الرابعة برياض الخبراء!';
-      } else if (count > 0) {
-        statusChip.textContent = `متبقي ${SHIELD_GOAL - count} نجمة`;
-        motMsg.textContent = `رائع! أضاءت طالبات ومنسوبات المدرسة ${count} نجمة في درع الوطن حتى الآن.`;
-      } else {
-        statusChip.textContent = 'بانتظار أول بصمة';
-        motMsg.textContent = 'كل رسالة وفاء تكتبها طالبة أو ولية أمر تضيء نجمة ذهبية جديدة في درع الوطن!';
-      }
-    }
-
-    window.toggleShieldPreview = function () {
-      isShieldPreviewOn = !isShieldPreviewOn;
-      document.getElementById('shield-preview-btn').textContent = isShieldPreviewOn
-        ? 'إيقاف المعاينة'
-        : '✨ معاينة اكتمال الدرع';
-      updateShieldUI();
-    };
-
-    window.focusMessageForm = function () {
-      document.getElementById('message-form-section').scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => document.getElementById('msg-author-input').focus(), 350);
-    };
-
-    function renderClassLeaderboard() {
-      const container = document.getElementById('class-leaderboard-list');
-      const total = messagesList.length;
-
-      const counts = GRADE_CATEGORIES.map((cat) => {
-        const c = messagesList.filter((m) => m.grade === cat.key).length;
-        return { ...cat, count: c };
-      });
-
-      const maxCount = Math.max(1, ...counts.map((x) => x.count));
-      const sortedForLeader = [...counts].sort((a, b) => b.count - a.count);
-
-      const leaderBadge = document.getElementById('leading-class-badge');
-      if (total === 0) {
-        leaderBadge.textContent = 'لم يبدأ السباق بعد';
-      } else {
-        leaderBadge.textContent = `${sortedForLeader[0].label} (${sortedForLeader[0].count} مشاركة)`;
-      }
-
-      container.innerHTML = counts
+      container.innerHTML = visibleItems
         .map((item) => {
-          const widthPct = total === 0 ? 0 : Math.round((item.count / maxCount) * 100);
+          const isApproved = item.status !== 'pending';
+          const statusBadge = isAdminActive
+            ? `<span class="text-[11px] font-black px-2.5 py-0.5 rounded-full ${
+                isApproved ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'
+              }">${isApproved ? 'معتمد' : 'بانتظار المراجعة'}</span>`
+            : '';
+
+          const adminControls = isAdminActive
+            ? `
+              <div class="flex items-center gap-1.5 mt-3 pt-2.5 border-t border-slate-200/80">
+                <button
+                  type="button"
+                  onclick="toggleEvidenceApproval('${escapeJs(item.id)}')"
+                  class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg border cursor-pointer ${
+                    isApproved
+                      ? 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100'
+                      : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'
+                  }"
+                >
+                  ${isApproved ? 'تعليق الاعتماد' : 'اعتماد الشاهد'}
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteEvidenceItem('${escapeJs(item.id)}')"
+                  class="text-[11px] font-extrabold text-saduTerracotta bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg border border-rose-200 cursor-pointer"
+                >
+                  حذف
+                </button>
+              </div>
+            `
+            : '';
+
+          const thumbsHtml = (item.images || [])
+            .map(
+              (img) => `
+                <a href="${img.src}" target="_blank" rel="noopener noreferrer" class="block rounded-xl overflow-hidden border border-najdiGold/50 bg-white aspect-[4/3]">
+                  <img src="${img.src}" alt="${escapeHtml(item.author)}" class="w-full h-full object-cover" />
+                </a>
+              `
+            )
+            .join('');
+
           return `
-            <div>
-              <div class="flex items-center justify-between text-xs font-extrabold mb-1">
-                <span class="text-slate-700">${escapeHtml(item.label)}</span>
-                <span class="text-royalEmerald">${item.count}</span>
+            <article class="bg-ivorySurface border border-slate-200/90 hover:border-najdiGold rounded-2xl p-4 transition min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-black text-royalEmerald text-sm break-words">${escapeHtml(item.author)}</div>
+                  <div class="text-[11px] font-bold text-najdiGoldDark">${escapeHtml(item.grade)}</div>
+                </div>
+                ${statusBadge}
               </div>
-              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                <div
-                  class="h-full bg-royalEmerald rounded-full transition-all duration-500"
-                  style="width: ${widthPct}%;"
-                ></div>
+
+              ${
+                item.note
+                  ? `<p class="mt-2 text-xs text-slate-700 font-semibold bg-white p-2.5 rounded-xl border border-slate-100 break-words">${escapeHtml(item.note)}</p>`
+                  : ''
+              }
+
+              <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${thumbsHtml}
               </div>
-            </div>
+
+              ${adminControls}
+            </article>
           `;
         })
         .join('');
@@ -1863,13 +2234,17 @@
     };
 
     // =========================================================================
-    // 4. INSTANT GIFT CARD PNG GENERATOR (CANVAS)
+    // 3. SYNC SHIELD, CLASS LEADERBOARD, WALL, EVIDENCE & REPORT STATS
     // =========================================================================
-    window.openGiftCardByIndex = function (idx, filter) {
-      const list = filter === 'all' ? messagesList : messagesList.filter((m) => m.grade === filter);
-      if (list[idx]) {
-        openGiftCardModal(list[idx]);
-      }
+    function syncAllUI() {
+      updateShieldUI();
+      renderClassLeaderboard();
+      renderMessageWall();
+      renderEvidenceGallery();
+      updateReportStats();
+      syncCertificateAccessUI();
+      document.getElementById('batch-certs-count').textContent = messagesList.length;
+    }
     };
 
     function openGiftCardModal(msgObj) {
@@ -2572,10 +2947,34 @@
     function updateReportStats() {
       const total = messagesList.length;
       const pct = Math.min(100, Math.round((Math.min(total, SHIELD_GOAL) / SHIELD_GOAL) * 100));
+      const approvedEvidence = evidenceList.filter((item) => item.status !== 'pending');
 
       document.getElementById('rep-stat-total').textContent = total;
       document.getElementById('rep-stat-pct').textContent = `${pct}%`;
       document.getElementById('rep-ev-stars').textContent = Math.min(total, SHIELD_GOAL);
+      document.getElementById('rep-ev-handwriting-count').textContent = approvedEvidence.length;
+
+      const galleryEl = document.getElementById('rep-handwriting-gallery');
+      if (approvedEvidence.length === 0) {
+        galleryEl.innerHTML = `<p class="text-xs text-slate-500 font-bold col-span-full">لا توجد شواهد خط يد معتمدة حتى الآن.</p>`;
+      } else {
+        const cards = [];
+        approvedEvidence.forEach((evItem) => {
+          (evItem.images || []).forEach((imgObj) => {
+            cards.push(`
+              <div class="border border-najdiGold/50 rounded-xl p-2 bg-ivorySurface text-center min-w-0">
+                <img src="${imgObj.src}" alt="${escapeHtml(evItem.author)}" class="evidence-print-thumb w-full h-36 object-cover rounded-lg border border-slate-200" />
+                <div class="text-xs font-black text-royalEmerald mt-1.5 truncate">${escapeHtml(evItem.author)}</div>
+                <div class="text-[11px] font-bold text-slate-600 truncate">${escapeHtml(evItem.grade)}</div>
+                ${evItem.note ? `<div class="text-[11px] text-slate-700 mt-0.5 break-words">${escapeHtml(evItem.note)}</div>` : ''}
+              </div>
+            `);
+          });
+        });
+        galleryEl.innerHTML = cards.length > 0
+          ? cards.join('')
+          : `<p class="text-xs text-slate-500 font-bold col-span-full">لا توجد شواهد خط يد معتمدة حتى الآن.</p>`;
+      }
 
       const breakdownEl = document.getElementById('rep-stat-breakdown');
       if (total === 0) {
@@ -2605,16 +3004,16 @@
     // 8. NAVIGATION TABS, ADMIN & HELPERS
     // =========================================================================
     window.switchTab = function (tabKey) {
-      const panels = ['shield', 'coloring', 'stories', 'docs'];
+      const panels = ['shield', 'evidence', 'coloring', 'stories', 'docs'];
       panels.forEach((key) => {
         const panel = document.getElementById(`tab-panel-${key}`);
         const btn = document.getElementById(`nav-btn-${key}`);
         if (key === tabKey) {
           panel.classList.remove('hidden');
-          btn.className = 'py-3 px-3 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer bg-royalEmerald text-white shadow-xs flex items-center justify-center gap-2';
+          btn.className = 'py-3 px-3 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer bg-royalEmerald text-white shadow-xs flex items-center justify-center gap-2 min-w-0';
         } else {
           panel.classList.add('hidden');
-          btn.className = 'py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-royalEmerald hover:bg-white flex items-center justify-center gap-2';
+          btn.className = 'py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-royalEmerald hover:bg-white flex items-center justify-center gap-2 min-w-0';
         }
       });
 
@@ -2713,6 +3112,7 @@
       const today = new Date().toISOString().split('T')[0];
       document.getElementById('rep-date-picker').value = today;
 
+      evidenceList = loadEvidenceFromLocalStorage();
       buildShield100Stars();
       initColoringStudio();
       renderQuiz();
