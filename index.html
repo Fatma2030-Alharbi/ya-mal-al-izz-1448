@@ -45,7 +45,7 @@
   </script>
 
   <style>
-    /* Clean formal palette and RTL base */
+    /* Clean formal heritage palette and RTL typography */
     body {
       font-family: 'Cairo', 'Tajawal', sans-serif;
       background-color: #FAF9F5;
@@ -53,14 +53,14 @@
       overflow-x: hidden;
     }
 
-    /* Clean formal green-and-gold border strip */
+    /* Official Saudi green & gold border strip */
     .heritage-border-strip {
       height: 8px;
       width: 100%;
       background: linear-gradient(90deg, #0D3B2E 0%, #0D3B2E 45%, #D4A843 45%, #D4A843 55%, #0D3B2E 55%, #0D3B2E 100%);
     }
 
-    /* Official green-and-gold certificate frame */
+    /* Official certificate frame */
     .official-cert-frame {
       background: linear-gradient(180deg, #FFFFFF 0%, #FCF9F0 100%);
       border: 3px solid #0D3B2E;
@@ -78,12 +78,12 @@
       background: linear-gradient(110deg, #B38625 0%, #E7CA74 45%, #D4A843 70%, #B38625 100%);
     }
 
-    /* Dedicated print stage hidden on screen */
+    /* Dedicated print output stage hidden on screen */
     #print-output-stage {
       display: none;
     }
 
-    /* Print & PDF output rules for iPhone Safari, Chrome, and desktop */
+    /* Print & Save as PDF rules for iPhone Safari/Chrome and desktop */
     @media print {
       @page {
         size: A4 portrait;
@@ -149,7 +149,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Non-blocking Notification Banner -->
+  <!-- Non-blocking Toast Alert Banner -->
   <div
     id="toast-banner"
     role="status"
@@ -167,17 +167,20 @@
   </div>
 
   <!-- =====================================================================
-       HEADER: OFFICIAL SCHOOL IDENTITY & NAVIGATION TABS
+       1) HEADER & IDENTITY
        ===================================================================== -->
   <header class="bg-white border-b border-najdiGold/40 no-print">
     <div class="heritage-border-strip"></div>
 
-    <!-- Top Utility Bar -->
+    <!-- Top Identity & Quick Actions Bar -->
     <div class="bg-ivorySurface border-b border-slate-200/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap items-center gap-2">
           <span class="bg-royalEmerald text-white px-3 py-1 rounded-full font-bold">
-            وزارة التعليم • الإدارة العامة للتعليم بالقصيم
+            المملكة العربية السعودية • وزارة التعليم
+          </span>
+          <span class="bg-emeraldMid text-white px-3 py-1 rounded-full font-bold">
+            الإدارة العامة للتعليم بالقصيم
           </span>
           <span class="bg-najdiGoldLight/50 text-royalEmerald border border-najdiGold/60 px-3 py-1 rounded-full font-extrabold">
             الابتدائية الرابعة برياض الخبراء • 1448هـ
@@ -204,7 +207,7 @@
       </div>
     </div>
 
-    <!-- Main Initiative Title & Leadership Credits -->
+    <!-- Main Initiative Title & Governance Credits -->
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
@@ -215,7 +218,7 @@
             مبادرة «يا مال العز» الرقمية • 1448هـ
           </h1>
           <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-1">
-            منصة وفاء واعتزاز لحماة الوطن تشمل رسائل الوفاء، التلوين الوطني، العبارات الوطنية، الشواهد بخط اليد، والشهادات الفورية.
+            منصة وطنية تفاعلية للوفاء والاعتزاز بحماة الوطن تضم رسالة وفاء، لوّن لوطنك، اقتراح عبارة وطنية، رسالة خطية، والشهادات الفورية.
           </p>
         </div>
 
@@ -235,15 +238,15 @@
         </div>
       </div>
 
-      <!-- Primary Navigation Tabs -->
-      <nav aria-label="أقسام المنصة" class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 bg-ivorySurface p-2 rounded-2xl border border-slate-200">
+      <!-- Navigation Tabs -->
+      <nav aria-label="أقسام المبادرة" class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 bg-ivorySurface p-2 rounded-2xl border border-slate-200">
         <button
           type="button"
           data-tab="loyalty"
           id="tab-btn-loyalty"
           class="platform-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer bg-royalEmerald text-white"
         >
-          رسائل الوفاء
+          رسالة وفاء
         </button>
 
         <button
@@ -252,7 +255,7 @@
           id="tab-btn-coloring"
           class="platform-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-royalEmerald hover:bg-white"
         >
-          لوّن لوطنك
+          لون لوطنك
         </button>
 
         <button
@@ -305,7 +308,7 @@
       class="hidden bg-white border-2 border-najdiGold rounded-2xl p-4 shadow-card flex-col sm:flex-row sm:items-center justify-between gap-3 no-print"
     >
       <div class="text-xs sm:text-sm font-bold text-royalEmerald">
-        تم اعتماد مشاركة <strong id="unlocked-participant-name" class="text-najdiGoldDark font-black"></strong> وتم فتح شهادة الشكر والتقدير تلقائياً.
+        تم تسجيل مشاركة <strong id="unlocked-participant-name" class="text-najdiGoldDark font-black"></strong> وتم فتح شهادة الشكر والتقدير تلقائياً.
       </div>
       <button
         type="button"
@@ -317,7 +320,7 @@
     </div>
 
     <!-- -------------------------------------------------------------------
-         1) رسائل الوفاء (LOYALTY MESSAGES SECTION)
+         TAB 1: رسالة وفاء (LOYALTY MESSAGE SUBMISSION + UNLOCK)
          ------------------------------------------------------------------- -->
     <section id="section-loyalty" class="platform-section grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-najdiGold/40">
@@ -364,7 +367,7 @@
           </div>
 
           <div>
-            <span class="block text-xs font-extrabold text-slate-700 mb-2">عبارات وفاء جاهزة (اختيار سريع):</span>
+            <span class="block text-xs font-extrabold text-slate-700 mb-2">عبارات وفاء جاهزة (تعبئة سريعة):</span>
             <div id="loyalty-ready-phrases" class="space-y-1.5"></div>
           </div>
 
@@ -408,7 +411,7 @@
     </section>
 
     <!-- -------------------------------------------------------------------
-         2) لوّن لوطنك (INTERACTIVE COLORING CANVAS)
+         TAB 2: لون لوطنك (INTERACTIVE COLORING CANVAS)
          ------------------------------------------------------------------- -->
     <section id="section-coloring" class="platform-section hidden bg-white rounded-3xl p-5 sm:p-7 shadow-card border border-najdiGold/40 space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
@@ -438,7 +441,10 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-4 bg-ivorySurface rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-4">
           <div>
-            <span class="block text-xs font-extrabold text-slate-700 mb-2">لوحة الألوان:</span>
+            <div class="flex items-center justify-between text-xs font-extrabold text-slate-700 mb-2">
+              <span>لوحة الألوان:</span>
+              <span id="active-color-label" class="text-royalEmerald">أخضر ملكي</span>
+            </div>
             <div id="coloring-swatches" class="grid grid-cols-4 gap-2"></div>
           </div>
 
@@ -522,14 +528,14 @@
             ></canvas>
           </div>
           <p class="text-xs text-slate-500 font-semibold text-center">
-            يعمل باللمس المباشر والماوس مع حفظ نسخة تلقائية في إحصاءات التقرير.
+            يعمل باللمس المباشر والماوس مع احتساب العمل ضمن إحصاءات التقرير الإداري.
           </p>
         </div>
       </div>
     </section>
 
     <!-- -------------------------------------------------------------------
-         3) اقتراح عبارة وطنية (NATIONAL PHRASE SUGGESTION)
+         TAB 3: اقتراح عبارة وطنية (NATIONAL PHRASE SUGGESTION)
          ------------------------------------------------------------------- -->
     <section id="section-phrases" class="platform-section hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-najdiGold/40">
@@ -557,7 +563,7 @@
           </div>
 
           <div>
-            <span class="block text-xs font-extrabold text-slate-700 mb-2">عبارات وطنية جاهزة للاختيار:</span>
+            <span class="block text-xs font-extrabold text-slate-700 mb-2">عبارات وطنية جاهزة للاختيار السريع:</span>
             <div id="sample-phrases-container" class="space-y-2"></div>
           </div>
 
@@ -599,7 +605,7 @@
     </section>
 
     <!-- -------------------------------------------------------------------
-         4) الشواهد (HANDWRITTEN STUDENT SUBMISSIONS UPLOAD)
+         TAB 4: رسالة خطية (HANDWRITTEN STUDENT EVIDENCE UPLOAD)
          ------------------------------------------------------------------- -->
     <section id="section-witnesses" class="platform-section hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-najdiGold/40">
@@ -609,7 +615,7 @@
             رسالة خطية — رفع صور مشاركات الطالبات بخط اليد
           </h2>
           <p class="text-xs text-slate-600 mt-1">
-            اختاري صورة أو أكثر لمشاركة الطالبة بخط اليد؛ يتم ضغطها تلقائياً وحفظها محلياً وفتح الشهادة مباشرة.
+            اختاري صورة أو أكثر لمشاركة الطالبة بخط اليد؛ يتم ضغطها تلقائياً وحفظها وفتح الشهادة مباشرة.
           </p>
         </div>
 
@@ -677,7 +683,7 @@
             </div>
           </div>
 
-          <!-- Live Previews Before Saving -->
+          <!-- Live Draft Previews -->
           <div id="witness-draft-box" class="hidden space-y-2">
             <div class="text-xs font-extrabold text-royalEmerald">
               معاينة الصور المحددة (<span id="witness-draft-count">0</span>):
@@ -687,13 +693,13 @@
 
           <div>
             <label for="witness-note" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-1">
-              وصف مختصر للشاهد (اختياري)
+              ملاحظة أو وصف مختصر (اختياري)
             </label>
             <textarea
               id="witness-note"
               rows="2"
               maxlength="180"
-              placeholder="مثال: لوحة أو كلمة وفاء بخط اليد..."
+              placeholder="مثال: رسالة وفاء بخط اليد لحماة الوطن..."
               class="w-full rounded-xl border border-slate-300 bg-ivorySurface px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-royalEmerald"
             ></textarea>
           </div>
@@ -705,7 +711,7 @@
             id="submit-witness-btn"
             class="w-full bg-royalEmerald hover:bg-emeraldMid text-white font-black py-3.5 px-5 rounded-2xl shadow-md transition cursor-pointer"
           >
-            حفظ الشاهد وفتح الشهادة
+            حفظ الرسالة الخطية وفتح الشهادة
           </button>
         </form>
       </div>
@@ -715,7 +721,7 @@
           <div>
             <span class="text-xs font-extrabold text-najdiGoldDark">الأعمال الكتابية الموثقة</span>
             <h3 class="text-xl font-black text-royalEmerald font-cairo mt-0.5">
-              رسائل خطية ومشاركات الطالبات (<span id="witness-count-badge">0</span>)
+              الرسائل الخطية وشواهد الطالبات (<span id="witness-count-badge">0</span>)
             </h3>
           </div>
         </div>
@@ -725,7 +731,7 @@
     </section>
 
     <!-- -------------------------------------------------------------------
-         5) شهادة الشكر والتقدير (CERTIFICATE PREVIEW & PRINT/PDF)
+         TAB 5: شهادة الشكر والتقدير (CERTIFICATE + PRINT / SAVE PDF)
          ------------------------------------------------------------------- -->
     <section id="section-certificate" class="platform-section hidden space-y-6">
       <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-najdiGold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
@@ -755,13 +761,13 @@
         </div>
       </div>
 
-      <!-- Locked State Before Submitting Any Participation -->
+      <!-- Locked State Until User Participates -->
       <div id="certificate-locked-card" class="bg-white rounded-3xl p-7 sm:p-10 shadow-card border-2 border-dashed border-najdiGold/60 text-center space-y-3">
         <h3 class="text-lg sm:text-xl font-black text-royalEmerald font-cairo">
-          الشهادة تُفتح تلقائياً بعد إتمام المشاركة
+          تُفتح شهادة الشكر والتقدير تلقائياً بعد إتمام المشاركة
         </h3>
         <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto leading-relaxed font-semibold">
-          أرسلي رسالة وفاء، أو احفظي لوحة في «لوّن لوطنك»، أو اقترحي عبارة وطنية، أو ارفعي شاهداً بخط اليد ليتم إصدار شهادتكِ مباشرة.
+          أرسلي رسالة وفاء، أو احفظي عملاً في «لون لوطنك»، أو اقترحي عبارة وطنية، أو ارفعي «رسالة خطية» ليتم إصدار شهادتكِ مباشرة.
         </p>
         <div class="pt-2">
           <button
@@ -780,7 +786,7 @@
           <div class="flex flex-col items-center text-center space-y-5">
             <div class="h-2.5 w-full rounded-full bg-royalEmerald border border-najdiGold"></div>
 
-            <!-- Official Emblem + Centered School Header -->
+            <!-- Official Emblem + School Identity -->
             <div class="flex flex-col items-center text-center space-y-1">
               <img src="./eatizaz-logo.png" alt="شعار اعتزاز" class="max-h-16 w-auto mx-auto object-contain" />
               <div class="text-xs font-bold text-slate-700">
@@ -797,14 +803,14 @@
               </div>
             </div>
 
-            <!-- Golden Certificate Title -->
+            <!-- Golden Title Banner -->
             <div class="cert-title-banner px-7 sm:px-10 py-2.5 rounded-2xl inline-flex items-center justify-center">
               <h3 class="text-2xl sm:text-3xl font-black text-royalEmerald font-cairo">
                 شهادة شكر وتقدير
               </h3>
             </div>
 
-            <!-- Recipient Name & Appreciation Body -->
+            <!-- Recipient & Appreciation Statement -->
             <div class="w-full bg-white/90 rounded-2xl py-6 px-4 sm:px-8 border border-najdiGold/40 space-y-3.5">
               <p class="text-xs sm:text-base font-extrabold text-slate-700">
                 تتقدم إدارة الابتدائية الرابعة برياض الخبراء بخالص الشكر والتقدير إلى
@@ -824,7 +830,7 @@
               </p>
             </div>
 
-            <!-- Two-Signature Footer Only -->
+            <!-- Dual Signature Footer -->
             <div class="w-full pt-4 border-t-2 border-najdiGold/60 grid grid-cols-2 gap-4 text-center text-xs sm:text-sm bg-white/90 rounded-2xl p-4">
               <div>
                 <div class="text-slate-500 font-bold">إعداد رائدة النشاط</div>
@@ -841,27 +847,36 @@
     </section>
 
     <!-- -------------------------------------------------------------------
-         6) إدارة الرائدة (COORDINATOR MODE PROTECTED BY PIN 9904)
+         TAB 6: إدارة الرائدة (PIN 9904 + MESSAGES + WITNESSES + REPORT)
          ------------------------------------------------------------------- -->
     <section id="section-admin" class="platform-section hidden space-y-6">
-      <!-- Locked PIN Gate -->
+      <!-- PIN 9904 Entry Card with Show/Hide Toggle -->
       <div id="admin-gate-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-najdiGold/40 max-w-md mx-auto text-center space-y-4">
         <span class="text-xs font-extrabold text-najdiGoldDark">إدارة المبادرة والتقارير</span>
         <h2 class="text-xl font-black text-royalEmerald font-cairo">
           إدارة الرائدة
         </h2>
         <p class="text-xs sm:text-sm text-slate-600">
-          أدخلي رمز الإدارة لفتح التقرير الإداري (1448هـ)، وإدارة وحذف الشواهد، والطباعة الجماعية للشهادات.
+          أدخلي رمز الإدارة لفتح التقرير الإداري (1448هـ)، وحذف رسائل الوفاء، وإدارة وإضافة وحذف الشواهد.
         </p>
 
-        <input
-          type="password"
-          id="admin-inline-pin-input"
-          inputmode="numeric"
-          maxlength="8"
-          placeholder="أدخلي الرمز السري"
-          class="w-full rounded-xl border border-slate-300 bg-ivorySurface px-4 py-2.5 text-center text-base font-black tracking-widest text-royalEmerald focus:outline-none focus:ring-2 focus:ring-royalEmerald"
-        />
+        <div class="flex items-center gap-2">
+          <input
+            type="password"
+            id="admin-inline-pin-input"
+            inputmode="numeric"
+            maxlength="8"
+            placeholder="أدخلي الرمز السري"
+            class="flex-1 rounded-xl border border-slate-300 bg-ivorySurface px-4 py-2.5 text-center text-base font-black tracking-widest text-royalEmerald focus:outline-none focus:ring-2 focus:ring-royalEmerald"
+          />
+          <button
+            type="button"
+            id="toggle-inline-pin-visibility-btn"
+            class="px-3 py-2.5 rounded-xl text-xs font-extrabold bg-ivorySurface hover:bg-slate-100 text-royalEmerald border border-slate-300 cursor-pointer shrink-0"
+          >
+            إظهار
+          </button>
+        </div>
 
         <p id="admin-pin-error" class="hidden text-xs font-extrabold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
 
@@ -874,7 +889,7 @@
         </button>
       </div>
 
-      <!-- Unlocked Coordinator Console -->
+      <!-- Unlocked Coordinator Dashboard -->
       <div id="admin-dashboard-panel" class="hidden space-y-6">
         <!-- Toolbar -->
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-najdiGold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
@@ -920,7 +935,7 @@
           </div>
         </div>
 
-        <!-- Non-blocking Reset Confirmation Bar -->
+        <!-- Inline Reset Confirmation Bar -->
         <div
           id="admin-reset-confirm-bar"
           class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print"
@@ -946,13 +961,27 @@
           </div>
         </div>
 
-        <!-- Handwritten Evidences Management with Explicit Delete Button -->
+        <!-- Coordinator Loyalty Messages Management (Delete + Inline Confirm) -->
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-najdiGold/40 space-y-4 no-print">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <span class="text-xs font-extrabold text-najdiGoldDark">مراجعة واعتماد وحذف الصور والشواهد المرفوعة</span>
+              <span class="text-xs font-extrabold text-najdiGoldDark">إدارة وحذف رسائل الوفاء</span>
               <h3 class="text-lg sm:text-xl font-black text-royalEmerald font-cairo mt-0.5">
-                إدارة الشواهد (رسائل خطية وشواهد التقرير)
+                إدارة رسائل الوفاء (<span id="admin-loyalty-count-badge">0</span>)
+              </h3>
+            </div>
+          </div>
+
+          <div id="admin-loyalty-manage-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Coordinator Witnesses Management (+ إضافة شاهد + حذف الشاهد) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-najdiGold/40 space-y-4 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-extrabold text-najdiGoldDark">إضافة وإدارة وحذف الشواهد والرسائل الخطية</span>
+              <h3 class="text-lg sm:text-xl font-black text-royalEmerald font-cairo mt-0.5">
+                إدارة الشواهد
               </h3>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -969,7 +998,7 @@
             </div>
           </div>
 
-          <!-- Coordinator Add Extra Witness Form -->
+          <!-- Add Extra Witness Form -->
           <form id="admin-add-witness-form" class="hidden bg-ivorySurface border-2 border-najdiGold/60 rounded-2xl p-4 space-y-3" novalidate>
             <div class="flex items-center justify-between gap-2">
               <h4 class="text-sm font-black text-royalEmerald font-cairo">إضافة شاهد إضافي للتقرير الإداري</h4>
@@ -978,19 +1007,19 @@
                 id="cancel-add-admin-witness-btn"
                 class="text-xs font-bold text-slate-600 hover:text-slate-900 bg-white border border-slate-300 px-2.5 py-1 rounded-lg cursor-pointer"
               >
-                إغلاق النموذج
+                إغلاق
               </button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="admin-witness-title" class="block text-xs font-extrabold text-slate-700 mb-1">
-                  اسم المشاركة / عنوان الشاهد <span class="text-red-700">*</span>
+                  عنوان الشاهد / اسم المشاركة <span class="text-red-700">*</span>
                 </label>
                 <input
                   type="text"
                   id="admin-witness-title"
-                  placeholder="مثال: ركن الوفاء أو مشاركة طالبة..."
+                  placeholder="مثال: مشاركة خطية أو ركن الوفاء..."
                   class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-royalEmerald focus:outline-none focus:ring-2 focus:ring-royalEmerald"
                 />
               </div>
@@ -1002,7 +1031,7 @@
                 <input
                   type="text"
                   id="admin-witness-category"
-                  placeholder="مثال: شاهد مدرسي / الصف الرابع الابتدائي"
+                  placeholder="مثال: شاهد إضافي / الصف الخامس الابتدائي"
                   class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-royalEmerald focus:outline-none focus:ring-2 focus:ring-royalEmerald"
                 />
               </div>
@@ -1011,7 +1040,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="admin-witness-date" class="block text-xs font-extrabold text-slate-700 mb-1">
-                  التاريخ الهجري / اليوم
+                  التاريخ الهجري
                 </label>
                 <input
                   type="text"
@@ -1023,7 +1052,7 @@
 
               <div>
                 <label class="block text-xs font-extrabold text-slate-700 mb-1">
-                  صورة مرفقة للشاهد (اختياري)
+                  صورة الشاهد (اختياري)
                 </label>
                 <div class="flex flex-wrap items-center gap-2">
                   <button
@@ -1052,7 +1081,7 @@
 
             <div>
               <label for="admin-witness-desc" class="block text-xs font-extrabold text-slate-700 mb-1">
-                وصف الشاهد / الملاحظات <span class="text-red-700">*</span>
+                وصف الشاهد <span class="text-red-700">*</span>
               </label>
               <textarea
                 id="admin-witness-desc"
@@ -1071,7 +1100,7 @@
                 id="save-admin-witness-btn"
                 class="bg-royalEmerald hover:bg-emeraldMid text-white font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl cursor-pointer transition"
               >
-                حفظ الشاهد في السجل والتقرير
+                حفظ الشاهد وإدراجه في التقرير
               </button>
             </div>
           </form>
@@ -1079,28 +1108,7 @@
           <div id="admin-witness-review-list" class="space-y-3"></div>
         </div>
 
-        <!-- Coordinator Loyalty Messages Management (PIN 9904) -->
-        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-najdiGold/40 space-y-4 no-print">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <span class="text-xs font-extrabold text-najdiGoldDark">إدارة وحذف رسائل الوفاء المسجلة</span>
-              <h3 class="text-lg sm:text-xl font-black text-royalEmerald font-cairo mt-0.5">
-                إدارة رسائل الوفاء (<span id="admin-loyalty-count-badge">0</span>)
-              </h3>
-            </div>
-          </div>
-
-          <div id="admin-loyalty-manage-list" class="space-y-3"></div>
-        </div>
-            <span class="text-xs font-extrabold text-royalEmerald bg-ivorySurface border border-najdiGold/50 px-3 py-1.5 rounded-xl">
-              إجمالي الشواهد: <strong id="admin-total-witness-count">0</strong> • المعتمدة: <strong id="admin-approved-witness-count">0</strong>
-            </span>
-          </div>
-
-          <div id="admin-witness-review-list" class="space-y-3"></div>
-        </div>
-
-        <!-- Full Printable Administrative Report («التقرير الإداري») -->
+        <!-- Printable Administrative Report («التقرير الإداري») -->
         <div id="official-admin-report" class="printable-report-sheet bg-white rounded-3xl border-2 border-royalEmerald/30 shadow-card overflow-hidden">
           <div class="heritage-border-strip"></div>
 
@@ -1118,7 +1126,6 @@
           </div>
 
           <div class="p-5 sm:p-7 space-y-6">
-            <!-- Metadata & Live Statistics Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
               <div class="bg-ivorySurface border border-slate-200 rounded-2xl p-4">
                 <div class="text-slate-500 font-bold">العام الدراسي والتاريخ</div>
@@ -1138,14 +1145,13 @@
               </div>
             </div>
 
-            <!-- Execution Summary & Impact -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
               <div class="border border-slate-200 bg-ivorySurface/60 rounded-2xl p-4 space-y-2">
                 <h4 class="font-black text-royalEmerald text-sm sm:text-base border-b border-slate-200 pb-1.5">
                   ملخص تنفيذ المبادرة
                 </h4>
                 <p class="text-slate-700 leading-relaxed font-semibold">
-                  نُفّذت مبادرة «يا مال العز» الرقمية في الابتدائية الرابعة برياض الخبراء التابعة للإدارة العامة للتعليم بالقصيم خلال العام الدراسي 1448هـ، وأتاحت للطالبات وأولياء الأمور ومنسوبات المدرسة المشاركة في رسائل الوفاء، وتلوين اللوحات الوطنية، واقتراح العبارات الوطنية، ورفع شواهد المشاركات بخط اليد مع إصدار شهادات الشكر والتقدير الفورية.
+                  نُفّذت مبادرة «يا مال العز» الرقمية في الابتدائية الرابعة برياض الخبراء التابعة للإدارة العامة للتعليم بالقصيم خلال العام الدراسي 1448هـ، وأتاحت للطالبات وأولياء الأمور ومنسوبات المدرسة المشاركة في رسائل الوفاء، ولوّن لوطنك، واقتراح العبارات الوطنية، والرسائل الخطية مع إصدار شهادات الشكر والتقدير الفورية.
                 </p>
               </div>
 
@@ -1154,20 +1160,25 @@
                   الأثر التربوي والوطني
                 </h4>
                 <p class="text-slate-700 leading-relaxed font-semibold">
-                  أسهمت المبادرة في ترسيخ قيم الوفاء والاعتزاز والانتماء الوطني، وتقدير جهود حماة الوطن بأسلوب تربوي رقمي تفاعلي يجمع بين التعبير الكتابي والفني وتوثيق الشواهد المدرسية الموثقة جاهزة للعرض والطباعة وحفظ PDF.
+                  أسهمت المبادرة في تعزيز قيم الوفاء والاعتزاز والانتماء الوطني وتقدير جهود حماة الوطن، وتوثيق المشاركات الكتابية والفنية في تقرير مدرسي متكامل جاهز للطباعة وحفظ PDF.
                 </p>
               </div>
             </div>
 
-            <!-- Approved Witnesses Embedded in Report -->
             <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
               <h4 class="font-black text-royalEmerald text-sm sm:text-base">
-                الشواهد المعتمدة المدرجة في التقرير الإداري
+                الشواهد المعتمدة والرسائل الخطية في التقرير الإداري
               </h4>
               <div id="report-witness-gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
             </div>
 
-            <!-- Recorded Loyalty Messages Embedded in Report -->
+            <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+              <h4 class="font-black text-royalEmerald text-sm sm:text-base">
+                العبارات الوطنية المسجلة في التقرير الإداري
+              </h4>
+              <div id="report-phrases-summary-list" class="space-y-2 text-xs sm:text-sm"></div>
+            </div>
+
             <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
               <h4 class="font-black text-royalEmerald text-sm sm:text-base">
                 رسائل الوفاء المسجلة في التقرير الإداري
@@ -1175,7 +1186,6 @@
               <div id="report-loyalty-summary-list" class="space-y-2 text-xs sm:text-sm"></div>
             </div>
 
-            <!-- Official Signatures Footer -->
             <div class="pt-4 border-t-2 border-najdiGold/60 grid grid-cols-2 gap-4 text-center text-xs sm:text-sm font-black text-royalEmerald bg-ivorySurface rounded-2xl p-4">
               <div>
                 <div class="text-slate-500 font-bold text-xs">إعداد رائدة النشاط</div>
@@ -1193,10 +1203,12 @@
 
   </main>
 
-  <!-- Clean Print Output Stage -->
+  <!-- Print Stage -->
   <div id="print-output-stage" aria-hidden="true"></div>
 
-  <!-- Footer -->
+  <!-- =====================================================================
+       4) FOOTER
+       ===================================================================== -->
   <footer class="bg-royalEmerald text-emerald-100 mt-10 no-print">
     <div class="heritage-border-strip"></div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
@@ -1204,13 +1216,13 @@
         مبادرة «يا مال العز» الرقمية • الابتدائية الرابعة برياض الخبراء (1448هـ)
       </div>
       <div class="text-emerald-200 font-semibold">
-        إعداد رائدة النشاط: فاطمه جرود الحربي • مديرة المدرسة: منال شجاع الحربي
+        إعداد رائدة النشاط: فاطمه جرود الحربي | اعتماد مديرة المدرسة: منال شجاع الحربي
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       ADMIN PIN MODAL (PIN 9904)
+       ADMIN PIN MODAL (9904)
        ===================================================================== -->
   <div
     id="admin-modal"
@@ -1226,16 +1238,25 @@
         </button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        أدخلي رمز الإدارة لفتح التقرير الإداري (1448هـ)، وإدارة وحذف الشواهد، والطباعة الجماعية.
+        أدخلي رمز الإدارة لفتح التقرير الإداري (1448هـ)، وحذف رسائل الوفاء، وإدارة وإضافة وحذف الشواهد.
       </p>
-      <input
-        type="password"
-        id="admin-modal-pin-input"
-        inputmode="numeric"
-        maxlength="8"
-        placeholder="الرمز السري"
-        class="w-full rounded-xl border border-slate-300 bg-ivorySurface px-3.5 py-2.5 text-center text-base font-black tracking-widest text-royalEmerald focus:outline-none focus:ring-2 focus:ring-royalEmerald"
-      />
+      <div class="flex items-center gap-2">
+        <input
+          type="password"
+          id="admin-modal-pin-input"
+          inputmode="numeric"
+          maxlength="8"
+          placeholder="الرمز السري"
+          class="flex-1 rounded-xl border border-slate-300 bg-ivorySurface px-3.5 py-2.5 text-center text-base font-black tracking-widest text-royalEmerald focus:outline-none focus:ring-2 focus:ring-royalEmerald"
+        />
+        <button
+          type="button"
+          id="toggle-modal-pin-visibility-btn"
+          class="px-3 py-2.5 rounded-xl text-xs font-extrabold bg-ivorySurface hover:bg-slate-100 text-royalEmerald border border-slate-300 cursor-pointer shrink-0"
+        >
+          إظهار
+        </button>
+      </div>
       <p id="admin-modal-error" class="hidden text-xs font-extrabold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
       <div class="flex justify-end gap-2">
         <button type="button" id="cancel-admin-modal-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
@@ -1249,7 +1270,7 @@
   </div>
 
   <!-- =====================================================================
-       PRINT / PDF FALLBACK MODAL (FOR MOBILE / EMBEDDED BROWSERS)
+       PRINT / SAVE PDF PREVIEW MODAL (MOBILE & EMBEDDED BROWSERS)
        ===================================================================== -->
   <div
     id="print-preview-modal"
@@ -1290,7 +1311,7 @@
   </div>
 
   <!-- =====================================================================
-       APPLICATION JAVASCRIPT (COMPLETE & SELF-CONTAINED)
+       APPLICATION JAVASCRIPT (CLEAN, COMPLETE, ZERO DUPLICATES)
        ===================================================================== -->
   <script>
     (function () {
@@ -1298,11 +1319,11 @@
 
       const ADMIN_PIN = '9904';
       const STORAGE_KEYS = {
-        loyalty: 'ya_mal_al_izz_1448_loyalty_v3',
-        phrases: 'ya_mal_al_izz_1448_phrases_v3',
-        witnesses: 'ya_mal_al_izz_1448_witnesses_v3',
-        creativeCount: 'ya_mal_al_izz_1448_creative_count_v3',
-        unlockedName: 'ya_mal_al_izz_1448_unlocked_name_v3',
+        loyalty: 'ya_mal_al_izz_1448_loyalty_v4',
+        phrases: 'ya_mal_al_izz_1448_phrases_v4',
+        witnesses: 'ya_mal_al_izz_1448_witnesses_v4',
+        creativeCount: 'ya_mal_al_izz_1448_creative_count_v4',
+        unlockedName: 'ya_mal_al_izz_1448_unlocked_name_v4',
       };
 
       const LOYALTY_READY_PHRASES = [
@@ -1328,7 +1349,7 @@
         { label: 'أبيض', hex: '#FFFFFF', darkText: true },
       ];
 
-      // Persistent & runtime state
+      // Runtime state
       let loyaltyMessages = [];
       let nationalPhrases = [];
       let witnessSubmissions = [];
@@ -1339,7 +1360,10 @@
       let creativeWorksCount = 0;
       let pendingDeleteWitnessId = null;
       let pendingDeleteLoyaltyId = null;
+
+      // Coloring state
       let activeColor = '#0D3B2E';
+      let activeColorLabel = 'أخضر ملكي';
       let activeTool = 'brush';
       let activeBrushSize = 10;
       let activeTemplateIndex = 0;
@@ -1352,7 +1376,7 @@
           const raw = localStorage.getItem(key);
           return raw ? JSON.parse(raw) : fallback;
         } catch (err) {
-          console.warn('Storage read fallback:', err);
+          console.warn('Storage read warning:', err);
           return fallback;
         }
       }
@@ -1407,7 +1431,7 @@
       }
 
       // ===================================================================
-      // TAB SWITCHING
+      // TAB NAVIGATION
       // ===================================================================
       function switchPlatformTab(tabName) {
         const validTabs = ['loyalty', 'coloring', 'phrases', 'witnesses', 'certificate', 'admin'];
@@ -1445,7 +1469,7 @@
       }
 
       // ===================================================================
-      // CERTIFICATE UNLOCK & BATCH NAMES
+      // CERTIFICATE UNLOCK & BATCH CERTIFICATES
       // ===================================================================
       function unlockCertificateForParticipant(participantName) {
         const cleanName = String(participantName || '').trim();
@@ -1506,6 +1530,66 @@
           if (lockedCard) lockedCard.classList.remove('hidden');
           if (unlockedWrap) unlockedWrap.classList.add('hidden');
         }
+      }
+
+      function buildCertificateSheetHtml(recipientName) {
+        const safeName = escapeHtml(recipientName || 'اسم المشاركة');
+        return `
+          <div class="printable-cert-sheet official-cert-frame rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto">
+            <div class="flex flex-col items-center text-center space-y-5">
+              <div class="h-2.5 w-full rounded-full bg-royalEmerald border border-najdiGold"></div>
+
+              <div class="flex flex-col items-center text-center space-y-1">
+                <img src="./eatizaz-logo.png" alt="شعار اعتزاز" class="max-h-16 w-auto mx-auto object-contain" />
+                <div class="text-xs font-bold text-slate-700">
+                  المملكة العربية السعودية • وزارة التعليم
+                </div>
+                <div class="text-xs font-bold text-slate-700">
+                  الإدارة العامة للتعليم بالقصيم
+                </div>
+                <div class="text-xs sm:text-sm font-black text-royalEmerald">
+                  الابتدائية الرابعة برياض الخبراء
+                </div>
+                <div class="text-xs sm:text-sm font-extrabold text-najdiGoldDark">
+                  مبادرة «يا مال العز» الرقمية • 1448هـ
+                </div>
+              </div>
+
+              <div class="cert-title-banner px-7 sm:px-10 py-2.5 rounded-2xl inline-flex items-center justify-center">
+                <h3 class="text-2xl sm:text-3xl font-black text-royalEmerald font-cairo">
+                  شهادة شكر وتقدير
+                </h3>
+              </div>
+
+              <div class="w-full bg-white/90 rounded-2xl py-6 px-4 sm:px-8 border border-najdiGold/40 space-y-3.5">
+                <p class="text-xs sm:text-base font-extrabold text-slate-700">
+                  تتقدم إدارة الابتدائية الرابعة برياض الخبراء بخالص الشكر والتقدير إلى
+                </p>
+
+                <div>
+                  <span class="inline-block text-xl sm:text-3xl font-black text-royalEmerald border-b-2 border-najdiGoldDark pb-1.5 px-6 font-cairo">
+                    ${safeName}
+                  </span>
+                </div>
+
+                <p class="text-xs sm:text-base font-bold text-slate-800 max-w-xl mx-auto leading-relaxed">
+                  وذلك تقديراً لمشاركتها الوطنية المتميزة وتفاعلها في مبادرة «يا مال العز» وفاءً واعتزازاً بحماة الوطن.
+                </p>
+              </div>
+
+              <div class="w-full pt-4 border-t-2 border-najdiGold/60 grid grid-cols-2 gap-4 text-center text-xs sm:text-sm bg-white/90 rounded-2xl p-4">
+                <div>
+                  <div class="text-slate-500 font-bold">إعداد رائدة النشاط</div>
+                  <div class="font-black text-royalEmerald mt-1">فاطمه جرود الحربي</div>
+                </div>
+                <div>
+                  <div class="text-slate-500 font-bold">مديرة المدرسة</div>
+                  <div class="font-black text-royalEmerald mt-1">منال شجاع الحربي</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
       }
 
       // ===================================================================
@@ -1574,25 +1658,29 @@
         const textInput = document.getElementById('loyalty-text');
         const errorBox = document.getElementById('loyalty-error');
 
-        const author = nameInput.value.trim();
-        const grade = gradeSelect.value;
-        const text = textInput.value.trim();
+        const author = nameInput ? nameInput.value.trim() : '';
+        const grade = gradeSelect ? gradeSelect.value : 'طالبة';
+        const text = textInput ? textInput.value.trim() : '';
 
         if (!author) {
-          errorBox.textContent = 'يرجى كتابة اسم الطالبة أو المشاركة.';
-          errorBox.classList.remove('hidden');
-          nameInput.focus();
+          if (errorBox) {
+            errorBox.textContent = 'يرجى كتابة اسم الطالبة أو المشاركة.';
+            errorBox.classList.remove('hidden');
+          }
+          if (nameInput) nameInput.focus();
           return;
         }
 
         if (!text) {
-          errorBox.textContent = 'يرجى كتابة نص رسالة الوفاء أو اختيار عبارة جاهزة.';
-          errorBox.classList.remove('hidden');
-          textInput.focus();
+          if (errorBox) {
+            errorBox.textContent = 'يرجى كتابة نص رسالة الوفاء أو اختيار عبارة جاهزة.';
+            errorBox.classList.remove('hidden');
+          }
+          if (textInput) textInput.focus();
           return;
         }
 
-        errorBox.classList.add('hidden');
+        if (errorBox) errorBox.classList.add('hidden');
 
         loyaltyMessages.unshift({
           id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
@@ -1608,8 +1696,8 @@
         updateReportMetrics();
         if (isAdminUnlocked) renderAdminLoyaltyList();
 
-        nameInput.value = '';
-        textInput.value = '';
+        if (nameInput) nameInput.value = '';
+        if (textInput) textInput.value = '';
 
         showToast(`تم حفظ رسالة الوفاء وفتح شهادة الشكر والتقدير باسم ${author}.`);
         switchPlatformTab('certificate');
@@ -1647,7 +1735,7 @@
 
         listEl.innerHTML = loyaltyMessages
           .map((item) => {
-            const isConfirmingDelete = pendingDeleteLoyaltyId === item.id;
+            const isConfirming = pendingDeleteLoyaltyId === item.id;
             return `
               <div class="bg-ivorySurface border border-slate-200 rounded-2xl p-4 space-y-2.5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -1667,11 +1755,11 @@
                   «${escapeHtml(item.text)}»
                 </p>
                 ${
-                  isConfirmingDelete
+                  isConfirming
                     ? `
                       <div class="bg-red-50 border border-red-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
                         <span class="text-xs font-extrabold text-red-800">
-                          تأكيد حذف رسالة وفاء «${escapeHtml(item.author)}» نهائياً؟
+                          تأكيد حذف رسالة الوفاء الخاصة بـ «${escapeHtml(item.author)}»؟
                         </span>
                         <div class="flex items-center gap-2">
                           <button
@@ -1683,8 +1771,7 @@
                           </button>
                           <button
                             type="button"
-                            id="cancel-delete-loyalty-btn"
-                            class="px-3 py-1 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 cursor-pointer"
+                            class="cancel-delete-loyalty-btn px-3 py-1 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 cursor-pointer"
                           >
                             إلغاء
                           </button>
@@ -1712,24 +1799,66 @@
           });
         });
 
-        document.getElementById('cancel-delete-loyalty-btn')?.addEventListener('click', () => {
-          pendingDeleteLoyaltyId = null;
-          renderAdminLoyaltyList();
+        listEl.querySelectorAll('.cancel-delete-loyalty-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            pendingDeleteLoyaltyId = null;
+            renderAdminLoyaltyList();
+          });
+        });
+      }
+
+      // ===================================================================
+      // 2) لون لوطنك (INTERACTIVE COLORING CANVAS)
+      // ===================================================================
+      function renderColorSwatches() {
+        const container = document.getElementById('coloring-swatches');
+        const colorLbl = document.getElementById('active-color-label');
+        if (colorLbl) colorLbl.textContent = activeTool === 'eraser' ? 'ممحاة' : activeColorLabel;
+        if (!container) return;
+
+        container.innerHTML = COLOR_SWATCHES.map((sw) => {
+          const isSelected = activeTool === 'brush' && activeColor.toLowerCase() === sw.hex.toLowerCase();
+          return `
+            <button
+              type="button"
+              data-hex="${sw.hex}"
+              data-label="${escapeHtml(sw.label)}"
+              title="${escapeHtml(sw.label)}"
+              class="color-swatch-btn h-10 rounded-xl border-2 flex items-center justify-center text-[11px] font-black cursor-pointer transition ${
+                isSelected ? 'border-royalEmerald ring-2 ring-najdiGold scale-[1.03]' : 'border-slate-300'
+              } ${sw.darkText ? 'text-slate-900' : 'text-white'}"
+              style="background-color: ${sw.hex};"
+            >
+              ${isSelected ? '✓' : ''}
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.color-swatch-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeColor = btn.getAttribute('data-hex') || '#0D3B2E';
+            activeColorLabel = btn.getAttribute('data-label') || 'لون';
+            activeTool = 'brush';
+            syncColoringToolButtons();
+            renderColorSwatches();
+          });
         });
       }
 
       function syncColoringToolButtons() {
         const brushBtn = document.getElementById('tool-brush-btn');
         const eraserBtn = document.getElementById('tool-eraser-btn');
-        if (!brushBtn || !eraserBtn) return;
-
-        if (activeTool === 'brush') {
-          brushBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-black bg-royalEmerald text-white cursor-pointer';
-          eraserBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-royalEmerald border border-slate-300 cursor-pointer';
-        } else {
-          eraserBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-black bg-royalEmerald text-white cursor-pointer';
-          brushBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-royalEmerald border border-slate-300 cursor-pointer';
+        if (brushBtn && eraserBtn) {
+          if (activeTool === 'brush') {
+            brushBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-black bg-royalEmerald text-white cursor-pointer';
+            eraserBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-royalEmerald border border-slate-300 cursor-pointer';
+          } else {
+            eraserBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-black bg-royalEmerald text-white cursor-pointer';
+            brushBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-royalEmerald border border-slate-300 cursor-pointer';
+          }
         }
+        const colorLbl = document.getElementById('active-color-label');
+        if (colorLbl) colorLbl.textContent = activeTool === 'eraser' ? 'ممحاة' : activeColorLabel;
       }
 
       function drawColoringOutlineTemplate(ctx, width, height, templateIdx) {
@@ -1767,8 +1896,7 @@
           ctx.closePath();
           ctx.stroke();
 
-          const frondAngles = [-2.5, -2.0, -1.2, -0.5, 0.2];
-          frondAngles.forEach((ang) => {
+          [-2.5, -2.0, -1.2, -0.5, 0.2].forEach((ang) => {
             ctx.beginPath();
             ctx.moveTo(512, 222);
             ctx.quadraticCurveTo(
@@ -1915,26 +2043,30 @@
         const nameInput = document.getElementById('coloring-artist-name');
         const errorBox = document.getElementById('coloring-error');
         const canvas = document.getElementById('homeland-coloring-canvas');
-        const artistName = nameInput.value.trim();
+        const artistName = nameInput ? nameInput.value.trim() : '';
 
         if (!artistName) {
-          errorBox.textContent = 'يرجى كتابة اسم الطالبة أو المشاركة قبل حفظ العمل الفني.';
-          errorBox.classList.remove('hidden');
-          nameInput.focus();
+          if (errorBox) {
+            errorBox.textContent = 'يرجى كتابة اسم الطالبة أو المشاركة قبل حفظ العمل الفني.';
+            errorBox.classList.remove('hidden');
+          }
+          if (nameInput) nameInput.focus();
           return;
         }
 
-        errorBox.classList.add('hidden');
+        if (errorBox) errorBox.classList.add('hidden');
         initColoringCanvas(true);
 
         try {
-          const dataUrl = canvas.toDataURL('image/png');
-          const link = document.createElement('a');
-          link.download = `لوحة_يا_مال_العز_${artistName.replace(/\s+/g, '_')}.png`;
-          link.href = dataUrl;
-          link.click();
+          if (canvas && typeof canvas.toDataURL === 'function') {
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = `لوحة_يا_مال_العز_${artistName.replace(/\s+/g, '_')}.png`;
+            link.href = dataUrl;
+            link.click();
+          }
         } catch (err) {
-          console.warn('PNG export fallback:', err);
+          console.warn('PNG export warning:', err);
         }
 
         creativeWorksCount += 1;
@@ -2007,24 +2139,28 @@
         const phraseInput = document.getElementById('phrase-text');
         const errorBox = document.getElementById('phrase-error');
 
-        const author = authorInput.value.trim();
-        const phrase = phraseInput.value.trim();
+        const author = authorInput ? authorInput.value.trim() : '';
+        const phrase = phraseInput ? phraseInput.value.trim() : '';
 
         if (!author) {
-          errorBox.textContent = 'يرجى كتابة اسم الطالبة أو المشاركة.';
-          errorBox.classList.remove('hidden');
-          authorInput.focus();
+          if (errorBox) {
+            errorBox.textContent = 'يرجى كتابة اسم الطالبة أو المشاركة.';
+            errorBox.classList.remove('hidden');
+          }
+          if (authorInput) authorInput.focus();
           return;
         }
 
         if (!phrase) {
-          errorBox.textContent = 'يرجى اختيار عبارة أو كتابة عبارة وطنية.';
-          errorBox.classList.remove('hidden');
-          phraseInput.focus();
+          if (errorBox) {
+            errorBox.textContent = 'يرجى اختيار عبارة أو كتابة عبارة وطنية.';
+            errorBox.classList.remove('hidden');
+          }
+          if (phraseInput) phraseInput.focus();
           return;
         }
 
-        errorBox.classList.add('hidden');
+        if (errorBox) errorBox.classList.add('hidden');
 
         nationalPhrases.unshift({
           id: 'phr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
@@ -2038,15 +2174,15 @@
         unlockCertificateForParticipant(author);
         updateReportMetrics();
 
-        authorInput.value = '';
-        phraseInput.value = '';
+        if (authorInput) authorInput.value = '';
+        if (phraseInput) phraseInput.value = '';
 
         showToast(`تم حفظ العبارة الوطنية وفتح الشهادة باسم ${author}.`);
         switchPlatformTab('certificate');
       }
 
       // ===================================================================
-      // 4) الشواهد (HANDWRITTEN STUDENT SUBMISSIONS UPLOAD)
+      // 4) رسالة خطية (HANDWRITTEN STUDENT EVIDENCE UPLOAD)
       // ===================================================================
       function compressHandwritingImage(file, maxEdge = 1050, quality = 0.75) {
         return new Promise((resolve, reject) => {
@@ -2135,16 +2271,18 @@
 
       async function handleWitnessFilesSelected(e) {
         const files = Array.from((e.target && e.target.files) || []);
-        e.target.value = '';
+        if (e.target) e.target.value = '';
         const errorBox = document.getElementById('witness-error');
-        errorBox.classList.add('hidden');
+        if (errorBox) errorBox.classList.add('hidden');
 
         if (files.length === 0) return;
 
         const imageFiles = files.filter((f) => f.type && f.type.startsWith('image/'));
         if (imageFiles.length === 0) {
-          errorBox.textContent = 'يرجى اختيار ملفات صور صالحة.';
-          errorBox.classList.remove('hidden');
+          if (errorBox) {
+            errorBox.textContent = 'يرجى اختيار ملفات صور صالحة.';
+            errorBox.classList.remove('hidden');
+          }
           return;
         }
 
@@ -2153,7 +2291,7 @@
             const compressed = await compressHandwritingImage(f);
             witnessDraftImages.push(compressed);
           } catch (err) {
-            console.warn('Image compression error:', err);
+            console.warn('Image compression warning:', err);
           }
         }
 
@@ -2167,24 +2305,28 @@
         const noteInput = document.getElementById('witness-note');
         const errorBox = document.getElementById('witness-error');
 
-        const studentName = nameInput.value.trim();
-        const grade = gradeSelect.value;
-        const note = noteInput.value.trim();
+        const studentName = nameInput ? nameInput.value.trim() : '';
+        const grade = gradeSelect ? gradeSelect.value : 'طالبة';
+        const note = noteInput ? noteInput.value.trim() : '';
 
         if (!studentName) {
-          errorBox.textContent = 'يرجى كتابة اسم الطالبة.';
-          errorBox.classList.remove('hidden');
-          nameInput.focus();
+          if (errorBox) {
+            errorBox.textContent = 'يرجى كتابة اسم الطالبة.';
+            errorBox.classList.remove('hidden');
+          }
+          if (nameInput) nameInput.focus();
           return;
         }
 
         if (witnessDraftImages.length === 0) {
-          errorBox.textContent = 'يرجى اختيار صورة واحدة على الأقل لمشاركة الطالبة بخط اليد.';
-          errorBox.classList.remove('hidden');
+          if (errorBox) {
+            errorBox.textContent = 'يرجى اختيار صورة واحدة على الأقل للرسالة الخطية.';
+            errorBox.classList.remove('hidden');
+          }
           return;
         }
 
-        errorBox.classList.add('hidden');
+        if (errorBox) errorBox.classList.add('hidden');
 
         witnessSubmissions.unshift({
           id: 'wit-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
@@ -2200,14 +2342,14 @@
         witnessDraftImages = [];
         renderWitnessDraftPreviews();
         renderWitnessGallery();
-        renderAdminWitnessReview();
+        if (isAdminUnlocked) renderAdminWitnessReview();
         unlockCertificateForParticipant(studentName);
         updateReportMetrics();
 
-        nameInput.value = '';
-        noteInput.value = '';
+        if (nameInput) nameInput.value = '';
+        if (noteInput) noteInput.value = '';
 
-        showToast(`تم حفظ شاهد الطالبة ${studentName} وفتح الشهادة تلقائياً.`);
+        showToast(`تم حفظ الرسالة الخطية للطالبة ${studentName} وفتح الشهادة تلقائياً.`);
         switchPlatformTab('certificate');
       }
 
@@ -2221,7 +2363,7 @@
         if (approved.length === 0) {
           galleryEl.innerHTML = `
             <div class="rounded-2xl border-2 border-dashed border-najdiGold/50 bg-ivorySurface p-6 text-center text-xs sm:text-sm font-bold text-slate-600">
-              لا توجد شواهد مشاركات بخط اليد محفوظة بعد.
+              لا توجد رسائل خطية أو شواهد محفوظة بعد.
             </div>
           `;
           return;
@@ -2236,17 +2378,23 @@
                   <div class="text-xs font-bold text-najdiGoldDark">${escapeHtml(w.grade)}</div>
                   ${w.note ? `<p class="text-xs text-slate-700 font-semibold mt-1">${escapeHtml(w.note)}</p>` : ''}
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  ${(w.images || [])
-                    .map(
-                      (img) => `
-                        <a href="${img.dataUrl}" target="_blank" rel="noopener noreferrer" class="block rounded-xl overflow-hidden border border-najdiGold/60 bg-white aspect-[4/3]">
-                          <img src="${img.dataUrl}" alt="${escapeHtml(w.studentName)}" class="w-full h-full object-cover" />
-                        </a>
-                      `
-                    )
-                    .join('')}
-                </div>
+                ${
+                  w.images && w.images.length > 0
+                    ? `
+                      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        ${w.images
+                          .map(
+                            (img) => `
+                              <a href="${img.dataUrl}" target="_blank" rel="noopener noreferrer" class="block rounded-xl overflow-hidden border border-najdiGold/60 bg-white aspect-[4/3]">
+                                <img src="${img.dataUrl}" alt="${escapeHtml(w.studentName)}" class="w-full h-full object-cover" />
+                              </a>
+                            `
+                          )
+                          .join('')}
+                      </div>
+                    `
+                    : ''
+                }
               </article>
             `
           )
@@ -2254,8 +2402,16 @@
       }
 
       // ===================================================================
-      // 5) PRINTING & PDF FALLBACK MODAL
+      // 5) PRINT / SAVE PDF & PREVIEW MODAL
       // ===================================================================
+      function closePrintModal() {
+        const modal = document.getElementById('print-preview-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
       function openPrintOutput(htmlContent) {
         const stage = document.getElementById('print-output-stage');
         const previewBody = document.getElementById('print-preview-body');
@@ -2283,75 +2439,20 @@
         }
       }
 
-      function buildCertificateSheetHtml(recipientName) {
-        const safeName = escapeHtml(recipientName || 'اسم المشاركة');
-        return `
-          <div class="printable-cert-sheet official-cert-frame rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto">
-            <div class="flex flex-col items-center text-center space-y-5">
-              <div class="h-2.5 w-full rounded-full bg-royalEmerald border border-najdiGold"></div>
-
-              <div class="flex flex-col items-center text-center space-y-1">
-                <img src="./eatizaz-logo.png" alt="شعار اعتزاز" class="max-h-16 w-auto mx-auto object-contain" />
-                <div class="text-xs font-bold text-slate-700">
-                  المملكة العربية السعودية • وزارة التعليم
-                </div>
-                <div class="text-xs font-bold text-slate-700">
-                  الإدارة العامة للتعليم بالقصيم
-                </div>
-                <div class="text-xs sm:text-sm font-black text-royalEmerald">
-                  الابتدائية الرابعة برياض الخبراء
-                </div>
-                <div class="text-xs sm:text-sm font-extrabold text-najdiGoldDark">
-                  مبادرة «يا مال العز» الرقمية • 1448هـ
-                </div>
-              </div>
-
-              <div class="cert-title-banner px-7 sm:px-10 py-2.5 rounded-2xl inline-flex items-center justify-center">
-                <h3 class="text-2xl sm:text-3xl font-black text-royalEmerald font-cairo">
-                  شهادة شكر وتقدير
-                </h3>
-              </div>
-
-              <div class="w-full bg-white/90 rounded-2xl py-6 px-4 sm:px-8 border border-najdiGold/40 space-y-3.5">
-                <p class="text-xs sm:text-base font-extrabold text-slate-700">
-                  تتقدم إدارة الابتدائية الرابعة برياض الخبراء بخالص الشكر والتقدير إلى
-                </p>
-
-                <div>
-                  <span class="inline-block text-xl sm:text-3xl font-black text-royalEmerald border-b-2 border-najdiGoldDark pb-1.5 px-6 font-cairo">
-                    ${safeName}
-                  </span>
-                </div>
-
-                <p class="text-xs sm:text-base font-bold text-slate-800 max-w-xl mx-auto leading-relaxed">
-                  وذلك تقديراً لمشاركتها الوطنية المتميزة وتفاعلها في مبادرة «يا مال العز» وفاءً واعتزازاً بحماة الوطن.
-                </p>
-              </div>
-
-              <div class="w-full pt-4 border-t-2 border-najdiGold/60 grid grid-cols-2 gap-4 text-center text-xs sm:text-sm bg-white/90 rounded-2xl p-4">
-                <div>
-                  <div class="text-slate-500 font-bold">إعداد رائدة النشاط</div>
-                  <div class="font-black text-royalEmerald mt-1">فاطمه جرود الحربي</div>
-                </div>
-                <div>
-                  <div class="text-slate-500 font-bold">مديرة المدرسة</div>
-                  <div class="font-black text-royalEmerald mt-1">منال شجاع الحربي</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
       // ===================================================================
-      // 6) إدارة الرائدة (PIN 9904, WITNESS DELETE & ADMIN REPORT)
+      // 6) إدارة الرائدة (PIN 9904 + MESSAGES + WITNESSES + REPORT)
       // ===================================================================
       function openAdminPinModal() {
         const modal = document.getElementById('admin-modal');
         const input = document.getElementById('admin-modal-pin-input');
         const err = document.getElementById('admin-modal-error');
         if (err) err.classList.add('hidden');
-        if (input) input.value = '';
+        if (input) {
+          input.value = '';
+          input.type = 'password';
+        }
+        const visBtn = document.getElementById('toggle-modal-pin-visibility-btn');
+        if (visBtn) visBtn.textContent = 'إظهار';
         if (modal) {
           modal.classList.remove('hidden');
           modal.classList.add('flex');
@@ -2371,7 +2472,8 @@
         const cleaned = String(pinValue || '').trim();
         if (cleaned === ADMIN_PIN) {
           isAdminUnlocked = true;
-          document.getElementById('admin-status-label').textContent = 'إدارة الرائدة (مفعّل)';
+          const statusLbl = document.getElementById('admin-status-label');
+          if (statusLbl) statusLbl.textContent = 'إدارة الرائدة (مفعّل)';
           closeAdminPinModal();
           syncAdminSection();
           syncCertificateSection();
@@ -2388,10 +2490,11 @@
         pendingDeleteLoyaltyId = null;
         document.getElementById('admin-reset-confirm-bar')?.classList.add('hidden');
         document.getElementById('admin-add-witness-form')?.classList.add('hidden');
-        document.getElementById('admin-status-label').textContent = 'إدارة الرائدة';
+        const statusLbl = document.getElementById('admin-status-label');
+        if (statusLbl) statusLbl.textContent = 'إدارة الرائدة';
         syncAdminSection();
         syncCertificateSection();
-        showToast('تم إقفال وضع إدارة الرائدة.');
+        showToast('تم قفل وضع إدارة الرائدة.');
       }
 
       function syncAdminSection() {
@@ -2402,8 +2505,8 @@
         if (isAdminUnlocked) {
           gateCard.classList.add('hidden');
           dashPanel.classList.remove('hidden');
-          renderAdminWitnessReview();
           renderAdminLoyaltyList();
+          renderAdminWitnessReview();
           updateReportMetrics();
         } else {
           gateCard.classList.remove('hidden');
@@ -2425,7 +2528,7 @@
 
       async function handleAdminWitnessPhotoChange(e) {
         const file = e.target && e.target.files && e.target.files[0];
-        e.target.value = '';
+        if (e.target) e.target.value = '';
         const errBox = document.getElementById('admin-add-witness-error');
         if (errBox) errBox.classList.add('hidden');
         if (!file) return;
@@ -2462,66 +2565,52 @@
         const descInput = document.getElementById('admin-witness-desc');
         const errBox = document.getElementById('admin-add-witness-error');
 
-        const title = titleInput.value.trim();
-        const category = categoryInput.value.trim() || 'شاهد إضافي للتقرير';
-        const dateLabel = dateInput.value.trim() || getHijri1448DateText();
-        const description = descInput.value.trim();
+        const title = titleInput ? titleInput.value.trim() : '';
+        const category = categoryInput ? categoryInput.value.trim() || 'شاهد إضافي للتقرير' : 'شاهد إضافي للتقرير';
+        const dateLabel = dateInput ? dateInput.value.trim() || getHijri1448DateText() : getHijri1448DateText();
+        const description = descInput ? descInput.value.trim() : '';
 
         if (!title) {
-          errBox.textContent = 'يرجى كتابة اسم المشاركة أو عنوان الشاهد.';
-          errBox.classList.remove('hidden');
-          titleInput.focus();
+          if (errBox) {
+            errBox.textContent = 'يرجى كتابة عنوان الشاهد أو اسم المشاركة.';
+            errBox.classList.remove('hidden');
+          }
+          if (titleInput) titleInput.focus();
           return;
         }
 
         if (!description) {
-          errBox.textContent = 'يرجى كتابة وصف الشاهد لإدراجه في التقرير.';
-          errBox.classList.remove('hidden');
-          descInput.focus();
+          if (errBox) {
+            errBox.textContent = 'يرجى كتابة وصف الشاهد لإدراجه في التقرير.';
+            errBox.classList.remove('hidden');
+          }
+          if (descInput) descInput.focus();
           return;
         }
 
-        errBox.classList.add('hidden');
+        if (errBox) errBox.classList.add('hidden');
 
-        const fullNote = `${description} (${dateLabel})`;
         witnessSubmissions.unshift({
           id: 'wit-adm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
           studentName: title,
           grade: category,
-          note: fullNote,
+          note: `${description} (${dateLabel})`,
           images: adminWitnessDraftPhoto ? [adminWitnessDraftPhoto] : [],
           approved: true,
-          isAdminExtra: true,
           createdAt: Date.now(),
         });
 
         writeStorage(STORAGE_KEYS.witnesses, witnessSubmissions);
-        titleInput.value = '';
-        categoryInput.value = '';
-        dateInput.value = '';
-        descInput.value = '';
+        if (titleInput) titleInput.value = '';
+        if (categoryInput) categoryInput.value = '';
+        if (dateInput) dateInput.value = '';
+        if (descInput) descInput.value = '';
         resetAdminWitnessPhotoDraft();
 
         renderWitnessGallery();
         renderAdminWitnessReview();
         updateReportMetrics();
-        showToast('تمت إضافة الشاهد الجديد وحفظه ضمن التقرير الإداري.');
-      }
-
-      function syncAdminSection() {
-        const gateCard = document.getElementById('admin-gate-card');
-        const dashPanel = document.getElementById('admin-dashboard-panel');
-        if (!gateCard || !dashPanel) return;
-
-        if (isAdminUnlocked) {
-          gateCard.classList.add('hidden');
-          dashPanel.classList.remove('hidden');
-          renderAdminWitnessReview();
-          updateReportMetrics();
-        } else {
-          gateCard.classList.remove('hidden');
-          dashPanel.classList.add('hidden');
-        }
+        showToast('تمت إضافة الشاهد وإدراجه في التقرير الإداري.');
       }
 
       function deleteWitnessById(id) {
@@ -2547,7 +2636,7 @@
         if (witnessSubmissions.length === 0) {
           listEl.innerHTML = `
             <div class="rounded-2xl border border-dashed border-slate-300 bg-ivorySurface p-5 text-center text-xs sm:text-sm font-bold text-slate-600">
-              لا توجد شواهد مرفوعة حالياً في حساب الرائدة.
+              لا توجد شواهد أو رسائل خطية مرفوعة حالياً.
             </div>
           `;
           return;
@@ -2609,7 +2698,7 @@
                     ? `
                       <div class="bg-red-50 border border-red-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
                         <span class="text-xs font-extrabold text-red-800">
-                          تأكيد حذف شاهد الطالبة «${escapeHtml(w.studentName)}» نهائياً؟
+                          تأكيد حذف الشاهد «${escapeHtml(w.studentName)}» نهائياً؟
                         </span>
                         <div class="flex items-center gap-2">
                           <button
@@ -2621,8 +2710,7 @@
                           </button>
                           <button
                             type="button"
-                            id="cancel-delete-witness-btn"
-                            class="px-3 py-1 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 cursor-pointer"
+                            class="cancel-delete-witness-btn px-3 py-1 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 cursor-pointer"
                           >
                             إلغاء
                           </button>
@@ -2663,9 +2751,11 @@
           });
         });
 
-        document.getElementById('cancel-delete-witness-btn')?.addEventListener('click', () => {
-          pendingDeleteWitnessId = null;
-          renderAdminWitnessReview();
+        listEl.querySelectorAll('.cancel-delete-witness-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            pendingDeleteWitnessId = null;
+            renderAdminWitnessReview();
+          });
         });
       }
 
@@ -2676,6 +2766,8 @@
         const creativeEl = document.getElementById('report-total-creative');
         const witnessEl = document.getElementById('report-total-witnesses');
         const galleryEl = document.getElementById('report-witness-gallery');
+        const phrasesSummaryEl = document.getElementById('report-phrases-summary-list');
+        const reportLoyaltyEl = document.getElementById('report-loyalty-summary-list');
 
         if (dateEl) dateEl.textContent = getHijri1448DateText();
         if (loyaltyEl) loyaltyEl.textContent = String(loyaltyMessages.length);
@@ -2683,11 +2775,11 @@
         if (witnessEl) witnessEl.textContent = String(approvedWitnesses.length);
 
         if (galleryEl) {
-          const photoCards = [];
+          const cards = [];
           approvedWitnesses.forEach((w) => {
             if (w.images && w.images.length > 0) {
               w.images.forEach((img) => {
-                photoCards.push(`
+                cards.push(`
                   <div class="border border-najdiGold/50 rounded-xl p-2 bg-ivorySurface text-center">
                     <img src="${img.dataUrl}" alt="${escapeHtml(w.studentName)}" class="w-full h-32 object-cover rounded-lg" />
                     <div class="text-xs font-black text-royalEmerald mt-1.5">${escapeHtml(w.studentName)}</div>
@@ -2697,7 +2789,7 @@
                 `);
               });
             } else {
-              photoCards.push(`
+              cards.push(`
                 <div class="border border-najdiGold/50 rounded-xl p-3 bg-ivorySurface text-right space-y-1">
                   <div class="text-xs font-black text-royalEmerald">${escapeHtml(w.studentName)}</div>
                   <div class="text-[11px] font-bold text-najdiGoldDark">${escapeHtml(w.grade)}</div>
@@ -2708,12 +2800,29 @@
           });
 
           galleryEl.innerHTML =
-            photoCards.length > 0
-              ? photoCards.join('')
-              : `<p class="text-xs text-slate-500 font-bold col-span-full">لا توجد شواهد معتمدة مدرجة في التقرير حالياً.</p>`;
+            cards.length > 0
+              ? cards.join('')
+              : `<p class="text-xs text-slate-500 font-bold col-span-full">لا توجد شواهد أو رسائل خطية معتمدة في التقرير حالياً.</p>`;
         }
 
-        const reportLoyaltyEl = document.getElementById('report-loyalty-summary-list');
+        if (phrasesSummaryEl) {
+          if (nationalPhrases.length === 0) {
+            phrasesSummaryEl.innerHTML = `<p class="text-xs text-slate-500 font-bold">لا توجد عبارات وطنية مسجلة في التقرير حالياً.</p>`;
+          } else {
+            phrasesSummaryEl.innerHTML = nationalPhrases
+              .slice(0, 12)
+              .map(
+                (p) => `
+                  <div class="bg-ivorySurface border border-slate-200 rounded-xl px-3.5 py-2">
+                    <span class="font-black text-royalEmerald">${escapeHtml(p.author)}:</span>
+                    <span class="text-slate-800 font-semibold">«${escapeHtml(p.phrase)}»</span>
+                  </div>
+                `
+              )
+              .join('');
+          }
+        }
+
         if (reportLoyaltyEl) {
           if (loyaltyMessages.length === 0) {
             reportLoyaltyEl.innerHTML = `<p class="text-xs text-slate-500 font-bold">لا توجد رسائل وفاء مسجلة في التقرير حالياً.</p>`;
@@ -2722,12 +2831,10 @@
               .slice(0, 12)
               .map(
                 (msg) => `
-                  <div class="bg-ivorySurface border border-slate-200 rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                    <div>
-                      <span class="font-black text-royalEmerald">${escapeHtml(msg.author)}</span>
-                      <span class="text-xs font-bold text-najdiGoldDark mr-1.5">(${escapeHtml(msg.grade)}):</span>
-                      <span class="text-slate-800 font-semibold">«${escapeHtml(msg.text)}»</span>
-                    </div>
+                  <div class="bg-ivorySurface border border-slate-200 rounded-xl px-3.5 py-2">
+                    <span class="font-black text-royalEmerald">${escapeHtml(msg.author)}</span>
+                    <span class="text-xs font-bold text-najdiGoldDark mr-1.5">(${escapeHtml(msg.grade)}):</span>
+                    <span class="text-slate-800 font-semibold">«${escapeHtml(msg.text)}»</span>
                   </div>
                 `
               )
@@ -2737,7 +2844,7 @@
       }
 
       // ===================================================================
-      // BIND ALL BUTTONS & EVENTS
+      // BIND ALL BUTTONS & EVENTS SAFELY
       // ===================================================================
       function bindAllEvents() {
         document.getElementById('toast-close-btn')?.addEventListener('click', hideToast);
@@ -2759,96 +2866,47 @@
           document.body.removeChild(helper);
         });
 
-        document.getElementById('open-admin-btn')?.addEventListener('click', () => {
-          if (isAdminUnlocked) {
-            switchPlatformTab('admin');
-          } else {
-            openAdminPinModal();
-          }
-        });
-        document.getElementById('close-admin-modal-btn')?.addEventListener('click', closeAdminPinModal);
-        document.getElementById('cancel-admin-modal-btn')?.addEventListener('click', closeAdminPinModal);
-        document.getElementById('confirm-admin-modal-btn')?.addEventListener('click', () => {
-          const pinInput = document.getElementById('admin-modal-pin-input');
-          const errBox = document.getElementById('admin-modal-error');
-          if (!verifyAndActivateAdminPin(pinInput ? pinInput.value : '')) {
-            if (errBox) {
-              errBox.textContent = 'رمز الإدارة غير صحيح.';
-              errBox.classList.remove('hidden');
-            }
-          }
-        });
-        document.getElementById('admin-modal-pin-input')?.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            document.getElementById('confirm-admin-modal-btn')?.click();
-          }
-        });
-
-        document.getElementById('admin-inline-unlock-btn')?.addEventListener('click', () => {
-          const pinInput = document.getElementById('admin-inline-pin-input');
-          const errBox = document.getElementById('admin-pin-error');
-          if (!verifyAndActivateAdminPin(pinInput ? pinInput.value : '')) {
-            if (errBox) {
-              errBox.textContent = 'رمز الإدارة غير صحيح.';
-              errBox.classList.remove('hidden');
-            }
-          }
-        });
-
-        document.getElementById('admin-lock-btn')?.addEventListener('click', lockAdminSession);
-
-        document.getElementById('admin-reset-data-btn')?.addEventListener('click', () => {
-          document.getElementById('admin-reset-confirm-bar')?.classList.remove('hidden');
-        });
-
-        document.getElementById('cancel-reset-all-btn')?.addEventListener('click', () => {
-          document.getElementById('admin-reset-confirm-bar')?.classList.add('hidden');
-        });
-
-        document.getElementById('confirm-reset-all-btn')?.addEventListener('click', () => {
-          loyaltyMessages = [];
-          nationalPhrases = [];
-          witnessSubmissions = [];
-          witnessDraftImages = [];
-          creativeWorksCount = 0;
-          unlockedRecipientName = '';
-          pendingDeleteWitnessId = null;
-
-          writeStorage(STORAGE_KEYS.loyalty, []);
-          writeStorage(STORAGE_KEYS.phrases, []);
-          writeStorage(STORAGE_KEYS.witnesses, []);
-          writeStorage(STORAGE_KEYS.creativeCount, 0);
-          try {
-            localStorage.removeItem(STORAGE_KEYS.unlockedName);
-          } catch (err) {
-            console.warn('Storage clear error:', err);
-          }
-
-          document.getElementById('admin-reset-confirm-bar')?.classList.add('hidden');
-          renderLoyaltyList();
-          renderPhrasesList();
-          renderWitnessDraftPreviews();
-          renderWitnessGallery();
-          renderAdminWitnessReview();
-          renderAdminLoyaltyList();
-          updateReportMetrics();
-          syncCertificateSection();
-          showToast('تم تصفير جميع البيانات المحفوظة.');
-        });
-
+        // Tabs
         document.querySelectorAll('.platform-tab-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             switchPlatformTab(btn.getAttribute('data-tab'));
           });
         });
 
+        // Certificate actions
         document.getElementById('go-to-unlocked-cert-btn')?.addEventListener('click', () => {
           switchPlatformTab('certificate');
         });
+        document.getElementById('unlock-start-btn')?.addEventListener('click', () => {
+          switchPlatformTab('loyalty');
+        });
+        document.getElementById('print-single-cert-btn')?.addEventListener('click', () => {
+          const allNames = getAllParticipantNames();
+          const targetName = unlockedRecipientName || (isAdminUnlocked && allNames[0] ? allNames[0] : '');
+          if (!targetName) {
+            showToast('يرجى إتمام المشاركة أولاً لفتح شهادة الشكر والتقدير.');
+            switchPlatformTab('loyalty');
+            return;
+          }
+          openPrintOutput(buildCertificateSheetHtml(targetName));
+        });
+        document.getElementById('print-batch-cert-btn')?.addEventListener('click', () => {
+          if (!isAdminUnlocked) {
+            openAdminPinModal();
+            return;
+          }
+          const names = getAllParticipantNames();
+          if (names.length === 0) {
+            showToast('لا توجد شهادات للمشاركات حالياً.');
+            return;
+          }
+          openPrintOutput(names.map((n) => buildCertificateSheetHtml(n)).join(''));
+        });
 
+        // Loyalty form
         document.getElementById('loyalty-form')?.addEventListener('submit', handleLoyaltySubmit);
 
+        // Coloring canvas controls
         document.querySelectorAll('.coloring-template-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             activeTemplateIndex = Number(btn.getAttribute('data-template') || 0);
@@ -2902,8 +2960,10 @@
 
         document.getElementById('save-coloring-btn')?.addEventListener('click', handleSaveColoringWork);
 
+        // Phrases form
         document.getElementById('phrase-form')?.addEventListener('submit', handlePhraseSubmit);
 
+        // Handwritten evidence («رسالة خطية») form
         document.getElementById('choose-witness-files-btn')?.addEventListener('click', () => {
           document.getElementById('witness-files-input')?.click();
         });
@@ -2914,6 +2974,111 @@
         });
         document.getElementById('witness-form')?.addEventListener('submit', handleWitnessFormSubmit);
 
+        // Admin PIN modal & inline PIN controls
+        document.getElementById('open-admin-btn')?.addEventListener('click', () => {
+          if (isAdminUnlocked) {
+            switchPlatformTab('admin');
+          } else {
+            openAdminPinModal();
+          }
+        });
+        document.getElementById('close-admin-modal-btn')?.addEventListener('click', closeAdminPinModal);
+        document.getElementById('cancel-admin-modal-btn')?.addEventListener('click', closeAdminPinModal);
+
+        document.getElementById('toggle-modal-pin-visibility-btn')?.addEventListener('click', (e) => {
+          const inp = document.getElementById('admin-modal-pin-input');
+          if (!inp) return;
+          const isPass = inp.type === 'password';
+          inp.type = isPass ? 'text' : 'password';
+          e.currentTarget.textContent = isPass ? 'إخفاء' : 'إظهار';
+        });
+
+        document.getElementById('confirm-admin-modal-btn')?.addEventListener('click', () => {
+          const pinInput = document.getElementById('admin-modal-pin-input');
+          const errBox = document.getElementById('admin-modal-error');
+          if (!verifyAndActivateAdminPin(pinInput ? pinInput.value : '')) {
+            if (errBox) {
+              errBox.textContent = 'رمز الإدارة غير صحيح.';
+              errBox.classList.remove('hidden');
+            }
+          }
+        });
+
+        document.getElementById('admin-modal-pin-input')?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('confirm-admin-modal-btn')?.click();
+          }
+        });
+
+        document.getElementById('toggle-inline-pin-visibility-btn')?.addEventListener('click', (e) => {
+          const inp = document.getElementById('admin-inline-pin-input');
+          if (!inp) return;
+          const isPass = inp.type === 'password';
+          inp.type = isPass ? 'text' : 'password';
+          e.currentTarget.textContent = isPass ? 'إخفاء' : 'إظهار';
+        });
+
+        document.getElementById('admin-inline-unlock-btn')?.addEventListener('click', () => {
+          const pinInput = document.getElementById('admin-inline-pin-input');
+          const errBox = document.getElementById('admin-pin-error');
+          if (!verifyAndActivateAdminPin(pinInput ? pinInput.value : '')) {
+            if (errBox) {
+              errBox.textContent = 'رمز الإدارة غير صحيح.';
+              errBox.classList.remove('hidden');
+            }
+          }
+        });
+
+        document.getElementById('admin-inline-pin-input')?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('admin-inline-unlock-btn')?.click();
+          }
+        });
+
+        document.getElementById('admin-lock-btn')?.addEventListener('click', lockAdminSession);
+
+        // Admin reset confirmation
+        document.getElementById('admin-reset-data-btn')?.addEventListener('click', () => {
+          document.getElementById('admin-reset-confirm-bar')?.classList.remove('hidden');
+        });
+        document.getElementById('cancel-reset-all-btn')?.addEventListener('click', () => {
+          document.getElementById('admin-reset-confirm-bar')?.classList.add('hidden');
+        });
+        document.getElementById('confirm-reset-all-btn')?.addEventListener('click', () => {
+          loyaltyMessages = [];
+          nationalPhrases = [];
+          witnessSubmissions = [];
+          witnessDraftImages = [];
+          creativeWorksCount = 0;
+          unlockedRecipientName = '';
+          pendingDeleteWitnessId = null;
+          pendingDeleteLoyaltyId = null;
+
+          writeStorage(STORAGE_KEYS.loyalty, []);
+          writeStorage(STORAGE_KEYS.phrases, []);
+          writeStorage(STORAGE_KEYS.witnesses, []);
+          writeStorage(STORAGE_KEYS.creativeCount, 0);
+          try {
+            localStorage.removeItem(STORAGE_KEYS.unlockedName);
+          } catch (err) {
+            console.warn('Storage clear error:', err);
+          }
+
+          document.getElementById('admin-reset-confirm-bar')?.classList.add('hidden');
+          renderLoyaltyList();
+          renderPhrasesList();
+          renderWitnessDraftPreviews();
+          renderWitnessGallery();
+          renderAdminLoyaltyList();
+          renderAdminWitnessReview();
+          updateReportMetrics();
+          syncCertificateSection();
+          showToast('تم تصفير جميع البيانات المحفوظة.');
+        });
+
+        // Coordinator add extra witness form
         document.getElementById('toggle-add-admin-witness-btn')?.addEventListener('click', () => {
           const formEl = document.getElementById('admin-add-witness-form');
           const errBox = document.getElementById('admin-add-witness-error');
@@ -2934,13 +3099,8 @@
         document.getElementById('admin-witness-photo-input')?.addEventListener('change', handleAdminWitnessPhotoChange);
         document.getElementById('admin-clear-witness-photo-btn')?.addEventListener('click', resetAdminWitnessPhotoDraft);
         document.getElementById('admin-add-witness-form')?.addEventListener('submit', handleAdminAddWitnessSubmit);
-          if (names.length === 0) {
-            showToast('لا توجد مشاركات مسجلة للطباعة الجماعية.');
-            return;
-          }
-          openPrintOutput(names.map((n) => buildCertificateSheetHtml(n)).join(''));
-        });
 
+        // Admin report & batch certificates printing
         document.getElementById('admin-print-report-btn')?.addEventListener('click', () => {
           if (!isAdminUnlocked) {
             openAdminPinModal();
@@ -2966,14 +3126,7 @@
           openPrintOutput(names.map((n) => buildCertificateSheetHtml(n)).join(''));
         });
 
-        function closePrintModal() {
-          const modal = document.getElementById('print-preview-modal');
-          if (modal) {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-          }
-        }
-
+        // Print preview modal buttons
         document.getElementById('close-print-modal-btn')?.addEventListener('click', closePrintModal);
         document.getElementById('dismiss-print-modal-btn')?.addEventListener('click', closePrintModal);
         document.getElementById('trigger-browser-print-btn')?.addEventListener('click', () => {
@@ -2984,6 +3137,7 @@
           }
         });
 
+        // Responsive canvas resize
         window.addEventListener('resize', () => {
           const coloringSec = document.getElementById('section-coloring');
           if (coloringSec && !coloringSec.classList.contains('hidden')) {
@@ -2993,32 +3147,37 @@
       }
 
       // ===================================================================
-      // INITIALIZE PLATFORM
+      // INITIALIZE PLATFORM SAFELY ON DOMContentLoaded
       // ===================================================================
       document.addEventListener('DOMContentLoaded', () => {
-        loyaltyMessages = readStorage(STORAGE_KEYS.loyalty, []);
-        nationalPhrases = readStorage(STORAGE_KEYS.phrases, []);
-        witnessSubmissions = readStorage(STORAGE_KEYS.witnesses, []);
-        creativeWorksCount = Number(readStorage(STORAGE_KEYS.creativeCount, 0) || 0);
         try {
-          unlockedRecipientName = localStorage.getItem(STORAGE_KEYS.unlockedName) || '';
-        } catch (err) {
-          unlockedRecipientName = '';
-        }
+          loyaltyMessages = readStorage(STORAGE_KEYS.loyalty, []);
+          nationalPhrases = readStorage(STORAGE_KEYS.phrases, []);
+          witnessSubmissions = readStorage(STORAGE_KEYS.witnesses, []);
+          creativeWorksCount = Number(readStorage(STORAGE_KEYS.creativeCount, 0) || 0);
+          try {
+            unlockedRecipientName = localStorage.getItem(STORAGE_KEYS.unlockedName) || '';
+          } catch (err) {
+            unlockedRecipientName = '';
+          }
 
-        renderColorSwatches();
-        syncColoringToolButtons();
-        bindColoringCanvasEvents();
-        renderLoyaltyReadyPhrases();
-        renderSamplePhrases();
-        renderLoyaltyList();
-        renderPhrasesList();
-        renderWitnessGallery();
-        updateReportMetrics();
-        syncCertificateSection();
-        syncAdminSection();
-        bindAllEvents();
-        switchPlatformTab('loyalty');
+          renderColorSwatches();
+          syncColoringToolButtons();
+          bindColoringCanvasEvents();
+          renderLoyaltyReadyPhrases();
+          renderSamplePhrases();
+          renderLoyaltyList();
+          renderPhrasesList();
+          renderWitnessGallery();
+          updateReportMetrics();
+          syncCertificateSection();
+          syncAdminSection();
+          bindAllEvents();
+          switchPlatformTab('loyalty');
+        } catch (err) {
+          console.error('Initialization error:', err);
+          showToast('حدث خطأ أثناء تهيئة بعض العناصر؛ يرجى إعادة تحميل الصفحة.');
+        }
       });
     })();
   </script>
