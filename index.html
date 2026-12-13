@@ -111,85 +111,99 @@
       opacity: 0.9;
     }
 
-    /* Heritage Green & Gold Certificate Frame */
+    /* Clean Horizontal & Centered Heritage Green & Gold Certificate Frame */
     .official-cert-frame {
       background:
-        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.95) 40%, rgba(248, 241, 219, 0.98) 100%),
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.96) 45%, rgba(248, 241, 219, 0.98) 100%),
         repeating-linear-gradient(
           45deg,
-          rgba(212, 168, 67, 0.05) 0px,
-          rgba(212, 168, 67, 0.05) 18px,
+          rgba(212, 168, 67, 0.04) 0px,
+          rgba(212, 168, 67, 0.04) 18px,
           transparent 18px,
           transparent 36px
         ),
         #FCF9F0;
-      border: 4px solid #0D3B2E;
+      border: 3px solid #0D3B2E;
       box-shadow:
-        inset 0 0 0 5px #D4A843,
-        inset 0 0 0 9px #FCF9F0,
-        inset 0 0 0 11px rgba(13, 59, 46, 0.45),
-        0 14px 34px -10px rgba(13, 59, 46, 0.18);
+        inset 0 0 0 4px #D4A843,
+        inset 0 0 0 8px #FCF9F0,
+        0 14px 32px -10px rgba(13, 59, 46, 0.16);
     }
 
     .cert-ribbon-title {
-      background: linear-gradient(90deg, #B38625 0%, #E7CA74 20%, #F6E5A8 50%, #E7CA74 80%, #B38625 100%);
+      background: linear-gradient(90deg, #B38625 0%, #E7CA74 22%, #F6E5A8 50%, #E7CA74 78%, #B38625 100%);
       border: 1.5px solid #9A6F18;
-      box-shadow: 0 4px 12px rgba(179, 134, 37, 0.25);
+      box-shadow: 0 4px 12px rgba(179, 134, 37, 0.22);
     }
 
-    /* Strict Print & PDF Styles */
+    /* Dedicated Print Stage hidden on screen, rendered cleanly for PDF / Print */
+    #cert-print-stage {
+      display: none;
+    }
+
+    /* Strict Print & PDF Styles for iPhone Safari, Chrome & Desktop */
     @media print {
-      body {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+
+      html, body {
         background: #FFFFFF !important;
         color: #000000 !important;
         margin: 0 !important;
         padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
 
-      .no-print,
       header,
       footer,
       nav,
-      #tab-panel-shield,
-      #tab-panel-coloring,
-      #tab-panel-stories,
+      main,
       #toast-banner,
       #gift-card-modal,
-      #admin-modal {
+      #admin-modal,
+      #print-fallback-modal,
+      .no-print {
         display: none !important;
       }
 
-      #tab-panel-docs {
+      #cert-print-stage {
         display: block !important;
+        width: 100% !important;
+        margin: 0 auto !important;
         padding: 0 !important;
-        margin: 0 !important;
-      }
-
-      .print-hide-controls {
-        display: none !important;
+        background: #FFFFFF !important;
       }
 
       .print-cert-page {
         page-break-after: always;
         break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
         width: 100% !important;
         max-width: 100% !important;
         margin: 0 auto !important;
         box-shadow: none !important;
+      }
+
+      .print-cert-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
       }
 
       .print-report-page {
+        page-break-inside: avoid;
+        break-inside: avoid;
         width: 100% !important;
         max-width: 100% !important;
         margin: 0 auto !important;
         box-shadow: none !important;
-        border: none !important;
-      }
-
-      @page {
-        margin: 10mm;
+        border: 1px solid #0D3B2E !important;
       }
     }
   </style>
@@ -578,13 +592,13 @@
               id="msg-submit-btn"
               class="w-full bg-royalEmerald hover:bg-emeraldMid text-white font-black py-3.5 px-5 rounded-2xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>إرسال الرسالة وإصدار بطاقة الإهداء</span>
+              <span>إرسال الرسالة وإصدار شهادة الشكر</span>
               <span class="text-najdiGold">✦</span>
             </button>
           </form>
         </div>
 
-        <!-- Live Cloud Message Wall (7 Columns - Starts completely empty at 0) -->
+        <!-- Live Cloud Message Wall (7 Columns) -->
         <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-royalEmerald/15">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
@@ -613,7 +627,7 @@
           </div>
 
           <div id="live-wall-list" class="mt-4 space-y-3 max-h-[540px] overflow-y-auto pl-1">
-            <!-- Empty state at start; populated in real time from Firestore -->
+            <!-- Populated in real time from Firestore -->
           </div>
         </div>
       </div>
@@ -886,7 +900,7 @@
           <div>
             <span class="text-xs font-extrabold text-najdiGoldDark">الابتدائية الرابعة برياض الخبراء • التوثيق المدرسي 1448هـ</span>
             <h2 class="text-xl sm:text-2xl font-black text-royalEmerald font-cairo">
-              إصدار الشهادات والتقرير التوثيقي الرسمي
+              شهادات الشكر والتقدير
             </h2>
           </div>
 
@@ -899,11 +913,12 @@
             >
               🏅 شهادات الشكر والتقدير
             </button>
+            <!-- Restricted strictly to Admin ('9904') -->
             <button
               type="button"
               id="doc-tab-report"
               onclick="switchDocSubView('report')"
-              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ivorySurface text-royalEmerald border border-najdiGold/50 cursor-pointer transition"
+              class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ivorySurface text-royalEmerald border border-najdiGold/50 cursor-pointer transition"
             >
               📋 تقرير تفعيل المبادرة الرسمي
             </button>
@@ -917,115 +932,148 @@
           <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div class="md:col-span-5">
               <label for="cert-custom-name" class="block text-xs font-extrabold text-slate-700 mb-1">
-                اسم الطالبة / المشاركة للشهادة الفردية:
+                اسم الطالبة / المشاركة في الشهادة:
               </label>
               <input
                 type="text"
                 id="cert-custom-name"
-                placeholder="اكتبي الاسم هنا للمعاينة والطباعة..."
+                readonly
+                placeholder="تُصدر الشهادة تلقائياً بعد إرسال رسالة الوفاء..."
                 oninput="updateSingleCertPreview()"
-                class="w-full rounded-xl border border-slate-300 bg-ivorySurface px-3.5 py-2.5 text-sm font-bold text-royalEmerald focus:outline-none focus:ring-2 focus:ring-royalEmerald"
+                class="w-full rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2.5 text-sm font-bold text-royalEmerald focus:outline-none focus:ring-2 focus:ring-royalEmerald"
               />
+              <p id="cert-lock-hint" class="text-[11px] font-bold text-najdiGoldDark mt-1">
+                تُصدر الشهادة تلقائياً بمجرد كتابة وإرسال رسالة الوفاء في «درع العز وجدار الوفاء».
+              </p>
             </div>
 
             <div class="md:col-span-7 flex flex-wrap gap-2.5">
               <button
                 type="button"
+                id="print-single-cert-btn"
                 onclick="printSingleCertificate()"
                 class="bg-royalEmerald hover:bg-emeraldMid text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow cursor-pointer transition inline-flex items-center gap-1.5"
               >
                 <span>🖨️</span>
-                <span>طباعة / حفظ PDF للشهادة الفردية</span>
+                <span>طباعة / حفظ PDF للشهادة</span>
               </button>
 
+              <!-- Batch print button visible only to active admin -->
               <button
                 type="button"
+                id="print-batch-certs-btn"
                 onclick="printBatchCertificates()"
-                class="gold-shimmer-btn hover:brightness-105 text-emeraldDeep font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-goldGlow cursor-pointer transition inline-flex items-center gap-1.5"
+                class="hidden gold-shimmer-btn hover:brightness-105 text-emeraldDeep font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-goldGlow cursor-pointer transition inline-flex items-center gap-1.5"
               >
-              <div class="text-center space-y-1.5 min-w-0">
-                <div class="flex flex-col items-center min-w-0">
-                  <!-- Compact Self-Contained Emblem Matching «اعتزاز EATIZAZ» -->
-                  <div class="w-full max-w-[160px] mx-auto mb-2 flex items-center justify-center min-w-0">
-                    <svg
-                      viewBox="0 0 220 90"
-                      class="w-full h-auto max-h-20 block mx-auto"
-                      role="img"
-                      aria-label="شعار اعتزاز EATIZAZ"
-                    >
-                      <!-- Compact Green Ribbon Mark on Top-Center -->
-                      <g transform="translate(88, 2)">
-                        <path d="M9 4 L35 28" stroke="#006837" stroke-width="5" stroke-linecap="round" fill="none" />
-                        <path d="M35 4 L9 28" stroke="#006837" stroke-width="5" stroke-linecap="round" fill="none" />
-                        <path d="M8 10.5 L22 18 L36 10.5" stroke="#0D3B2E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                      </g>
-                      <!-- Centered Arabic Wordmark -->
-                      <text
-                        x="110"
-                        y="56"
-                        text-anchor="middle"
-                        fill="#0D3B2E"
-                        font-size="25"
-                        font-weight="900"
-                        font-family="Cairo, Tajawal, sans-serif"
-                      >
-                        اعتزاز
-                      </text>
-                      <!-- Centered English Sub-Label -->
-                      <text
-                        x="110"
-                        y="76"
-                        text-anchor="middle"
-                        fill="#006837"
-                        font-size="11.5"
-                        font-weight="800"
-                        letter-spacing="3.5"
-                        font-family="Cairo, Tajawal, sans-serif"
-                      >
-                        EATIZAZ
-                      </text>
-                    </svg>
-                  </div>
-                  <div class="text-xs sm:text-sm font-black text-royalEmerald break-words whitespace-normal">المملكة العربية السعودية • وزارة التعليم</div>
-                  <div class="text-xs font-bold text-slate-700 break-words whitespace-normal">الإدارة العامة للتعليم بالقصيم</div>
-                  <div class="text-xs font-extrabold text-royalEmerald break-words whitespace-normal">الابتدائية الرابعة برياض الخبراء</div>
+                <span>📚</span>
+                <span>طباعة شهادات المشاركات (<span id="batch-certs-count">0</span>)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Locked State Banner for Visitors Who Have Not Submitted a Message Yet -->
+        <div id="cert-locked-notice" class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border-2 border-dashed border-najdiGold/60 text-center space-y-3">
+          <div class="text-3xl">🏅</div>
+          <h3 class="text-lg sm:text-xl font-black text-royalEmerald font-cairo">
+            شهادتكِ بانتظار مشاركتكِ الوطنية
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto leading-relaxed font-semibold">
+            لا يمكن إصدار شهادة شكر وتقدير إلا بعد كتابة وإرسال رسالة وفاء لحماة الوطن في قسم «درع العز وجدار الوفاء»، وستظهر شهادتكِ تلقائياً فور الإرسال.
+          </p>
+          <div class="pt-1">
+            <button
+              type="button"
+              onclick="switchTab('shield'); setTimeout(() => focusMessageForm(), 120);"
+              class="gold-shimmer-btn hover:brightness-105 text-emeraldDeep font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-goldGlow cursor-pointer transition inline-flex items-center gap-2"
+            >
+              <span>✍️</span>
+              <span>اكتبي رسالتكِ الآن لإصدار شهادتكِ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Single Certificate Preview Container -->
+        <div id="certs-print-container" class="hidden">
+          <div id="single-cert-preview" class="print-cert-page official-cert-frame rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto relative overflow-hidden">
+            <!-- Subtle Background Heritage Motif -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-15" viewBox="0 0 800 900" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <pattern id="heritage-grid-single" width="60" height="60" patternUnits="userSpaceOnUse">
+                  <path d="M30 4 L56 30 L30 56 L4 30 Z" fill="none" stroke="#B38625" stroke-width="0.9" />
+                  <circle cx="30" cy="30" r="2.5" fill="#0D3B2E" opacity="0.45" />
+                </pattern>
+              </defs>
+              <rect width="800" height="900" fill="url(#heritage-grid-single)" />
+            </svg>
+
+            <div class="relative z-10 flex flex-col items-center text-center space-y-5">
+              <!-- Top Gold & Emerald Accent Bar -->
+              <div class="h-3 w-full rounded-full bg-royalEmerald border border-najdiGold"></div>
+
+              <!-- Faithful Official «اعتزاز / EATIZAZ» Emblem + School Header -->
+              <div class="flex flex-col items-center text-center space-y-1">
+                <div class="w-28 h-20 mx-auto flex items-center justify-center">
+                  <svg viewBox="0 0 180 120" class="w-28 h-20 block" role="img" aria-label="شعار اعتزاز EATIZAZ">
+                    <!-- Ribbon Bow Mark Above Wordmark -->
+                    <g transform="translate(90, 26)">
+                      <path d="M-18 -12 L18 12" stroke="#006C35" stroke-width="6.5" stroke-linecap="round" fill="none" />
+                      <path d="M18 -12 L-18 12" stroke="#006C35" stroke-width="6.5" stroke-linecap="round" fill="none" />
+                      <path d="M-21 -14 L-11 -4 M21 -14 L11 -4" stroke="#006C35" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                      <circle cx="0" cy="0" r="4.5" fill="#0D3B2E" />
+                    </g>
+                    <!-- Arabic Wordmark: اعتزاز -->
+                    <text x="90" y="74" text-anchor="middle" fill="#0D3B2E" font-size="30" font-weight="900" font-family="Cairo, Tajawal, sans-serif">
+                      اعتزاز
+                    </text>
+                    <!-- English Wordmark: EATIZAZ -->
+                    <text x="90" y="98" text-anchor="middle" fill="#006C35" font-size="14" font-weight="800" letter-spacing="4" font-family="Cairo, Tajawal, sans-serif">
+                      EATIZAZ
+                    </text>
+                  </svg>
                 </div>
 
-                <div class="pt-2">
-                  <span class="inline-block max-w-full break-words whitespace-normal bg-najdiGoldLight/75 text-emeraldDeep border border-najdiGoldDark px-5 py-1 rounded-full text-xs sm:text-sm font-black shadow-2xs">
-                    مبادرة «يا مال العز» الرقمية • 1448هـ
-                  </span>
-                </div>
-
-                <div class="pt-3 flex justify-center">
-                  <div class="cert-ribbon-title px-8 sm:px-12 py-2 rounded-2xl max-w-full">
-                    <h3 class="text-2xl sm:text-4xl font-black text-royalEmerald font-cairo tracking-wide break-words whitespace-normal">
-                      شهادة شكر وتقدير
-                    </h3>
-                  </div>
-                </div>
+                <div class="text-xs sm:text-sm font-black text-royalEmerald">المملكة العربية السعودية • وزارة التعليم</div>
+                <div class="text-xs font-bold text-slate-700">الإدارة العامة للتعليم بالقصيم</div>
+                <div class="text-xs sm:text-sm font-extrabold text-royalEmerald">الابتدائية الرابعة برياض الخبراء</div>
               </div>
 
-              <div class="my-7 sm:my-9 text-center space-y-4 bg-white/75 rounded-2xl py-6 px-4 border border-najdiGold/35 min-w-0">
-                <p class="text-sm sm:text-base font-extrabold text-slate-700 break-words whitespace-normal">
+              <!-- Initiative Pill -->
+              <div>
+                <span id="cert-hijri-pill" class="inline-block bg-najdiGoldLight/75 text-emeraldDeep border border-najdiGoldDark px-5 py-1 rounded-full text-xs sm:text-sm font-black">
+                  مبادرة «يا مال العز» الرقمية • 1448هـ
+                </span>
+              </div>
+
+              <!-- Horizontal Title Banner -->
+              <div class="cert-ribbon-title px-7 sm:px-11 py-2.5 rounded-2xl inline-flex items-center justify-center">
+                <h3 class="text-2xl sm:text-3xl font-black text-royalEmerald font-cairo whitespace-nowrap">
+                  شهادة شكر وتقدير
+                </h3>
+              </div>
+
+              <!-- Recipient & Body -->
+              <div class="w-full text-center space-y-3.5 bg-white/80 rounded-2xl py-6 px-4 sm:px-8 border border-najdiGold/35">
+                <p class="text-xs sm:text-base font-extrabold text-slate-700">
                   تتقدم إدارة الابتدائية الرابعة برياض الخبراء بخالص الشكر والتقدير إلى
                 </p>
 
-                <div class="py-1 min-w-0">
+                <div class="py-1">
                   <span
                     id="cert-recipient-display"
-                    class="inline-block max-w-full break-words whitespace-normal text-2xl sm:text-4xl font-black text-royalEmerald border-b-2 border-najdiGoldDark pb-2 px-6 sm:px-8 font-cairo"
+                    class="inline-block text-xl sm:text-3xl font-black text-royalEmerald border-b-2 border-najdiGoldDark pb-1.5 px-6 font-cairo"
                   >
                     اسم الطالبة / المشاركة
                   </span>
                 </div>
 
-                <p class="text-sm sm:text-lg font-bold text-slate-800 max-w-xl mx-auto leading-relaxed break-words whitespace-normal">
+                <p class="text-xs sm:text-base font-bold text-slate-800 max-w-xl mx-auto leading-relaxed">
                   وذلك تقديراً لمشاركتها الوطنية المتميزة وتفاعلها في مبادرة <span class="text-royalEmerald font-black">«يا مال العز»</span> وفاءً واعتزازاً بحماة الوطن.
                 </p>
               </div>
 
-              <div class="pt-5 border-t-2 border-najdiGold/65 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 text-center text-xs sm:text-sm bg-white/80 rounded-2xl p-4">
+              <!-- Two-Column Signatures Only (School Name Removed from Bottom) -->
+              <div class="w-full pt-4 border-t-2 border-najdiGold/60 grid grid-cols-2 gap-4 text-center text-xs sm:text-sm bg-white/85 rounded-2xl p-4">
                 <div>
                   <div class="text-slate-500 font-bold">إعداد رائدة النشاط</div>
                   <div class="font-black text-royalEmerald mt-1">فاطمه جرود الحربي</div>
@@ -1040,7 +1088,7 @@
         </div>
       </div>
 
-      <!-- SUB-VIEW 4B: OFFICIAL INITIATIVE REPORT -->
+      <!-- SUB-VIEW 4B: OFFICIAL INITIATIVE REPORT (RESTRICTED TO ADMIN PIN '9904') -->
       <div id="doc-subview-report" class="hidden space-y-5">
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-royalEmerald/15 print-hide-controls">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -1204,6 +1252,9 @@
 
   </main>
 
+  <!-- Dedicated Clean Print Stage (Used for Reliable PDF/Print Output) -->
+  <div id="cert-print-stage" aria-hidden="true"></div>
+
   <!-- Footer -->
   <footer class="bg-royalEmerald text-emerald-100 mt-10 no-print">
     <div class="sadu-border-strip"></div>
@@ -1216,6 +1267,52 @@
       </div>
     </div>
   </footer>
+
+  <!-- =========================================================================
+       PRINT / PDF FALLBACK MODAL (FOR EMBEDDED PREVIEWS OR RESTRICTED WEBVIEW)
+       ========================================================================= -->
+  <div
+    id="print-fallback-modal"
+    class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs items-center justify-center p-3 sm:p-5 no-print"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-najdiGold overflow-hidden">
+      <div class="px-5 py-3.5 bg-royalEmerald text-white flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm sm:text-base font-black font-cairo">معاينة الطباعة وحفظ PDF</h3>
+          <p class="text-[11px] text-najdiGoldLight">يمكنكِ استخدام زر الطباعة أو حفظ الصفحة كملف PDF من متصفحكِ</p>
+        </div>
+        <button
+          type="button"
+          onclick="closePrintFallbackModal()"
+          class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-black cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="print-fallback-body" class="p-4 sm:p-6 overflow-y-auto space-y-5 bg-slate-100 flex-1"></div>
+
+      <div class="px-5 py-3.5 bg-ivorySurface border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          onclick="triggerSystemPrintFromModal()"
+          class="gold-shimmer-btn hover:brightness-105 text-emeraldDeep font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-goldGlow cursor-pointer transition inline-flex items-center gap-1.5"
+        >
+          <span>🖨️</span>
+          <span>طباعة / حفظ PDF</span>
+        </button>
+        <button
+          type="button"
+          onclick="closePrintFallbackModal()"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer"
+        >
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- =========================================================================
        INSTANT GIFT CARD MODAL (PNG CANVAS GENERATOR FOR WHATSAPP & SOCIAL)
@@ -1282,7 +1379,7 @@
         <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 font-bold cursor-pointer">✕</button>
       </div>
       <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-        أدخلي رمز الإدارة لتفعيل حذف الرسائل من الجدار السحابي.
+        أدخلي رمز الإدارة لتفعيل صلاحيات رائدة النشاط (تقرير المبادرة، طباعة شهادات المشاركات، وإدارة الجدار).
       </p>
       <input
         type="password"
@@ -1315,7 +1412,7 @@
 
     // Constants
     const SHIELD_GOAL = 100;
-    const ADMIN_PIN = "9904";
+    const ADMIN_PIN = '9904';
 
     const GRADE_CATEGORIES = [
       { key: 'طالبة الصف الأول', label: 'الصف الأول' },
@@ -1372,10 +1469,11 @@
       }
     ];
 
-    // State (Starts completely empty at 0 messages)
+    // State
     let messagesList = [];
     let isShieldPreviewOn = false;
     let isAdminActive = false;
+    let earnedParticipantName = '';
     let quizAnswers = {};
     let currentGiftCardData = null;
 
@@ -1524,16 +1622,21 @@
           });
         }
 
-        document.getElementById('cert-custom-name').value = author;
-        updateSingleCertPreview();
+        // Grant earned certificate automatically upon submitting a loyalty message
+        earnedParticipantName = author;
+        syncCertificateAccessUI();
 
         authorEl.value = '';
         bodyEl.value = '';
         document.getElementById('msg-char-count').textContent = '0';
         isShieldPreviewOn = false;
 
-        showToast(`شكراً ${author}، أُضيئت نجمة جديدة في درع العز!`);
-        openGiftCardModal(newEntry);
+        showToast(`شكراً ${author}! أُضيئت نجمة في درع العز وظهرت شهادتكِ تلقائياً.`);
+        switchTab('docs');
+        switchDocSubView('certs');
+        setTimeout(() => {
+          document.getElementById('single-cert-preview')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 160);
       } catch (err) {
         console.error('Submit error:', err);
         showToast('حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.');
@@ -1567,7 +1670,53 @@
       renderClassLeaderboard();
       renderMessageWall();
       updateReportStats();
+      syncCertificateAccessUI();
       document.getElementById('batch-certs-count').textContent = messagesList.length;
+    }
+
+    function syncCertificateAccessUI() {
+      const nameInput = document.getElementById('cert-custom-name');
+      const lockHint = document.getElementById('cert-lock-hint');
+      const lockedNotice = document.getElementById('cert-locked-notice');
+      const printContainer = document.getElementById('certs-print-container');
+      const batchBtn = document.getElementById('print-batch-certs-btn');
+      const reportTabBtn = document.getElementById('doc-tab-report');
+
+      if (isAdminActive) {
+        reportTabBtn.classList.remove('hidden');
+        batchBtn.classList.remove('hidden');
+        nameInput.readOnly = false;
+        nameInput.classList.remove('bg-slate-100');
+        nameInput.classList.add('bg-ivorySurface');
+        lockHint.textContent = 'وضع الإدارة مفعّل: يمكنكِ كتابة أي اسم أو طباعة شهادات جميع المشاركات.';
+
+        if (!nameInput.value.trim()) {
+          nameInput.value = earnedParticipantName || (messagesList[0]?.author || '');
+        }
+        lockedNotice.classList.add('hidden');
+        printContainer.classList.remove('hidden');
+        updateSingleCertPreview();
+        return;
+      }
+
+      // Regular visitor mode: report is hidden, batch print is hidden, certificate unlocked only after submitting a message
+      reportTabBtn.classList.add('hidden');
+      batchBtn.classList.add('hidden');
+      nameInput.readOnly = true;
+      nameInput.classList.remove('bg-ivorySurface');
+      nameInput.classList.add('bg-slate-100');
+      lockHint.textContent = 'تُصدر الشهادة تلقائياً بمجرد كتابة وإرسال رسالة الوفاء في «درع العز وجدار الوفاء».';
+
+      if (earnedParticipantName) {
+        nameInput.value = earnedParticipantName;
+        lockedNotice.classList.add('hidden');
+        printContainer.classList.remove('hidden');
+        updateSingleCertPreview();
+      } else {
+        nameInput.value = '';
+        lockedNotice.classList.remove('hidden');
+        printContainer.classList.add('hidden');
+      }
     }
 
     function updateShieldUI() {
@@ -1675,7 +1824,7 @@
             <div class="text-3xl mb-2">🛡️</div>
             <h4 class="text-base font-black text-royalEmerald">جدار الوفاء جاهز لاستقبال أول مشاركة</h4>
             <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-md mx-auto">
-              اكتبي رسالة شكر واعتزاز لحماة الوطن لتضيء أول نجمة في درع العز وتحصلين على بطاقة إهداء مصوّرة فورية.
+              اكتبي رسالة شكر واعتزاز لحماة الوطن لتضيء أول نجمة في درع العز وتحصلي على شهادتكِ فوراً.
             </p>
           </div>
         `;
@@ -2264,118 +2413,104 @@
     // 7. CERTIFICATES & OFFICIAL REPORT LOGIC
     // =========================================================================
     window.switchDocSubView = function (view) {
+      if (view === 'report' && !isAdminActive) {
+        showToast('تقرير تفعيل المبادرة خاص برائدة النشاط (فعّلي وضع الإدارة أولاً).');
+        view = 'certs';
+      }
+
       const certsDiv = document.getElementById('doc-subview-certs');
       const repDiv = document.getElementById('doc-subview-report');
       const certsBtn = document.getElementById('doc-tab-certs');
       const repBtn = document.getElementById('doc-tab-report');
 
-      if (view === 'certs') {
-        certsDiv.classList.remove('hidden');
-        repDiv.classList.add('hidden');
-        certsBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-royalEmerald text-white cursor-pointer transition';
-        repBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ivorySurface text-royalEmerald border border-najdiGold/50 cursor-pointer transition';
-      } else {
+      if (view === 'report' && isAdminActive) {
         certsDiv.classList.add('hidden');
         repDiv.classList.remove('hidden');
         repBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-royalEmerald text-white cursor-pointer transition';
         certsBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ivorySurface text-royalEmerald border border-najdiGold/50 cursor-pointer transition';
+      } else {
+        certsDiv.classList.remove('hidden');
+        repDiv.classList.add('hidden');
+        certsBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-royalEmerald text-white cursor-pointer transition';
+        repBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ivorySurface text-royalEmerald border border-najdiGold/50 cursor-pointer transition';
       }
     };
 
     window.updateSingleCertPreview = function () {
       const val = document.getElementById('cert-custom-name').value.trim();
-      document.getElementById('cert-recipient-display').textContent = val || 'اسم الطالبة / المشاركة';
+      const displayName = val || earnedParticipantName || 'اسم الطالبة / المشاركة';
+      document.getElementById('cert-recipient-display').textContent = displayName;
     };
 
     function generateCertMarkup(recipientName) {
       const hijriText = escapeHtml(document.getElementById('rep-hijri-input').value || '1448هـ');
       return `
-        <div class="print-cert-page official-cert-frame rounded-3xl p-6 sm:p-11 max-w-4xl mx-auto relative overflow-hidden">
-          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20" viewBox="0 0 800 980" preserveAspectRatio="none" aria-hidden="true">
+        <div class="print-cert-page official-cert-frame rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto relative overflow-hidden">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-15" viewBox="0 0 800 900" preserveAspectRatio="none" aria-hidden="true">
             <defs>
-              <pattern id="heritage-grid-batch" width="60" height="60" patternUnits="userSpaceOnUse">
+              <pattern id="heritage-grid-batch-${Math.random().toString(36).slice(2, 7)}" width="60" height="60" patternUnits="userSpaceOnUse">
                 <path d="M30 4 L56 30 L30 56 L4 30 Z" fill="none" stroke="#B38625" stroke-width="0.9" />
-                <circle cx="30" cy="30" r="3" fill="#0D3B2E" opacity="0.5" />
+                <circle cx="30" cy="30" r="2.5" fill="#0D3B2E" opacity="0.45" />
               </pattern>
             </defs>
-            <rect width="800" height="980" fill="url(#heritage-grid-batch)" />
-            <path d="M95 520 C65 440 70 340 115 260" fill="none" stroke="#B38625" stroke-width="3" stroke-linecap="round" />
-            <path d="M705 520 C735 440 730 340 685 260" fill="none" stroke="#B38625" stroke-width="3" stroke-linecap="round" />
-            <path d="M110 890 V810 H145 V785 H175 V810 H210 V890 Z" fill="#C8A962" opacity="0.45" />
-            <path d="M655 890 V825 M655 845 C630 825 615 835 610 845 M655 845 C680 825 695 835 700 845" fill="none" stroke="#C8A962" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+            <rect width="800" height="900" fill="url(#heritage-grid-single)" />
           </svg>
 
-          <div class="relative z-10 min-w-0">
-            <div class="h-3.5 w-full rounded-full bg-royalEmerald border-2 border-najdiGold mb-5"></div>
-            <div class="text-center space-y-1.5 min-w-0">
-              <div class="flex flex-col items-center min-w-0">
-                <!-- Compact Self-Contained Emblem Matching «اعتزاز EATIZAZ» -->
-                <div class="w-full max-w-[160px] mx-auto mb-2 flex items-center justify-center min-w-0">
-                  <svg
-                    viewBox="0 0 220 90"
-                    class="w-full h-auto max-h-20 block mx-auto"
-                    role="img"
-                    aria-label="شعار اعتزاز EATIZAZ"
-                  >
-                    <g transform="translate(88, 2)">
-                      <path d="M9 4 L35 28" stroke="#006837" stroke-width="5" stroke-linecap="round" fill="none" />
-                      <path d="M35 4 L9 28" stroke="#006837" stroke-width="5" stroke-linecap="round" fill="none" />
-                      <path d="M8 10.5 L22 18 L36 10.5" stroke="#0D3B2E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                    </g>
-                    <text
-                      x="110"
-                      y="56"
-                      text-anchor="middle"
-                      fill="#0D3B2E"
-                      font-size="25"
-                      font-weight="900"
-                      font-family="Cairo, Tajawal, sans-serif"
-                    >
-                      اعتزاز
-                    </text>
-                    <text
-                      x="110"
-                      y="76"
-                      text-anchor="middle"
-                      fill="#006837"
-                      font-size="11.5"
-                      font-weight="800"
-                      letter-spacing="3.5"
-                      font-family="Cairo, Tajawal, sans-serif"
-                    >
-                      EATIZAZ
-                    </text>
-                  </svg>
-                </div>
-                <div class="text-xs sm:text-sm font-black text-royalEmerald break-words whitespace-normal">المملكة العربية السعودية • وزارة التعليم</div>
-                <div class="text-xs font-bold text-slate-700 break-words whitespace-normal">الإدارة العامة للتعليم بالقصيم</div>
-                <div class="text-xs font-extrabold text-royalEmerald break-words whitespace-normal">الابتدائية الرابعة برياض الخبراء</div>
+          <div class="relative z-10 flex flex-col items-center text-center space-y-5">
+            <div class="h-3 w-full rounded-full bg-royalEmerald border border-najdiGold"></div>
+
+            <div class="flex flex-col items-center text-center space-y-1">
+              <div class="w-28 h-20 mx-auto flex items-center justify-center">
+                <svg viewBox="0 0 180 120" class="w-28 h-20 block" role="img" aria-label="شعار اعتزاز EATIZAZ">
+                  <g transform="translate(90, 26)">
+                    <path d="M-18 -12 L18 12" stroke="#006C35" stroke-width="6.5" stroke-linecap="round" fill="none" />
+                    <path d="M18 -12 L-18 12" stroke="#006C35" stroke-width="6.5" stroke-linecap="round" fill="none" />
+                    <path d="M-21 -14 L-11 -4 M21 -14 L11 -4" stroke="#006C35" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                    <circle cx="0" cy="0" r="4.5" fill="#0D3B2E" />
+                  </g>
+                  <text x="90" y="74" text-anchor="middle" fill="#0D3B2E" font-size="30" font-weight="900" font-family="Cairo, Tajawal, sans-serif">
+                    اعتزاز
+                  </text>
+                  <text x="90" y="98" text-anchor="middle" fill="#006C35" font-size="14" font-weight="800" letter-spacing="4" font-family="Cairo, Tajawal, sans-serif">
+                    EATIZAZ
+                  </text>
+                </svg>
               </div>
-              <div class="pt-2">
-                <span class="inline-block max-w-full break-words whitespace-normal bg-najdiGoldLight/75 text-emeraldDeep border border-najdiGoldDark px-5 py-1 rounded-full text-xs sm:text-sm font-black shadow-2xs">
-                  مبادرة «يا مال العز» الرقمية • ${hijriText}
-                </span>
-              </div>
-              <div class="pt-3 flex justify-center">
-                <div class="cert-ribbon-title px-8 sm:px-12 py-2 rounded-2xl max-w-full">
-                  <h3 class="text-2xl sm:text-4xl font-black text-royalEmerald font-cairo tracking-wide break-words whitespace-normal">شهادة شكر وتقدير</h3>
-                </div>
-              </div>
+
+              <div class="text-xs sm:text-sm font-black text-royalEmerald">المملكة العربية السعودية • وزارة التعليم</div>
+              <div class="text-xs font-bold text-slate-700">الإدارة العامة للتعليم بالقصيم</div>
+              <div class="text-xs sm:text-sm font-extrabold text-royalEmerald">الابتدائية الرابعة برياض الخبراء</div>
             </div>
-            <div class="my-7 sm:my-9 text-center space-y-4 bg-white/75 rounded-2xl py-6 px-4 border border-najdiGold/35 min-w-0">
-              <p class="text-sm sm:text-base font-extrabold text-slate-700 break-words whitespace-normal">
+
+            <div>
+              <span class="inline-block bg-najdiGoldLight/75 text-emeraldDeep border border-najdiGoldDark px-5 py-1 rounded-full text-xs sm:text-sm font-black">
+                مبادرة «يا مال العز» الرقمية • ${hijriText}
+              </span>
+            </div>
+
+            <div class="cert-ribbon-title px-7 sm:px-11 py-2.5 rounded-2xl inline-flex items-center justify-center">
+              <h3 class="text-2xl sm:text-3xl font-black text-royalEmerald font-cairo whitespace-nowrap">
+                شهادة شكر وتقدير
+              </h3>
+            </div>
+
+            <div class="w-full text-center space-y-3.5 bg-white/80 rounded-2xl py-6 px-4 sm:px-8 border border-najdiGold/35">
+              <p class="text-xs sm:text-base font-extrabold text-slate-700">
                 تتقدم إدارة الابتدائية الرابعة برياض الخبراء بخالص الشكر والتقدير إلى
               </p>
-              <div class="py-1 min-w-0">
-                <span class="inline-block max-w-full break-words whitespace-normal text-2xl sm:text-4xl font-black text-royalEmerald border-b-2 border-najdiGoldDark pb-2 px-6 sm:px-8 font-cairo">
+
+              <div class="py-1">
+                <span class="inline-block text-xl sm:text-3xl font-black text-royalEmerald border-b-2 border-najdiGoldDark pb-1.5 px-6 font-cairo">
                   ${escapeHtml(recipientName)}
                 </span>
               </div>
-              <p class="text-sm sm:text-lg font-bold text-slate-800 max-w-xl mx-auto leading-relaxed break-words whitespace-normal">
+
+              <p class="text-xs sm:text-base font-bold text-slate-800 max-w-xl mx-auto leading-relaxed">
                 وذلك تقديراً لمشاركتها الوطنية المتميزة وتفاعلها في مبادرة <span class="text-royalEmerald font-black">«يا مال العز»</span> وفاءً واعتزازاً بحماة الوطن.
               </p>
             </div>
-            <div class="pt-5 border-t-2 border-najdiGold/65 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 text-center text-xs sm:text-sm bg-white/80 rounded-2xl p-4">
+
+            <div class="w-full pt-4 border-t-2 border-najdiGold/60 grid grid-cols-2 gap-4 text-center text-xs sm:text-sm bg-white/85 rounded-2xl p-4">
               <div>
                 <div class="text-slate-500 font-bold">إعداد رائدة النشاط</div>
                 <div class="font-black text-royalEmerald mt-1">فاطمه جرود الحربي</div>
@@ -2390,43 +2525,73 @@
       `;
     }
 
+    function executePrintableHtml(markupHtml) {
+      const stage = document.getElementById('cert-print-stage');
+      stage.innerHTML = markupHtml;
+
+      let printTriggered = false;
+      try {
+        if (typeof window.print === 'function') {
+          window.print();
+          printTriggered = true;
+        }
+      } catch (err) {
+        console.warn('Direct window.print blocked or unavailable:', err);
+        printTriggered = false;
+      }
+
+      // Always ensure a clean fallback view is available if embedded preview/WebView does not open native print sheet
+      const isEmbeddedFrame = window.self !== window.top;
+      if (!printTriggered || isEmbeddedFrame) {
+        const fallbackModal = document.getElementById('print-fallback-modal');
+        const fallbackBody = document.getElementById('print-fallback-body');
+        fallbackBody.innerHTML = markupHtml;
+        fallbackModal.classList.remove('hidden');
+        fallbackModal.classList.add('flex');
+      }
+    }
+
+    window.triggerSystemPrintFromModal = function () {
+      try {
+        window.print();
+      } catch (e) {
+        showToast('استخدمي خيار المشاركة أو الطباعة من قائمة المتصفح لحفظ PDF.');
+      }
+    };
+
+    window.closePrintFallbackModal = function () {
+      const modal = document.getElementById('print-fallback-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
     window.printSingleCertificate = function () {
-      const name = document.getElementById('cert-custom-name').value.trim() || 'اسم الطالبة / المشاركة';
-      const container = document.getElementById('certs-print-container');
-      const prevHtml = container.innerHTML;
+      if (!isAdminActive && !earnedParticipantName) {
+        showToast('يرجى إرسال رسالة وفاء أولاً في «درع العز وجدار الوفاء» لإصدار شهادتكِ.');
+        switchTab('shield');
+        return;
+      }
 
-      container.innerHTML = generateCertMarkup(name);
-      document.getElementById('doc-subview-report').classList.add('hidden');
-      document.getElementById('doc-subview-certs').classList.remove('hidden');
+      const name = isAdminActive
+        ? (document.getElementById('cert-custom-name').value.trim() || earnedParticipantName || 'اسم الطالبة / المشاركة')
+        : earnedParticipantName;
 
-      window.print();
-
-      setTimeout(() => {
-        container.innerHTML = prevHtml;
-        updateSingleCertPreview();
-      }, 300);
+      executePrintableHtml(generateCertMarkup(name));
     };
 
     window.printBatchCertificates = function () {
+      if (!isAdminActive) {
+        showToast('طباعة شهادات جميع المشاركات متاحة لرائدة النشاط فقط.');
+        return;
+      }
+
       if (messagesList.length === 0) {
         showToast('لا توجد مشاركات مسجلة في الجدار السحابي حتى الآن.');
         return;
       }
 
       const uniqueNames = [...new Set(messagesList.map((m) => m.author.trim()).filter(Boolean))];
-      const container = document.getElementById('certs-print-container');
-      const prevHtml = container.innerHTML;
-
-      container.innerHTML = uniqueNames.map((n) => generateCertMarkup(n)).join('');
-      document.getElementById('doc-subview-report').classList.add('hidden');
-      document.getElementById('doc-subview-certs').classList.remove('hidden');
-
-      window.print();
-
-      setTimeout(() => {
-        container.innerHTML = prevHtml;
-        updateSingleCertPreview();
-      }, 400);
+      executePrintableHtml(uniqueNames.map((n) => generateCertMarkup(n)).join(''));
     };
 
     window.updateReportMeta = function () {
@@ -2434,6 +2599,7 @@
       const hijriVal = document.getElementById('rep-hijri-input').value.trim() || '1448هـ';
       document.getElementById('rep-out-date').textContent = dateVal;
       document.getElementById('rep-out-hijri').textContent = hijriVal;
+      document.getElementById('cert-hijri-pill').textContent = `مبادرة «يا مال العز» الرقمية • ${hijriVal}`;
     };
 
     function updateReportStats() {
@@ -2457,8 +2623,15 @@
     }
 
     window.printOfficialReport = function () {
+      if (!isAdminActive) {
+        showToast('تقرير تفعيل المبادرة خاص برائدة النشاط (فعّلي وضع الإدارة أولاً).');
+        switchDocSubView('certs');
+        return;
+      }
+
       switchDocSubView('report');
-      window.print();
+      const reportEl = document.getElementById('official-report-container');
+      executePrintableHtml(reportEl.outerHTML);
     };
 
     // =========================================================================
@@ -2479,6 +2652,10 @@
       });
 
       if (tabKey === 'docs') {
+        if (!isAdminActive) {
+          switchDocSubView('certs');
+        }
+        syncCertificateAccessUI();
         updateReportMeta();
         updateReportStats();
       }
@@ -2488,6 +2665,8 @@
       if (isAdminActive) {
         isAdminActive = false;
         document.getElementById('admin-mode-label').textContent = 'إدارة الرائدة';
+        switchDocSubView('certs');
+        syncCertificateAccessUI();
         renderMessageWall();
         showToast('تم إغلاق وضع إدارة رائدة النشاط.');
         return;
@@ -2511,6 +2690,7 @@
         isAdminActive = true;
         document.getElementById('admin-mode-label').textContent = 'إدارة مفعّلة (إغلاق)';
         closeAdminModal();
+        syncCertificateAccessUI();
         renderMessageWall();
         showToast('تم تفعيل وضع إدارة الرائدة فاطمه جرود الحربي.');
       } else {
