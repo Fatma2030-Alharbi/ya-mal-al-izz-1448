@@ -943,84 +943,84 @@
                 onclick="printBatchCertificates()"
                 class="gold-shimmer-btn hover:brightness-105 text-emeraldDeep font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-goldGlow cursor-pointer transition inline-flex items-center gap-1.5"
               >
-                <span>📑</span>
-                <span>طباعة شهادات جميع المشاركات (<span id="batch-certs-count">0</span>)</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Certificates Render Container -->
-        <div id="certs-print-container" class="space-y-8">
-          <!-- Single Default Preview -->
-          <div id="single-cert-preview" class="print-cert-page official-cert-frame rounded-3xl p-6 sm:p-11 max-w-4xl mx-auto relative overflow-hidden">
-            <!-- Subtle Heritage Background Motifs (Towers, Palms & Geometric Pattern) -->
-            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20" viewBox="0 0 800 980" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <pattern id="heritage-grid-single" width="60" height="60" patternUnits="userSpaceOnUse">
-                  <path d="M30 4 L56 30 L30 56 L4 30 Z" fill="none" stroke="#B38625" stroke-width="0.9" />
-                  <circle cx="30" cy="30" r="3" fill="#0D3B2E" opacity="0.5" />
-                </pattern>
-              </defs>
-              <rect width="800" height="980" fill="url(#heritage-grid-single)" />
-              <path d="M95 520 C65 440 70 340 115 260" fill="none" stroke="#B38625" stroke-width="3" stroke-linecap="round" />
-              <path d="M705 520 C735 440 730 340 685 260" fill="none" stroke="#B38625" stroke-width="3" stroke-linecap="round" />
-              <path d="M110 890 V810 H145 V785 H175 V810 H210 V890 Z" fill="#C8A962" opacity="0.45" />
-              <path d="M655 890 V825 M655 845 C630 825 615 835 610 845 M655 845 C680 825 695 835 700 845" fill="none" stroke="#C8A962" stroke-width="4" stroke-linecap="round" opacity="0.55" />
-            </svg>
-
-            <div class="relative z-10">
-              <div class="h-3.5 w-full rounded-full bg-royalEmerald border-2 border-najdiGold mb-5"></div>
-
-              <div class="text-center space-y-1.5">
-                <div class="inline-flex flex-col items-center">
-                  <!-- Faithful Emblem Matching «اعتزاز EATIZAZ» in Official Guide -->
-                  <div class="inline-flex flex-col items-center mb-2">
-                    <div class="inline-flex items-center gap-2" dir="ltr">
-                      <svg class="w-8 h-8 sm:w-9 sm:h-9 shrink-0" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-                        <path d="M12 6 L31 35" stroke="#006837" stroke-width="5.2" stroke-linecap="round" />
-                        <path d="M31 6 L12 35" stroke="#006837" stroke-width="5.2" stroke-linecap="round" />
-                        <path d="M11 14.5 L21.5 22 L32 14.5" stroke="#0D3B2E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      <span class="text-2xl sm:text-3xl font-black text-[#0D3B2E] leading-none font-cairo tracking-tight" dir="rtl">اعتزاز</span>
-                    </div>
-                    <span class="text-[10px] sm:text-[11px] font-extrabold text-[#006837] tracking-[0.3em] uppercase mt-0.5 leading-none" dir="ltr">EATIZAZ</span>
+              <div class="text-center space-y-1.5 min-w-0">
+                <div class="flex flex-col items-center min-w-0">
+                  <!-- Compact Self-Contained Emblem Matching «اعتزاز EATIZAZ» -->
+                  <div class="w-full max-w-[160px] mx-auto mb-2 flex items-center justify-center min-w-0">
+                    <svg
+                      viewBox="0 0 220 90"
+                      class="w-full h-auto max-h-20 block mx-auto"
+                      role="img"
+                      aria-label="شعار اعتزاز EATIZAZ"
+                    >
+                      <!-- Compact Green Ribbon Mark on Top-Center -->
+                      <g transform="translate(88, 2)">
+                        <path d="M9 4 L35 28" stroke="#006837" stroke-width="5" stroke-linecap="round" fill="none" />
+                        <path d="M35 4 L9 28" stroke="#006837" stroke-width="5" stroke-linecap="round" fill="none" />
+                        <path d="M8 10.5 L22 18 L36 10.5" stroke="#0D3B2E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                      </g>
+                      <!-- Centered Arabic Wordmark -->
+                      <text
+                        x="110"
+                        y="56"
+                        text-anchor="middle"
+                        fill="#0D3B2E"
+                        font-size="25"
+                        font-weight="900"
+                        font-family="Cairo, Tajawal, sans-serif"
+                      >
+                        اعتزاز
+                      </text>
+                      <!-- Centered English Sub-Label -->
+                      <text
+                        x="110"
+                        y="76"
+                        text-anchor="middle"
+                        fill="#006837"
+                        font-size="11.5"
+                        font-weight="800"
+                        letter-spacing="3.5"
+                        font-family="Cairo, Tajawal, sans-serif"
+                      >
+                        EATIZAZ
+                      </text>
+                    </svg>
                   </div>
-                  <div class="text-xs sm:text-sm font-black text-royalEmerald">المملكة العربية السعودية • وزارة التعليم</div>
-                  <div class="text-xs font-bold text-slate-700">الإدارة العامة للتعليم بالقصيم</div>
-                  <div class="text-xs font-extrabold text-royalEmerald">الابتدائية الرابعة برياض الخبراء</div>
+                  <div class="text-xs sm:text-sm font-black text-royalEmerald break-words whitespace-normal">المملكة العربية السعودية • وزارة التعليم</div>
+                  <div class="text-xs font-bold text-slate-700 break-words whitespace-normal">الإدارة العامة للتعليم بالقصيم</div>
+                  <div class="text-xs font-extrabold text-royalEmerald break-words whitespace-normal">الابتدائية الرابعة برياض الخبراء</div>
                 </div>
 
                 <div class="pt-2">
-                  <span class="inline-block bg-najdiGoldLight/75 text-emeraldDeep border border-najdiGoldDark px-5 py-1 rounded-full text-xs sm:text-sm font-black shadow-2xs">
+                  <span class="inline-block max-w-full break-words whitespace-normal bg-najdiGoldLight/75 text-emeraldDeep border border-najdiGoldDark px-5 py-1 rounded-full text-xs sm:text-sm font-black shadow-2xs">
                     مبادرة «يا مال العز» الرقمية • 1448هـ
                   </span>
                 </div>
 
                 <div class="pt-3 flex justify-center">
-                  <div class="cert-ribbon-title px-8 sm:px-12 py-2 rounded-2xl">
-                    <h3 class="text-2xl sm:text-4xl font-black text-royalEmerald font-cairo tracking-wide">
+                  <div class="cert-ribbon-title px-8 sm:px-12 py-2 rounded-2xl max-w-full">
+                    <h3 class="text-2xl sm:text-4xl font-black text-royalEmerald font-cairo tracking-wide break-words whitespace-normal">
                       شهادة شكر وتقدير
                     </h3>
                   </div>
                 </div>
               </div>
 
-              <div class="my-7 sm:my-9 text-center space-y-4 bg-white/75 rounded-2xl py-6 px-4 border border-najdiGold/35">
-                <p class="text-sm sm:text-base font-extrabold text-slate-700">
+              <div class="my-7 sm:my-9 text-center space-y-4 bg-white/75 rounded-2xl py-6 px-4 border border-najdiGold/35 min-w-0">
+                <p class="text-sm sm:text-base font-extrabold text-slate-700 break-words whitespace-normal">
                   تتقدم إدارة الابتدائية الرابعة برياض الخبراء بخالص الشكر والتقدير إلى
                 </p>
 
-                <div class="py-1">
+                <div class="py-1 min-w-0">
                   <span
                     id="cert-recipient-display"
-                    class="inline-block text-2xl sm:text-4xl font-black text-royalEmerald border-b-2 border-najdiGoldDark pb-2 px-8 font-cairo"
+                    class="inline-block max-w-full break-words whitespace-normal text-2xl sm:text-4xl font-black text-royalEmerald border-b-2 border-najdiGoldDark pb-2 px-6 sm:px-8 font-cairo"
                   >
                     اسم الطالبة / المشاركة
                   </span>
                 </div>
 
-                <p class="text-sm sm:text-lg font-bold text-slate-800 max-w-xl mx-auto leading-relaxed">
+                <p class="text-sm sm:text-lg font-bold text-slate-800 max-w-xl mx-auto leading-relaxed break-words whitespace-normal">
                   وذلك تقديراً لمشاركتها الوطنية المتميزة وتفاعلها في مبادرة <span class="text-royalEmerald font-black">«يا مال العز»</span> وفاءً واعتزازاً بحماة الوطن.
                 </p>
               </div>
@@ -2305,47 +2305,73 @@
             <path d="M655 890 V825 M655 845 C630 825 615 835 610 845 M655 845 C680 825 695 835 700 845" fill="none" stroke="#C8A962" stroke-width="4" stroke-linecap="round" opacity="0.55" />
           </svg>
 
-          <div class="relative z-10">
+          <div class="relative z-10 min-w-0">
             <div class="h-3.5 w-full rounded-full bg-royalEmerald border-2 border-najdiGold mb-5"></div>
-            <div class="text-center space-y-1.5">
-              <div class="inline-flex flex-col items-center">
-                <!-- Faithful Emblem Matching «اعتزاز EATIZAZ» in Official Guide -->
-                <div class="inline-flex flex-col items-center mb-2">
-                  <div class="inline-flex items-center gap-2" dir="ltr">
-                    <svg class="w-8 h-8 sm:w-9 sm:h-9 shrink-0" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-                      <path d="M12 6 L31 35" stroke="#006837" stroke-width="5.2" stroke-linecap="round" />
-                      <path d="M31 6 L12 35" stroke="#006837" stroke-width="5.2" stroke-linecap="round" />
-                      <path d="M11 14.5 L21.5 22 L32 14.5" stroke="#0D3B2E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                    <span class="text-2xl sm:text-3xl font-black text-[#0D3B2E] leading-none font-cairo tracking-tight" dir="rtl">اعتزاز</span>
-                  </div>
-                  <span class="text-[10px] sm:text-[11px] font-extrabold text-[#006837] tracking-[0.3em] uppercase mt-0.5 leading-none" dir="ltr">EATIZAZ</span>
+            <div class="text-center space-y-1.5 min-w-0">
+              <div class="flex flex-col items-center min-w-0">
+                <!-- Compact Self-Contained Emblem Matching «اعتزاز EATIZAZ» -->
+                <div class="w-full max-w-[160px] mx-auto mb-2 flex items-center justify-center min-w-0">
+                  <svg
+                    viewBox="0 0 220 90"
+                    class="w-full h-auto max-h-20 block mx-auto"
+                    role="img"
+                    aria-label="شعار اعتزاز EATIZAZ"
+                  >
+                    <g transform="translate(88, 2)">
+                      <path d="M9 4 L35 28" stroke="#006837" stroke-width="5" stroke-linecap="round" fill="none" />
+                      <path d="M35 4 L9 28" stroke="#006837" stroke-width="5" stroke-linecap="round" fill="none" />
+                      <path d="M8 10.5 L22 18 L36 10.5" stroke="#0D3B2E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                    </g>
+                    <text
+                      x="110"
+                      y="56"
+                      text-anchor="middle"
+                      fill="#0D3B2E"
+                      font-size="25"
+                      font-weight="900"
+                      font-family="Cairo, Tajawal, sans-serif"
+                    >
+                      اعتزاز
+                    </text>
+                    <text
+                      x="110"
+                      y="76"
+                      text-anchor="middle"
+                      fill="#006837"
+                      font-size="11.5"
+                      font-weight="800"
+                      letter-spacing="3.5"
+                      font-family="Cairo, Tajawal, sans-serif"
+                    >
+                      EATIZAZ
+                    </text>
+                  </svg>
                 </div>
-                <div class="text-xs sm:text-sm font-black text-royalEmerald">المملكة العربية السعودية • وزارة التعليم</div>
-                <div class="text-xs font-bold text-slate-700">الإدارة العامة للتعليم بالقصيم</div>
-                <div class="text-xs font-extrabold text-royalEmerald">الابتدائية الرابعة برياض الخبراء</div>
+                <div class="text-xs sm:text-sm font-black text-royalEmerald break-words whitespace-normal">المملكة العربية السعودية • وزارة التعليم</div>
+                <div class="text-xs font-bold text-slate-700 break-words whitespace-normal">الإدارة العامة للتعليم بالقصيم</div>
+                <div class="text-xs font-extrabold text-royalEmerald break-words whitespace-normal">الابتدائية الرابعة برياض الخبراء</div>
               </div>
               <div class="pt-2">
-                <span class="inline-block bg-najdiGoldLight/75 text-emeraldDeep border border-najdiGoldDark px-5 py-1 rounded-full text-xs sm:text-sm font-black shadow-2xs">
+                <span class="inline-block max-w-full break-words whitespace-normal bg-najdiGoldLight/75 text-emeraldDeep border border-najdiGoldDark px-5 py-1 rounded-full text-xs sm:text-sm font-black shadow-2xs">
                   مبادرة «يا مال العز» الرقمية • ${hijriText}
                 </span>
               </div>
               <div class="pt-3 flex justify-center">
-                <div class="cert-ribbon-title px-8 sm:px-12 py-2 rounded-2xl">
-                  <h3 class="text-2xl sm:text-4xl font-black text-royalEmerald font-cairo tracking-wide">شهادة شكر وتقدير</h3>
+                <div class="cert-ribbon-title px-8 sm:px-12 py-2 rounded-2xl max-w-full">
+                  <h3 class="text-2xl sm:text-4xl font-black text-royalEmerald font-cairo tracking-wide break-words whitespace-normal">شهادة شكر وتقدير</h3>
                 </div>
               </div>
             </div>
-            <div class="my-7 sm:my-9 text-center space-y-4 bg-white/75 rounded-2xl py-6 px-4 border border-najdiGold/35">
-              <p class="text-sm sm:text-base font-extrabold text-slate-700">
+            <div class="my-7 sm:my-9 text-center space-y-4 bg-white/75 rounded-2xl py-6 px-4 border border-najdiGold/35 min-w-0">
+              <p class="text-sm sm:text-base font-extrabold text-slate-700 break-words whitespace-normal">
                 تتقدم إدارة الابتدائية الرابعة برياض الخبراء بخالص الشكر والتقدير إلى
               </p>
-              <div class="py-1">
-                <span class="inline-block text-2xl sm:text-4xl font-black text-royalEmerald border-b-2 border-najdiGoldDark pb-2 px-8 font-cairo">
+              <div class="py-1 min-w-0">
+                <span class="inline-block max-w-full break-words whitespace-normal text-2xl sm:text-4xl font-black text-royalEmerald border-b-2 border-najdiGoldDark pb-2 px-6 sm:px-8 font-cairo">
                   ${escapeHtml(recipientName)}
                 </span>
               </div>
-              <p class="text-sm sm:text-lg font-bold text-slate-800 max-w-xl mx-auto leading-relaxed">
+              <p class="text-sm sm:text-lg font-bold text-slate-800 max-w-xl mx-auto leading-relaxed break-words whitespace-normal">
                 وذلك تقديراً لمشاركتها الوطنية المتميزة وتفاعلها في مبادرة <span class="text-royalEmerald font-black">«يا مال العز»</span> وفاءً واعتزازاً بحماة الوطن.
               </p>
             </div>
