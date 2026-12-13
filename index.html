@@ -1236,7 +1236,7 @@
         <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 font-bold cursor-pointer">✕</button>
       </div>
       <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-        أدخلي رمز الإدارة لتفعيل حذف الرسائل من الجدار السحابي (الرمز الافتراضي: <strong class="text-royalEmerald">4444</strong>).
+        أدخلي رمز الإدارة لتفعيل حذف الرسائل من الجدار السحابي .
       </p>
       <input
         type="password"
@@ -2448,14 +2448,14 @@
 
     window.confirmAdminCode = function () {
       const val = document.getElementById('admin-code-input').value.trim();
-      if (val === ADMIN_PIN) {
+      if (val === '9904') {
         isAdminActive = true;
         document.getElementById('admin-mode-label').textContent = 'إدارة مفعّلة (إغلاق)';
         closeAdminModal();
         renderMessageWall();
         showToast('تم تفعيل وضع إدارة الرائدة فاطمه جرود الحربي.');
       } else {
-        showToast('رمز الإدارة غير صحيح (الرمز الافتراضي: 4444).');
+        showToast('رمز الإدارة غير صحيح.');
       }
     };
 
