@@ -8,6 +8,9 @@
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Supabase JS v2 via CDN with safe optional global handling -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <!-- Arabic Fonts: Tajawal, Cairo & Amiri -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -108,6 +111,7 @@
       #toast-banner,
       #admin-modal,
       #print-preview-modal,
+      #supabase-setup-modal,
       .no-print {
         display: none !important;
       }
@@ -185,9 +189,23 @@
           <span class="bg-najdiGoldLight/50 text-royalEmerald border border-najdiGold/60 px-3 py-1 rounded-full font-extrabold">
             الابتدائية الرابعة برياض الخبراء • 1448هـ
           </span>
+          <span
+            id="cloud-sync-status-badge"
+            class="bg-amber-50 text-amber-900 border border-amber-300 px-3 py-1 rounded-full font-extrabold"
+          >
+            وضع محلي (أفلاين / غير مربوط سحابياً)
+          </span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="refresh-cloud-btn"
+            class="bg-white hover:bg-najdiGoldLight/30 text-royalEmerald border border-najdiGold/60 px-3 py-1.5 rounded-xl font-extrabold transition cursor-pointer"
+          >
+            تحديث السحابة
+          </button>
+
           <button
             type="button"
             id="share-platform-btn"
@@ -218,7 +236,7 @@
             مبادرة «يا مال العز» الرقمية • 1448هـ
           </h1>
           <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-1">
-            منصة وطنية تفاعلية للوفاء والاعتزاز بحماة الوطن تضم رسالة وفاء، لوّن لوطنك، اقتراح عبارة وطنية، رسالة خطية، والشهادات الفورية.
+            منصة وطنية تفاعلية للوفاء والاعتزاز بحماة الوطن تضم رسالة وفاء، لوّن لوطنك، اقتراح عبارة وطنية، رسالة خطية، والشهادات الفورية مع مزامنة سحابية عبر Supabase.
           </p>
         </div>
 
@@ -330,7 +348,7 @@
             إرسال رسالة وفاء
           </h2>
           <p class="text-xs text-slate-600 mt-1">
-            اكتبي رسالة وفاء أو اختاري عبارة جاهزة، وعند الإرسال تُفتح شهادة الشكر والتقدير مباشرة.
+            اكتبي رسالة وفاء أو اختاري عبارة جاهزة، وعند الإرسال تُحفظ سحابياً وتُفتح شهادة الشكر والتقدير مباشرة.
           </p>
         </div>
 
@@ -404,6 +422,9 @@
               رسائل الوفاء (<span id="loyalty-count-badge">0</span>)
             </h3>
           </div>
+          <span id="loyalty-sync-mode-tag" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-ivorySurface border border-najdiGold/50 text-royalEmerald">
+            محلي
+          </span>
         </div>
 
         <div id="loyalty-list" class="mt-4 space-y-3 max-h-[540px] overflow-y-auto"></div>
@@ -421,7 +442,7 @@
             لوّن لوطنك
           </h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            لوّني باللمس على الآيفون والآيباد أو بالماوس، ثم احفظي عملكِ الفني لتفعيل شهادة الشكر والتقدير.
+            لوّني باللمس على الآيفون والآيباد أو بالماوس، ثم احفظي عملكِ الفني لتفعيل شهادة الشكر والتقدير ومزامنة الإحصاء سحابياً.
           </p>
         </div>
 
@@ -528,7 +549,7 @@
             ></canvas>
           </div>
           <p class="text-xs text-slate-500 font-semibold text-center">
-            يعمل باللمس المباشر والماوس مع احتساب العمل ضمن إحصاءات التقرير الإداري.
+            يعمل باللمس المباشر والماوس مع مزامنة إحصاء الأعمال الفنية في التقرير الإداري.
           </p>
         </div>
       </div>
@@ -545,7 +566,7 @@
             اقتراح عبارة وطنية
           </h2>
           <p class="text-xs text-slate-600 mt-1">
-            اختاري عبارة مقترحة جاهزة أو اكتبي عبارتكِ الوطنية الخاصة لحفظها وفتح الشهادة فوراً.
+            اختاري عبارة مقترحة جاهزة أو اكتبي عبارتكِ الوطنية الخاصة لحفظها سحابياً وفتح الشهادة فوراً.
           </p>
         </div>
 
@@ -593,11 +614,16 @@
       </div>
 
       <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-najdiGold/40">
-        <div class="pb-3 border-b border-slate-100">
-          <span class="text-xs font-extrabold text-najdiGoldDark">العبارات المسجلة</span>
-          <h3 class="text-xl font-black text-royalEmerald font-cairo mt-0.5">
-            قائمة العبارات الوطنية (<span id="phrases-count-badge">0</span>)
-          </h3>
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-extrabold text-najdiGoldDark">العبارات المسجلة</span>
+            <h3 class="text-xl font-black text-royalEmerald font-cairo mt-0.5">
+              قائمة العبارات الوطنية (<span id="phrases-count-badge">0</span>)
+            </h3>
+          </div>
+          <span id="phrases-sync-mode-tag" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-ivorySurface border border-najdiGold/50 text-royalEmerald">
+            محلي
+          </span>
         </div>
 
         <div id="phrases-list" class="mt-4 space-y-3 max-h-[540px] overflow-y-auto"></div>
@@ -615,7 +641,7 @@
             رسالة خطية — رفع صور مشاركات الطالبات بخط اليد
           </h2>
           <p class="text-xs text-slate-600 mt-1">
-            اختاري صورة أو أكثر لمشاركة الطالبة بخط اليد؛ يتم ضغطها تلقائياً وحفظها وفتح الشهادة مباشرة.
+            اختاري صورة أو أكثر لمشاركة الطالبة بخط اليد؛ يتم ضغطها تلقائياً ومزامنتها وفتح الشهادة مباشرة.
           </p>
         </div>
 
@@ -724,6 +750,9 @@
               الرسائل الخطية وشواهد الطالبات (<span id="witness-count-badge">0</span>)
             </h3>
           </div>
+          <span id="witness-sync-mode-tag" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-ivorySurface border border-najdiGold/50 text-royalEmerald">
+            محلي
+          </span>
         </div>
 
         <div id="witness-gallery-list" class="mt-4 space-y-4 max-h-[600px] overflow-y-auto"></div>
@@ -847,7 +876,7 @@
     </section>
 
     <!-- -------------------------------------------------------------------
-         TAB 6: إدارة الرائدة (PIN 9904 + MESSAGES + WITNESSES + REPORT)
+         TAB 6: إدارة الرائدة (PIN 9904 + CLOUD SETUP + MESSAGES + WITNESSES + REPORT)
          ------------------------------------------------------------------- -->
     <section id="section-admin" class="platform-section hidden space-y-6">
       <!-- PIN 9904 Entry Card with Show/Hide Toggle -->
@@ -857,7 +886,7 @@
           إدارة الرائدة
         </h2>
         <p class="text-xs sm:text-sm text-slate-600">
-          أدخلي رمز الإدارة لفتح التقرير الإداري (1448هـ)، وحذف رسائل الوفاء، وإدارة وإضافة وحذف الشواهد.
+          أدخلي رمز الإدارة لفتح التقرير الإداري (1448هـ)، وإعداد Supabase السحابي، وحذف رسائل الوفاء، وإدارة وإضافة وحذف الشواهد.
         </p>
 
         <div class="flex items-center gap-2">
@@ -903,6 +932,14 @@
           <div class="flex flex-wrap gap-2">
             <button
               type="button"
+              id="open-supabase-setup-btn"
+              class="bg-emeraldMid hover:bg-royalEmerald text-white font-black text-xs sm:text-sm px-3.5 py-2.5 rounded-xl cursor-pointer transition"
+            >
+              إعدادات قاعدة البيانات (Supabase)
+            </button>
+
+            <button
+              type="button"
               id="admin-print-report-btn"
               class="gold-shimmer-btn hover:brightness-105 text-emeraldDeep font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-goldGlow cursor-pointer transition"
             >
@@ -935,13 +972,32 @@
           </div>
         </div>
 
+        <!-- Inline Supabase Status & Quick Setup Strip inside Dashboard -->
+        <div class="bg-ivorySurface border-2 border-najdiGold/60 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+          <div class="space-y-0.5">
+            <div class="text-xs font-black text-royalEmerald">
+              حالة المزامنة السحابية: <span id="dashboard-cloud-status-text" class="text-najdiGoldDark">وضع محلي (أفلاين)</span>
+            </div>
+            <p class="text-xs text-slate-600 font-semibold">
+              عند ربط Supabase (Project URL + Anon Key) تظهر رسائل الوفاء والشواهد والعبارات في أي متصفح وجهاز مع احتفاظ تلقائي بنسخة محلية عند انقطاع الاتصال.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="quick-open-supabase-btn"
+            class="gold-shimmer-btn hover:brightness-105 text-emeraldDeep font-black text-xs px-4 py-2 rounded-xl shadow-goldGlow cursor-pointer shrink-0"
+          >
+            ربط / اختبار Supabase
+          </button>
+        </div>
+
         <!-- Inline Reset Confirmation Bar -->
         <div
           id="admin-reset-confirm-bar"
           class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print"
         >
           <p class="text-xs sm:text-sm font-extrabold text-amber-950">
-            تأكيد تصفير جميع الرسائل والعبارات والشواهد المحفوظة على هذا الجهاز؟
+            تأكيد تصفير جميع الرسائل والعبارات والشواهد المحفوظة محلياً؟
           </p>
           <div class="flex items-center gap-2">
             <button
@@ -1238,7 +1294,7 @@
         </button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        أدخلي رمز الإدارة لفتح التقرير الإداري (1448هـ)، وحذف رسائل الوفاء، وإدارة وإضافة وحذف الشواهد.
+        أدخلي رمز الإدارة لفتح التقرير الإداري (1448هـ)، وإعداد Supabase السحابي، وحذف رسائل الوفاء، وإدارة وإضافة وحذف الشواهد.
       </p>
       <div class="flex items-center gap-2">
         <input
@@ -1264,6 +1320,164 @@
         </button>
         <button type="button" id="confirm-admin-modal-btn" class="px-4 py-2 rounded-xl text-xs font-black bg-royalEmerald hover:bg-emeraldMid text-white cursor-pointer">
           تأكيد الرمز
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SUPABASE CLOUD SETUP & SQL MODAL (COORDINATOR ONLY)
+       ===================================================================== -->
+  <div
+    id="supabase-setup-modal"
+    class="fixed inset-0 z-50 hidden bg-black/65 items-center justify-center p-3 sm:p-5 no-print"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border-2 border-najdiGold overflow-hidden">
+      <div class="px-5 py-4 bg-royalEmerald text-white flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-black font-cairo">إعدادات قاعدة البيانات السحابية (Supabase)</h3>
+          <p class="text-[11px] text-najdiGoldLight">لمزامنة رسائل الوفاء والشواهد والعبارات عبر جميع المتصفحات والأجهزة</p>
+        </div>
+        <button type="button" id="close-supabase-modal-btn" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-black cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs sm:text-sm">
+        <div id="supabase-test-result" class="hidden rounded-xl px-3.5 py-2.5 font-extrabold text-xs"></div>
+
+        <div class="space-y-3">
+          <div>
+            <label for="sb-project-url" class="block text-xs font-extrabold text-slate-700 mb-1">
+              Supabase Project URL
+            </label>
+            <input
+              type="url"
+              id="sb-project-url"
+              dir="ltr"
+              placeholder="https://xxxxxxxxxxxx.supabase.co"
+              class="w-full rounded-xl border border-slate-300 bg-ivorySurface px-3.5 py-2.5 text-xs sm:text-sm font-bold text-royalEmerald focus:outline-none focus:ring-2 focus:ring-royalEmerald"
+            />
+          </div>
+
+          <div>
+            <label for="sb-anon-key" class="block text-xs font-extrabold text-slate-700 mb-1">
+              Supabase Anon / Publishable Key
+            </label>
+            <input
+              type="text"
+              id="sb-anon-key"
+              dir="ltr"
+              placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+              class="w-full rounded-xl border border-slate-300 bg-ivorySurface px-3.5 py-2.5 text-xs sm:text-sm font-bold text-royalEmerald focus:outline-none focus:ring-2 focus:ring-royalEmerald"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="save-supabase-config-btn"
+            class="bg-royalEmerald hover:bg-emeraldMid text-white font-black text-xs px-4 py-2.5 rounded-xl cursor-pointer"
+          >
+            حفظ الإعدادات ومزامنة البيانات
+          </button>
+
+          <button
+            type="button"
+            id="test-supabase-conn-btn"
+            class="gold-shimmer-btn hover:brightness-105 text-emeraldDeep font-black text-xs px-4 py-2.5 rounded-xl shadow-goldGlow cursor-pointer"
+          >
+            اختبار الاتصال المباشر
+          </button>
+
+          <button
+            type="button"
+            id="clear-supabase-config-btn"
+            class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-extrabold text-xs px-3.5 py-2.5 rounded-xl cursor-pointer"
+          >
+            فصل السحابة (الوضع المحلي)
+          </button>
+        </div>
+
+        <!-- Ready-to-copy SQL Schema -->
+        <div class="bg-ivorySurface border border-slate-200 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-royalEmerald">مخطط SQL الجاهز لإنشاء الجداول في Supabase SQL Editor:</span>
+            <button
+              type="button"
+              id="copy-supabase-sql-btn"
+              class="bg-white hover:bg-najdiGoldLight/30 text-royalEmerald border border-najdiGold/70 font-extrabold text-xs px-3 py-1 rounded-lg cursor-pointer"
+            >
+              نسخ SQL
+            </button>
+          </div>
+          <pre id="supabase-sql-code" dir="ltr" class="bg-slate-900 text-emerald-200 text-[11px] p-3 rounded-xl overflow-x-auto leading-relaxed">create table if not exists public.loyalty_messages (
+  id text primary key,
+  author text not null,
+  grade text not null default 'طالبة',
+  message text not null,
+  created_at bigint not null default 0
+);
+
+create table if not exists public.witness_submissions (
+  id text primary key,
+  student_name text not null,
+  grade text not null default 'طالبة',
+  note text not null default '',
+  images jsonb not null default '[]'::jsonb,
+  approved boolean not null default true,
+  created_at bigint not null default 0
+);
+
+create table if not exists public.national_phrases (
+  id text primary key,
+  author text not null,
+  phrase text not null,
+  created_at bigint not null default 0
+);
+
+create table if not exists public.initiative_stats (
+  key text primary key,
+  creative_works_count integer not null default 0
+);
+
+insert into public.initiative_stats (key, creative_works_count)
+values ('ya_mal_al_izz_1448', 0)
+on conflict (key) do nothing;
+
+alter table public.loyalty_messages enable row level security;
+alter table public.witness_submissions enable row level security;
+alter table public.national_phrases enable row level security;
+alter table public.initiative_stats enable row level security;
+
+drop policy if exists "public_all_loyalty" on public.loyalty_messages;
+create policy "public_all_loyalty" on public.loyalty_messages
+  for all using (true) with check (true);
+
+drop policy if exists "public_all_witnesses" on public.witness_submissions;
+create policy "public_all_witnesses" on public.witness_submissions
+  for all using (true) with check (true);
+
+drop policy if exists "public_all_phrases" on public.national_phrases;
+create policy "public_all_phrases" on public.national_phrases
+  for all using (true) with check (true);
+
+drop policy if exists "public_all_stats" on public.initiative_stats;
+create policy "public_all_stats" on public.initiative_stats
+  for all using (true) with check (true);</pre>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 bg-ivorySurface border-t border-slate-200 flex justify-end">
+        <button
+          type="button"
+          id="dismiss-supabase-modal-btn"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer"
+        >
+          إغلاق
         </button>
       </div>
     </div>
@@ -1311,19 +1525,26 @@
   </div>
 
   <!-- =====================================================================
-       APPLICATION JAVASCRIPT (CLEAN, COMPLETE, ZERO DUPLICATES)
+       APPLICATION JAVASCRIPT (SUPABASE CLOUD + LOCALSTORAGE FALLBACK)
        ===================================================================== -->
   <script>
     (function () {
       'use strict';
 
       const ADMIN_PIN = '9904';
+
+      // Optional default Supabase config (can also be saved dynamically in Coordinator Settings)
+      const DEFAULT_SUPABASE_URL = '';
+      const DEFAULT_SUPABASE_ANON_KEY = '';
+
       const STORAGE_KEYS = {
-        loyalty: 'ya_mal_al_izz_1448_loyalty_v4',
-        phrases: 'ya_mal_al_izz_1448_phrases_v4',
-        witnesses: 'ya_mal_al_izz_1448_witnesses_v4',
-        creativeCount: 'ya_mal_al_izz_1448_creative_count_v4',
-        unlockedName: 'ya_mal_al_izz_1448_unlocked_name_v4',
+        loyalty: 'ya_mal_al_izz_1448_loyalty_v5',
+        phrases: 'ya_mal_al_izz_1448_phrases_v5',
+        witnesses: 'ya_mal_al_izz_1448_witnesses_v5',
+        creativeCount: 'ya_mal_al_izz_1448_creative_count_v5',
+        unlockedName: 'ya_mal_al_izz_1448_unlocked_name_v5',
+        sbUrl: 'ya_mal_al_izz_1448_sb_url_v5',
+        sbAnonKey: 'ya_mal_al_izz_1448_sb_anon_key_v5',
       };
 
       const LOYALTY_READY_PHRASES = [
@@ -1361,6 +1582,11 @@
       let pendingDeleteWitnessId = null;
       let pendingDeleteLoyaltyId = null;
 
+      // Supabase client state
+      let supabaseConfig = { url: '', anonKey: '' };
+      let supabaseClientInstance = null;
+      let cloudSyncActive = false;
+
       // Coloring state
       let activeColor = '#0D3B2E';
       let activeColorLabel = 'أخضر ملكي';
@@ -1374,7 +1600,7 @@
       function readStorage(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
+          return raw !== null ? JSON.parse(raw) : fallback;
         } catch (err) {
           console.warn('Storage read warning:', err);
           return fallback;
@@ -1407,7 +1633,7 @@
         banner.classList.remove('hidden');
         banner.classList.add('flex');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(hideToast, 3600);
+        toastTimer = setTimeout(hideToast, 3800);
       }
 
       function hideToast() {
@@ -1427,6 +1653,295 @@
           return formatted.includes('1448') ? formatted : `${formatted} • 1448هـ`;
         } catch (err) {
           return 'العام الدراسي 1448هـ';
+        }
+      }
+
+      // ===================================================================
+      // SUPABASE CLOUD PERSISTENCE LAYER (WITH AUTOMATIC LOCALSTORAGE FALLBACK)
+      // ===================================================================
+      function loadSupabaseConfig() {
+        let savedUrl = '';
+        let savedKey = '';
+        try {
+          savedUrl = (localStorage.getItem(STORAGE_KEYS.sbUrl) || '').trim();
+          savedKey = (localStorage.getItem(STORAGE_KEYS.sbAnonKey) || '').trim();
+        } catch (err) {
+          console.warn('Supabase config read warning:', err);
+        }
+
+        const url = savedUrl || (DEFAULT_SUPABASE_URL || '').trim();
+        const anonKey = savedKey || (DEFAULT_SUPABASE_ANON_KEY || '').trim();
+        supabaseConfig = { url, anonKey };
+
+        if (url && anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
+          try {
+            supabaseClientInstance = window.supabase.createClient(url, anonKey);
+            cloudSyncActive = true;
+          } catch (err) {
+            console.warn('Supabase client init warning:', err);
+            supabaseClientInstance = null;
+            cloudSyncActive = false;
+          }
+        } else {
+          supabaseClientInstance = null;
+          cloudSyncActive = false;
+        }
+
+        updateCloudStatusBadges();
+      }
+
+      function hasSupabaseCredentials() {
+        return Boolean(supabaseConfig.url && supabaseConfig.anonKey);
+      }
+
+      function updateCloudStatusBadges() {
+        const topBadge = document.getElementById('cloud-sync-status-badge');
+        const dashText = document.getElementById('dashboard-cloud-status-text');
+        const loyaltyTag = document.getElementById('loyalty-sync-mode-tag');
+        const phrasesTag = document.getElementById('phrases-sync-mode-tag');
+        const witnessTag = document.getElementById('witness-sync-mode-tag');
+
+        const isCloud = hasSupabaseCredentials() && cloudSyncActive;
+        const badgeLabel = isCloud ? 'متصل بـ Supabase (مزامنة سحابية)' : 'وضع محلي (أفلاين)';
+
+        if (topBadge) {
+          topBadge.textContent = badgeLabel;
+          topBadge.className = isCloud
+            ? 'bg-emerald-50 text-emerald-900 border border-emerald-300 px-3 py-1 rounded-full font-extrabold'
+            : 'bg-amber-50 text-amber-900 border border-amber-300 px-3 py-1 rounded-full font-extrabold';
+        }
+
+        if (dashText) {
+          dashText.textContent = badgeLabel;
+          dashText.className = isCloud ? 'text-emerald-700 font-black' : 'text-amber-800 font-black';
+        }
+
+        [loyaltyTag, phrasesTag, witnessTag].forEach((tag) => {
+          if (!tag) return;
+          tag.textContent = isCloud ? 'سحابي (Supabase)' : 'محلي';
+          tag.className = isCloud
+            ? 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-900'
+            : 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-ivorySurface border border-najdiGold/50 text-royalEmerald';
+        });
+      }
+
+      async function supabaseRestRequest(table, method, queryString, bodyPayload) {
+        if (!hasSupabaseCredentials()) {
+          throw new Error('NO_CREDENTIALS');
+        }
+        const endpoint = `${supabaseConfig.url.replace(/\/+$/, '')}/rest/v1/${table}${queryString ? `?${queryString}` : ''}`;
+        const headers = {
+          apikey: supabaseConfig.anonKey,
+          Authorization: `Bearer ${supabaseConfig.anonKey}`,
+          'Content-Type': 'application/json',
+        };
+        if (method === 'POST') {
+          headers.Prefer = 'resolution=merge-duplicates,return=representation';
+        } else if (method === 'PATCH' || method === 'DELETE') {
+          headers.Prefer = 'return=representation';
+        }
+
+        const resp = await fetch(endpoint, {
+          method,
+          headers,
+          body: bodyPayload !== undefined ? JSON.stringify(bodyPayload) : undefined,
+        });
+
+        if (!resp.ok) {
+          const errText = await resp.text().catch(() => '');
+          throw new Error(`HTTP_${resp.status}:${errText}`);
+        }
+
+        if (resp.status === 204) return null;
+        const txt = await resp.text();
+        return txt ? JSON.parse(txt) : null;
+      }
+
+      async function syncFromSupabaseCloud(showNotification) {
+        if (!hasSupabaseCredentials()) {
+          cloudSyncActive = false;
+          updateCloudStatusBadges();
+          if (showNotification) {
+            showToast('لم يتم ضبط إعدادات Supabase بعد؛ يتم العمل بالوضع المحلي.');
+          }
+          return false;
+        }
+
+        try {
+          let fetchedLoyalty = null;
+          let fetchedWitnesses = null;
+          let fetchedPhrases = null;
+          let fetchedStats = null;
+
+          if (supabaseClientInstance && supabaseClientInstance.from) {
+            const [lRes, wRes, pRes, sRes] = await Promise.all([
+              supabaseClientInstance.from('loyalty_messages').select('*').order('created_at', { ascending: false }),
+              supabaseClientInstance.from('witness_submissions').select('*').order('created_at', { ascending: false }),
+              supabaseClientInstance.from('national_phrases').select('*').order('created_at', { ascending: false }),
+              supabaseClientInstance.from('initiative_stats').select('*').eq('key', 'ya_mal_al_izz_1448').limit(1),
+            ]);
+
+            if (lRes.error) throw lRes.error;
+            if (wRes.error) throw wRes.error;
+            if (pRes.error) throw pRes.error;
+
+            fetchedLoyalty = lRes.data || [];
+            fetchedWitnesses = wRes.data || [];
+            fetchedPhrases = pRes.data || [];
+            fetchedStats = sRes && sRes.data ? sRes.data : [];
+          } else {
+            fetchedLoyalty = (await supabaseRestRequest('loyalty_messages', 'GET', 'select=*&order=created_at.desc')) || [];
+            fetchedWitnesses = (await supabaseRestRequest('witness_submissions', 'GET', 'select=*&order=created_at.desc')) || [];
+            fetchedPhrases = (await supabaseRestRequest('national_phrases', 'GET', 'select=*&order=created_at.desc')) || [];
+            fetchedStats = (await supabaseRestRequest('initiative_stats', 'GET', 'key=eq.ya_mal_al_izz_1448&select=*')) || [];
+          }
+
+          loyaltyMessages = fetchedLoyalty.map((row) => ({
+            id: String(row.id),
+            author: String(row.author || ''),
+            grade: String(row.grade || 'طالبة'),
+            text: String(row.message !== undefined ? row.message : row.text || ''),
+            createdAt: Number(row.created_at || Date.now()),
+          }));
+
+          witnessSubmissions = fetchedWitnesses.map((row) => ({
+            id: String(row.id),
+            studentName: String(row.student_name !== undefined ? row.student_name : row.studentName || ''),
+            grade: String(row.grade || 'طالبة'),
+            note: String(row.note || ''),
+            images: Array.isArray(row.images) ? row.images : [],
+            approved: row.approved !== false,
+            createdAt: Number(row.created_at || Date.now()),
+          }));
+
+          nationalPhrases = fetchedPhrases.map((row) => ({
+            id: String(row.id),
+            author: String(row.author || ''),
+            phrase: String(row.phrase || ''),
+            createdAt: Number(row.created_at || Date.now()),
+          }));
+
+          if (Array.isArray(fetchedStats) && fetchedStats.length > 0) {
+            creativeWorksCount = Number(fetchedStats[0].creative_works_count || 0);
+          }
+
+          writeStorage(STORAGE_KEYS.loyalty, loyaltyMessages);
+          writeStorage(STORAGE_KEYS.witnesses, witnessSubmissions);
+          writeStorage(STORAGE_KEYS.phrases, nationalPhrases);
+          writeStorage(STORAGE_KEYS.creativeCount, creativeWorksCount);
+
+          cloudSyncActive = true;
+          updateCloudStatusBadges();
+          renderLoyaltyList();
+          renderWitnessGallery();
+          renderPhrasesList();
+          updateReportMetrics();
+          syncCertificateSection();
+          if (isAdminUnlocked) {
+            renderAdminLoyaltyList();
+            renderAdminWitnessReview();
+          }
+
+          if (showNotification) {
+            showToast('تمت مزامنة البيانات من قاعدة بيانات Supabase بنجاح.');
+          }
+          return true;
+        } catch (err) {
+          console.warn('Cloud sync error, keeping localStorage data:', err);
+          cloudSyncActive = false;
+          updateCloudStatusBadges();
+          if (showNotification) {
+            showToast('تعذّر الاتصال بـ Supabase حالياً؛ تم الإبقاء على النسخة المحلية.');
+          }
+          return false;
+        }
+      }
+
+      async function cloudUpsertLoyalty(item) {
+        if (!hasSupabaseCredentials()) return;
+        try {
+          await supabaseRestRequest('loyalty_messages', 'POST', 'on_conflict=id', {
+            id: item.id,
+            author: item.author,
+            grade: item.grade,
+            message: item.text,
+            created_at: item.createdAt,
+          });
+          cloudSyncActive = true;
+          updateCloudStatusBadges();
+        } catch (err) {
+          console.warn('Cloud loyalty upsert warning:', err);
+        }
+      }
+
+      async function cloudDeleteLoyalty(id) {
+        if (!hasSupabaseCredentials()) return;
+        try {
+          await supabaseRestRequest('loyalty_messages', 'DELETE', `id=eq.${encodeURIComponent(id)}`);
+          cloudSyncActive = true;
+          updateCloudStatusBadges();
+        } catch (err) {
+          console.warn('Cloud loyalty delete warning:', err);
+        }
+      }
+
+      async function cloudUpsertWitness(item) {
+        if (!hasSupabaseCredentials()) return;
+        try {
+          await supabaseRestRequest('witness_submissions', 'POST', 'on_conflict=id', {
+            id: item.id,
+            student_name: item.studentName,
+            grade: item.grade,
+            note: item.note || '',
+            images: item.images || [],
+            approved: item.approved !== false,
+            created_at: item.createdAt,
+          });
+          cloudSyncActive = true;
+          updateCloudStatusBadges();
+        } catch (err) {
+          console.warn('Cloud witness upsert warning:', err);
+        }
+      }
+
+      async function cloudDeleteWitness(id) {
+        if (!hasSupabaseCredentials()) return;
+        try {
+          await supabaseRestRequest('witness_submissions', 'DELETE', `id=eq.${encodeURIComponent(id)}`);
+          cloudSyncActive = true;
+          updateCloudStatusBadges();
+        } catch (err) {
+          console.warn('Cloud witness delete warning:', err);
+        }
+      }
+
+      async function cloudUpsertPhrase(item) {
+        if (!hasSupabaseCredentials()) return;
+        try {
+          await supabaseRestRequest('national_phrases', 'POST', 'on_conflict=id', {
+            id: item.id,
+            author: item.author,
+            phrase: item.phrase,
+            created_at: item.createdAt,
+          });
+          cloudSyncActive = true;
+          updateCloudStatusBadges();
+        } catch (err) {
+          console.warn('Cloud phrase upsert warning:', err);
+        }
+      }
+
+      async function cloudUpsertCreativeCount(countVal) {
+        if (!hasSupabaseCredentials()) return;
+        try {
+          await supabaseRestRequest('initiative_stats', 'POST', 'on_conflict=key', {
+            key: 'ya_mal_al_izz_1448',
+            creative_works_count: Number(countVal || 0),
+          });
+          cloudSyncActive = true;
+          updateCloudStatusBadges();
+        } catch (err) {
+          console.warn('Cloud stats upsert warning:', err);
         }
       }
 
@@ -1651,7 +2166,7 @@
           .join('');
       }
 
-      function handleLoyaltySubmit(e) {
+      async function handleLoyaltySubmit(e) {
         e.preventDefault();
         const nameInput = document.getElementById('loyalty-name');
         const gradeSelect = document.getElementById('loyalty-grade');
@@ -1682,14 +2197,15 @@
 
         if (errorBox) errorBox.classList.add('hidden');
 
-        loyaltyMessages.unshift({
+        const newMsg = {
           id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
           author,
           grade,
           text,
           createdAt: Date.now(),
-        });
+        };
 
+        loyaltyMessages.unshift(newMsg);
         writeStorage(STORAGE_KEYS.loyalty, loyaltyMessages);
         renderLoyaltyList();
         unlockCertificateForParticipant(author);
@@ -1699,17 +2215,19 @@
         if (nameInput) nameInput.value = '';
         if (textInput) textInput.value = '';
 
+        await cloudUpsertLoyalty(newMsg);
         showToast(`تم حفظ رسالة الوفاء وفتح شهادة الشكر والتقدير باسم ${author}.`);
         switchPlatformTab('certificate');
       }
 
-      function deleteLoyaltyMessageById(id) {
+      async function deleteLoyaltyMessageById(id) {
         loyaltyMessages = loyaltyMessages.filter((msg) => msg.id !== id);
         writeStorage(STORAGE_KEYS.loyalty, loyaltyMessages);
         pendingDeleteLoyaltyId = null;
         renderLoyaltyList();
         renderAdminLoyaltyList();
         updateReportMetrics();
+        await cloudDeleteLoyalty(id);
         showToast('تم حذف رسالة الوفاء وتحديث السجل والتقرير.');
       }
 
@@ -2039,7 +2557,7 @@
         window.addEventListener('touchend', endStroke);
       }
 
-      function handleSaveColoringWork() {
+      async function handleSaveColoringWork() {
         const nameInput = document.getElementById('coloring-artist-name');
         const errorBox = document.getElementById('coloring-error');
         const canvas = document.getElementById('homeland-coloring-canvas');
@@ -2073,6 +2591,7 @@
         writeStorage(STORAGE_KEYS.creativeCount, creativeWorksCount);
         unlockCertificateForParticipant(artistName);
         updateReportMetrics();
+        await cloudUpsertCreativeCount(creativeWorksCount);
         showToast(`تم حفظ لوحة ${artistName} وفتح شهادة الشكر والتقدير تلقائياً.`);
         switchPlatformTab('certificate');
       }
@@ -2133,7 +2652,7 @@
           .join('');
       }
 
-      function handlePhraseSubmit(e) {
+      async function handlePhraseSubmit(e) {
         e.preventDefault();
         const authorInput = document.getElementById('phrase-author');
         const phraseInput = document.getElementById('phrase-text');
@@ -2162,13 +2681,14 @@
 
         if (errorBox) errorBox.classList.add('hidden');
 
-        nationalPhrases.unshift({
+        const newPhrase = {
           id: 'phr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
           author,
           phrase,
           createdAt: Date.now(),
-        });
+        };
 
+        nationalPhrases.unshift(newPhrase);
         writeStorage(STORAGE_KEYS.phrases, nationalPhrases);
         renderPhrasesList();
         unlockCertificateForParticipant(author);
@@ -2177,6 +2697,7 @@
         if (authorInput) authorInput.value = '';
         if (phraseInput) phraseInput.value = '';
 
+        await cloudUpsertPhrase(newPhrase);
         showToast(`تم حفظ العبارة الوطنية وفتح الشهادة باسم ${author}.`);
         switchPlatformTab('certificate');
       }
@@ -2184,7 +2705,7 @@
       // ===================================================================
       // 4) رسالة خطية (HANDWRITTEN STUDENT EVIDENCE UPLOAD)
       // ===================================================================
-      function compressHandwritingImage(file, maxEdge = 1050, quality = 0.75) {
+      function compressHandwritingImage(file, maxEdge = 960, quality = 0.72) {
         return new Promise((resolve, reject) => {
           if (!file || !file.type || !file.type.startsWith('image/')) {
             reject(new Error('NOT_IMAGE'));
@@ -2298,7 +2819,7 @@
         renderWitnessDraftPreviews();
       }
 
-      function handleWitnessFormSubmit(e) {
+      async function handleWitnessFormSubmit(e) {
         e.preventDefault();
         const nameInput = document.getElementById('witness-student-name');
         const gradeSelect = document.getElementById('witness-grade');
@@ -2328,7 +2849,7 @@
 
         if (errorBox) errorBox.classList.add('hidden');
 
-        witnessSubmissions.unshift({
+        const newWitness = {
           id: 'wit-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
           studentName,
           grade,
@@ -2336,8 +2857,9 @@
           images: witnessDraftImages.map((img) => ({ name: img.name, dataUrl: img.dataUrl })),
           approved: true,
           createdAt: Date.now(),
-        });
+        };
 
+        witnessSubmissions.unshift(newWitness);
         writeStorage(STORAGE_KEYS.witnesses, witnessSubmissions);
         witnessDraftImages = [];
         renderWitnessDraftPreviews();
@@ -2349,6 +2871,7 @@
         if (nameInput) nameInput.value = '';
         if (noteInput) noteInput.value = '';
 
+        await cloudUpsertWitness(newWitness);
         showToast(`تم حفظ الرسالة الخطية للطالبة ${studentName} وفتح الشهادة تلقائياً.`);
         switchPlatformTab('certificate');
       }
@@ -2440,7 +2963,7 @@
       }
 
       // ===================================================================
-      // 6) إدارة الرائدة (PIN 9904 + MESSAGES + WITNESSES + REPORT)
+      // 6) إدارة الرائدة (PIN 9904 + SUPABASE SETUP + MESSAGES + WITNESSES + REPORT)
       // ===================================================================
       function openAdminPinModal() {
         const modal = document.getElementById('admin-modal');
@@ -2508,10 +3031,47 @@
           renderAdminLoyaltyList();
           renderAdminWitnessReview();
           updateReportMetrics();
+          updateCloudStatusBadges();
         } else {
           gateCard.classList.remove('hidden');
           dashPanel.classList.add('hidden');
         }
+      }
+
+      function openSupabaseSetupModal() {
+        if (!isAdminUnlocked) {
+          openAdminPinModal();
+          return;
+        }
+        const modal = document.getElementById('supabase-setup-modal');
+        const urlInp = document.getElementById('sb-project-url');
+        const keyInp = document.getElementById('sb-anon-key');
+        const resBox = document.getElementById('supabase-test-result');
+        if (urlInp) urlInp.value = supabaseConfig.url || '';
+        if (keyInp) keyInp.value = supabaseConfig.anonKey || '';
+        if (resBox) resBox.classList.add('hidden');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeSupabaseSetupModal() {
+        const modal = document.getElementById('supabase-setup-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      function setSupabaseTestResult(message, isSuccess) {
+        const box = document.getElementById('supabase-test-result');
+        if (!box) return;
+        box.textContent = message;
+        box.className = isSuccess
+          ? 'rounded-xl px-3.5 py-2.5 font-extrabold text-xs bg-emerald-50 text-emerald-900 border border-emerald-300'
+          : 'rounded-xl px-3.5 py-2.5 font-extrabold text-xs bg-red-50 text-red-800 border border-red-200';
+        box.classList.remove('hidden');
       }
 
       function resetAdminWitnessPhotoDraft() {
@@ -2552,7 +3112,7 @@
         }
       }
 
-      function handleAdminAddWitnessSubmit(e) {
+      async function handleAdminAddWitnessSubmit(e) {
         e.preventDefault();
         if (!isAdminUnlocked) {
           openAdminPinModal();
@@ -2590,7 +3150,7 @@
 
         if (errBox) errBox.classList.add('hidden');
 
-        witnessSubmissions.unshift({
+        const addedWitness = {
           id: 'wit-adm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
           studentName: title,
           grade: category,
@@ -2598,8 +3158,9 @@
           images: adminWitnessDraftPhoto ? [adminWitnessDraftPhoto] : [],
           approved: true,
           createdAt: Date.now(),
-        });
+        };
 
+        witnessSubmissions.unshift(addedWitness);
         writeStorage(STORAGE_KEYS.witnesses, witnessSubmissions);
         if (titleInput) titleInput.value = '';
         if (categoryInput) categoryInput.value = '';
@@ -2610,16 +3171,18 @@
         renderWitnessGallery();
         renderAdminWitnessReview();
         updateReportMetrics();
+        await cloudUpsertWitness(addedWitness);
         showToast('تمت إضافة الشاهد وإدراجه في التقرير الإداري.');
       }
 
-      function deleteWitnessById(id) {
+      async function deleteWitnessById(id) {
         witnessSubmissions = witnessSubmissions.filter((item) => item.id !== id);
         writeStorage(STORAGE_KEYS.witnesses, witnessSubmissions);
         pendingDeleteWitnessId = null;
         renderWitnessGallery();
         renderAdminWitnessReview();
         updateReportMetrics();
+        await cloudDeleteWitness(id);
         showToast('تم حذف الشاهد نهائياً.');
       }
 
@@ -2725,7 +3288,7 @@
           .join('');
 
         listEl.querySelectorAll('.toggle-witness-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
             const id = btn.getAttribute('data-toggle-witness');
             const target = witnessSubmissions.find((item) => item.id === id);
             if (!target) return;
@@ -2734,6 +3297,7 @@
             renderWitnessGallery();
             renderAdminWitnessReview();
             updateReportMetrics();
+            await cloudUpsertWitness(target);
           });
         });
 
@@ -2848,6 +3412,10 @@
       // ===================================================================
       function bindAllEvents() {
         document.getElementById('toast-close-btn')?.addEventListener('click', hideToast);
+
+        document.getElementById('refresh-cloud-btn')?.addEventListener('click', () => {
+          syncFromSupabaseCloud(true);
+        });
 
         document.getElementById('share-platform-btn')?.addEventListener('click', () => {
           const shareText = `مبادرة «يا مال العز» الرقمية — الابتدائية الرابعة برياض الخبراء (1448هـ): ${window.location.href}`;
@@ -3039,6 +3607,90 @@
 
         document.getElementById('admin-lock-btn')?.addEventListener('click', lockAdminSession);
 
+        // Supabase setup modal events
+        document.getElementById('open-supabase-setup-btn')?.addEventListener('click', openSupabaseSetupModal);
+        document.getElementById('quick-open-supabase-btn')?.addEventListener('click', openSupabaseSetupModal);
+        document.getElementById('close-supabase-modal-btn')?.addEventListener('click', closeSupabaseSetupModal);
+        document.getElementById('dismiss-supabase-modal-btn')?.addEventListener('click', closeSupabaseSetupModal);
+
+        document.getElementById('save-supabase-config-btn')?.addEventListener('click', async () => {
+          const urlVal = (document.getElementById('sb-project-url')?.value || '').trim();
+          const keyVal = (document.getElementById('sb-anon-key')?.value || '').trim();
+
+          if (!urlVal || !/^https?:\/\//i.test(urlVal) || !keyVal) {
+            setSupabaseTestResult('يرجى إدخال رابط المشروع (Project URL) و(Anon Key) بشكل صحيح.', false);
+            return;
+          }
+
+          try {
+            localStorage.setItem(STORAGE_KEYS.sbUrl, urlVal);
+            localStorage.setItem(STORAGE_KEYS.sbAnonKey, keyVal);
+          } catch (err) {
+            console.warn('Supabase storage save error:', err);
+          }
+
+          loadSupabaseConfig();
+          const ok = await syncFromSupabaseCloud(false);
+          if (ok) {
+            setSupabaseTestResult('تم حفظ الإعدادات والاتصال بـ Supabase ومزامنة البيانات بنجاح.', true);
+          } else {
+            setSupabaseTestResult('تم حفظ الإعدادات، ولكن تعذّر الاتصال بالجداول؛ تأكدي من تنفيذ مخطط SQL وإنشاء الجداول.', false);
+          }
+        });
+
+        document.getElementById('test-supabase-conn-btn')?.addEventListener('click', async () => {
+          const urlVal = (document.getElementById('sb-project-url')?.value || '').trim();
+          const keyVal = (document.getElementById('sb-anon-key')?.value || '').trim();
+          if (urlVal && keyVal) {
+            try {
+              localStorage.setItem(STORAGE_KEYS.sbUrl, urlVal);
+              localStorage.setItem(STORAGE_KEYS.sbAnonKey, keyVal);
+            } catch (err) {
+              console.warn('Storage save error:', err);
+            }
+            loadSupabaseConfig();
+          }
+
+          const ok = await syncFromSupabaseCloud(false);
+          if (ok) {
+            setSupabaseTestResult('الاتصال بـ Supabase ناجح والجداول جاهزة للمزامنة بين الأجهزة.', true);
+          } else {
+            setSupabaseTestResult('فشل اختبار الاتصال؛ تحققي من صحة Project URL و Anon Key وتنفيذ كود SQL.', false);
+          }
+        });
+
+        document.getElementById('clear-supabase-config-btn')?.addEventListener('click', () => {
+          try {
+            localStorage.removeItem(STORAGE_KEYS.sbUrl);
+            localStorage.removeItem(STORAGE_KEYS.sbAnonKey);
+          } catch (err) {
+            console.warn('Storage remove error:', err);
+          }
+          const urlInp = document.getElementById('sb-project-url');
+          const keyInp = document.getElementById('sb-anon-key');
+          if (urlInp) urlInp.value = '';
+          if (keyInp) keyInp.value = '';
+          loadSupabaseConfig();
+          setSupabaseTestResult('تم فصل الاتصال السحابي والعودة للوضع المحلي.', true);
+        });
+
+        document.getElementById('copy-supabase-sql-btn')?.addEventListener('click', () => {
+          const sqlText = document.getElementById('supabase-sql-code')?.textContent || '';
+          const helper = document.createElement('textarea');
+          helper.value = sqlText;
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          try {
+            document.execCommand('copy');
+            showToast('تم نسخ كود SQL لإنشاء جداول Supabase.');
+          } catch (err) {
+            showToast('يمكنكِ نسخ كود SQL يدوياً من المربع.');
+          }
+          document.body.removeChild(helper);
+        });
+
         // Admin reset confirmation
         document.getElementById('admin-reset-data-btn')?.addEventListener('click', () => {
           document.getElementById('admin-reset-confirm-bar')?.classList.remove('hidden');
@@ -3075,7 +3727,7 @@
           renderAdminWitnessReview();
           updateReportMetrics();
           syncCertificateSection();
-          showToast('تم تصفير جميع البيانات المحفوظة.');
+          showToast('تم تصفير جميع البيانات المحفوظة محلياً.');
         });
 
         // Coordinator add extra witness form
@@ -3149,7 +3801,7 @@
       // ===================================================================
       // INITIALIZE PLATFORM SAFELY ON DOMContentLoaded
       // ===================================================================
-      document.addEventListener('DOMContentLoaded', () => {
+      document.addEventListener('DOMContentLoaded', async () => {
         try {
           loyaltyMessages = readStorage(STORAGE_KEYS.loyalty, []);
           nationalPhrases = readStorage(STORAGE_KEYS.phrases, []);
@@ -3161,6 +3813,7 @@
             unlockedRecipientName = '';
           }
 
+          loadSupabaseConfig();
           renderColorSwatches();
           syncColoringToolButtons();
           bindColoringCanvasEvents();
@@ -3174,6 +3827,10 @@
           syncAdminSection();
           bindAllEvents();
           switchPlatformTab('loyalty');
+
+          if (hasSupabaseCredentials()) {
+            await syncFromSupabaseCloud(false);
+          }
         } catch (err) {
           console.error('Initialization error:', err);
           showToast('حدث خطأ أثناء تهيئة بعض العناصر؛ يرجى إعادة تحميل الصفحة.');
