@@ -3143,7 +3143,7 @@ create policy "public_all_stats" on public.initiative_stats
         } catch (err) {
           console.warn('Storage save warning:', err);
         }
-        syncCertificateSection();
+        syncCertificateSection({ celebrateIssue: true });
       }
 
       function getAllParticipantNames() {
@@ -3155,7 +3155,8 @@ create policy "public_all_stats" on public.initiative_stats
         return Array.from(new Set(names.filter(Boolean)));
       }
 
-      function syncCertificateSection() {
+      function syncCertificateSection(options) {
+        const celebrateIssue = Boolean(options && options.celebrateIssue);
         const banner = document.getElementById('participant-unlock-banner');
         const bannerName = document.getElementById('unlocked-participant-name');
         const lockedCard = document.getElementById('certificate-locked-card');
@@ -3189,8 +3190,10 @@ create policy "public_all_stats" on public.initiative_stats
           if (linkedAuthorEl) linkedAuthorEl.textContent = effectiveName;
           if (lockedCard) lockedCard.classList.add('hidden');
           if (unlockedWrap) unlockedWrap.classList.remove('hidden');
-          launchCertificateConfettiBursts();
-          playChildFriendlyPraiseSound('certificate');
+          if (celebrateIssue) {
+            launchCertificateConfettiBursts();
+            playChildFriendlyPraiseSound('certificate');
+          }
         } else {
           if (banner) {
             banner.classList.add('hidden');
