@@ -2551,7 +2551,6 @@ create policy "public_all_stats" on public.initiative_stats
           canvas.classList.add('hidden');
         }, 2600);
       }
-      }
 
       function playFallbackChime() {
         try {
@@ -2580,24 +2579,55 @@ create policy "public_all_stats" on public.initiative_stats
       }
 
       async function playPlatformSound(userInitiated) {
+        soundEnabledByUser = true;
+        updateSoundButtonUI();
+        ensureAudioContext();
+
         const audioEl = document.getElementById('platform-intro-audio');
         if (!audioEl) {
-          if (userInitiated) playFallbackChime();
+          if (userInitiated) playChildFriendlyPraiseSound('task');
           return;
         }
         try {
-          audioEl.volume = 0.7;
+          audioEl.volume = 0.65;
           const playPromise = audioEl.play();
           if (playPromise && typeof playPromise.then === 'function') {
             await playPromise;
           }
-          soundEnabledByUser = true;
-          updateSoundButtonUI();
         } catch (err) {
           if (userInitiated) {
-            playFallbackChime();
-            soundEnabledByUser = true;
-            updateSoundButtonUI();
+            playChildFriendlyPraiseSound('task');
+          }
+        }
+      }
+
+      function stopPlatformSound() {
+        const audioEl = document.getElementById('platform-intro-audio');
+        if (audioEl) {
+          try {
+            audioEl.pause();
+            audioEl.currentTime = 0;
+          } catch (err) {
+            // Graceful no-op
+          }
+        }
+        soundEnabledByUser = false;
+        updateSoundButtonUI();
+      }
+
+      function triggerFirstInteractionSoundOnce() {
+        if (introSoundAttempted) return;
+        introSoundAttempted = true;
+        soundEnabledByUser = true;
+        updateSoundButtonUI();
+        ensureAudioContext();
+        const audioEl = document.getElementById('platform-intro-audio');
+        if (audioEl) {
+          try {
+            const p = audioEl.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } catch (err) {
+            // Graceful no-op
           }
         }
       }
@@ -5026,8 +5056,81 @@ create policy "public_all_stats" on public.initiative_stats
       // BIND EVENTS SAFELY
       // ===================================================================
       function bindAllEvents() {
+        if (bindAllEvents._bound) return;
+        bindAllEvents._bound = true;
+
         // Trigger intro sound on first user interaction or button click
         document.addEventListener('pointerdown', triggerFirstInteractionSoundOnce, { passive: true });
+
+        // Resilient document-level delegation so buttons work reliably on iOS Safari & dynamic UI
+        document.addEventListener('click', (e) => {
+          const targetEl = e.target && e.target.closest ? e.target.closest('button, [data-tab]') : null;
+          if (!targetEl) return;
+
+          const tabAttr = targetEl.getAttribute('data-tab');
+          if (tabAttr) {
+            switchPlatformTab(tabAttr, true);
+            return;
+          }
+
+          const id = targetEl.id || '';
+          if (id === 'toggle-sound-btn') {
+            if (soundEnabledByUser) {
+              stopPlatformSound();
+              showToast('تم إيقاف الصوت.');
+            } else {
+              playPlatformSound(true);
+              showToast('تم تشغيل الصوت.');
+            }
+          } else if (id === 'toast-close-btn') {
+            hideToast();
+          } else if (id === 'refresh-cloud-btn') {
+            syncFromSupabaseCloud(true);
+          } else if (id === 'share-platform-btn') {
+            const shareText = `مبادرة «يا مال العز» الرقمية — الابتدائية الرابعة برياض الخبراء (1448هـ): ${window.location.href}`;
+            const helper = document.createElement('textarea');
+            helper.value = shareText;
+            helper.style.position = 'fixed';
+            helper.style.opacity = '0';
+            document.body.appendChild(helper);
+            helper.select();
+            try {
+              document.execCommand('copy');
+              showToast('تم نسخ رابط المنصة للمشاركة.');
+            } catch (err) {
+              showToast('يمكنكِ نسخ الرابط من شريط العنوان في المتصفح.');
+            }
+            document.body.removeChild(helper);
+          } else if (id === 'go-loyalty-from-classrooms-btn' || id === 'unlock-start-btn' || id === 'switch-to-loyalty-record-btn') {
+            switchPlatformTab('loyalty', true);
+          } else if (id === 'go-to-unlocked-cert-btn' || id === 'quiz-to-certificate-btn') {
+            switchPlatformTab('certificate', true);
+          } else if (id === 'maze-reset-btn' || id === 'maze-play-again-btn') {
+            resetMazeGame();
+          } else if (id === 'maze-btn-up') {
+            moveMazePlayer(-1, 0);
+          } else if (id === 'maze-btn-down') {
+            moveMazePlayer(1, 0);
+          } else if (id === 'maze-btn-left') {
+            moveMazePlayer(0, -1);
+          } else if (id === 'maze-btn-right') {
+            moveMazePlayer(0, 1);
+          } else if (id === 'open-admin-btn') {
+            if (isAdminUnlocked) {
+              switchPlatformTab('admin', true);
+            } else {
+              openAdminPinModal();
+            }
+          } else if (id === 'close-admin-modal-btn' || id === 'cancel-admin-modal-btn') {
+            closeAdminPinModal();
+          } else if (id === 'close-supabase-modal-btn' || id === 'dismiss-supabase-modal-btn') {
+            closeSupabaseSetupModal();
+          } else if (id === 'close-print-modal-btn' || id === 'dismiss-print-modal-btn') {
+            closePrintModal();
+          } else if (id === 'admin-lock-btn') {
+            lockAdminSession();
+          }
+        });
 
         document.getElementById('toggle-sound-btn')?.addEventListener('click', () => {
           if (soundEnabledByUser) {
