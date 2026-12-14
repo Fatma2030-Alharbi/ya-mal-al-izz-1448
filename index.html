@@ -2009,8 +2009,8 @@ create policy "public_all_stats" on public.initiative_stats
       'use strict';
 
       const ADMIN_PIN = '9904';
-      const DEFAULT_SUPABASE_URL = '';
-      const DEFAULT_SUPABASE_ANON_KEY = '';
+      const DEFAULT_SUPABASE_URL = 'https://koalvpmtcmbrihwttzlf.supabase.co';
+      const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_zdwA1LHMHNHOG1_O-P2Lsw_cSZm8a3q';
 
       const STORAGE_KEYS = {
         loyalty: 'ya_mal_al_izz_1448_loyalty_v7',
@@ -2333,19 +2333,28 @@ create policy "public_all_stats" on public.initiative_stats
       // ===================================================================
       // SUPABASE CLOUD SYNC
       // ===================================================================
+      function normalizeSupabaseBaseUrl(rawUrl) {
+        const trimmed = String(rawUrl || '').trim();
+        if (!trimmed) return '';
+        return trimmed.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+      }
+
       function loadSupabaseConfig() {
         let savedUrl = '';
         let savedKey = '';
         try {
-          savedUrl = (localStorage.getItem(STORAGE_KEYS.sbUrl) || '').trim();
+          savedUrl = normalizeSupabaseBaseUrl(localStorage.getItem(STORAGE_KEYS.sbUrl) || '');
           savedKey = (localStorage.getItem(STORAGE_KEYS.sbAnonKey) || '').trim();
         } catch (err) {
           console.warn('Supabase config read warning:', err);
         }
 
+        const defaultCleanUrl = normalizeSupabaseBaseUrl(DEFAULT_SUPABASE_URL);
+        const defaultCleanKey = String(DEFAULT_SUPABASE_ANON_KEY || '').trim();
+
         supabaseConfig = {
-          url: savedUrl || (DEFAULT_SUPABASE_URL || '').trim(),
-          anonKey: savedKey || (DEFAULT_SUPABASE_ANON_KEY || '').trim(),
+          url: savedUrl || defaultCleanUrl,
+          anonKey: savedKey || defaultCleanKey,
         };
         updateCloudStatusBadges();
       }
@@ -4980,7 +4989,7 @@ create policy "public_all_stats" on public.initiative_stats
         document.getElementById('dismiss-supabase-modal-btn')?.addEventListener('click', closeSupabaseSetupModal);
 
         document.getElementById('save-supabase-config-btn')?.addEventListener('click', async () => {
-          const urlVal = (document.getElementById('sb-project-url')?.value || '').trim();
+          const urlVal = normalizeSupabaseBaseUrl(document.getElementById('sb-project-url')?.value || '');
           const keyVal = (document.getElementById('sb-anon-key')?.value || '').trim();
 
           if (!urlVal || !/^https?:\/\//i.test(urlVal) || !keyVal) {
